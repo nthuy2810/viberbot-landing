@@ -4,7 +4,7 @@ description: "Cùng một giao diện máy tính cho Local VM, sandbox trên VPS
 icon: "display"
 ---
 
-Giao diện **Máy tính** trong ứng dụng đã ổn định: bạn xem màn hình của bot, giành quyền điều khiển khi cần, và dạy bot bằng cách làm mẫu. Trang này giải thích máy đó chạy ở đâu — Local VM, sandbox trên VPS Host, hoặc chính PC của bạn — và khi nào bot vẫn chạy lúc bạn tắt máy.
+Giao diện **Máy tính** trong ứng dụng đã ổn định: bạn xem màn hình của bot, giành quyền điều khiển khi cần, và dạy bot bằng cách làm mẫu. Chọn nơi chạy ở **Settings → Workspace → Bot computer**.
 
 <Frame caption="Khung Máy tính trong ứng dụng — trạng thái Đang xem, bấm Điều khiển khi cần">
   <img src="/images/09-computer-pane.png" alt="Khung Máy tính trong ứng dụng, trạng thái Đang xem, có nút Điều khiển; Chrome đang mở một trang web, dock có trình quản lý file, terminal và Chrome" />
@@ -12,26 +12,25 @@ Giao diện **Máy tính** trong ứng dụng đã ổn định: bạn xem màn 
 
 ## Ba nơi máy tính có thể chạy
 
-| Nơi chạy | Đó là gì | Tắt PC / đóng app thì sao? |
+| Nơi chạy | Đó là gì | Tắt PC / đóng app thì sao?## Nơi máy tính của bot có thể chạy
+
+| Lựa chọn trên Settings | Đó là gì | Tắt máy / đóng app thì sao? |
 |---|---|---|
-| **Local VM** | Container Docker trên **máy bạn**, image desktop đầy đủ (trình quản lý file Thunar, Google Chrome, terminal). Dùng khi app ở chế độ **Local gateway**, hoặc khi bạn chọn chạy VM trên máy mình. | **Dừng.** Cần máy bật và app/Docker trên máy bạn. |
-| **Sandbox trên Host / VPS** | Cùng image desktop, nhưng container nằm trên VPS (`host.codefuel.space`). Chọn khi đang nối **Remote gateway**. | **Vẫn chạy.** Bot, phiên chat, lịch tự động và máy tính tiếp tục trên Host. Mở lại app chỉ để xem và điều khiển. |
-| **PC của bạn** | Bot dùng chính máy đang mở ứng dụng (trình duyệt / màn hình của thiết bị này). | **Dừng** khi tắt máy hoặc đóng app. |
+| **Local VM** | Sandbox Docker cô lập trên máy đang chạy ứng dụng. Cần cài Docker. | **Dừng.** |
+| **This device** | Bot dùng trực tiếp máy này, không có sandbox riêng. | **Dừng.** |
+| **Off** | Tắt Bot Computer và màn hình máy tính của bot. | Không chạy máy tính của bot. |
+| Sandbox trên máy SSH / cloud | Máy ảo trên máy chủ bạn chỉ định. | Chạy khi máy chủ đó còn bật. |
 
-Cùng một khung Máy tính trong app cho cả ba cách. Thay đổi chỗ chạy ở phần **Máy tính của bot** (hoặc Cài đặt → Terminal).
+Mặc định, bản v0.9.6 dùng backend local trên máy bạn (xem **Settings → Gateways → This window**). Xem [Kết nối Remote gateway](/cai-dat-va-thiet-lap/ket-noi-host) nếu bạn nối tới Host.
 
-Xem thêm [Kết nối Remote gateway](/cai-dat-va-thiet-lap/ket-noi-host) nếu bạn dùng Host, và cách [vẫn dùng Local gateway](/cai-dat-va-thiet-lap/ket-noi-host#local-gateway) như trước, không cần Host.
-
-## Local VM và sandbox trên VPS: desktop đủ dùng
-
-Local VM và sandbox trên Host dùng chung image `vibervnbot-sandbox:desktop`. Bên trong có môi trường đồ họa:
+ng chung image `vibervnbot-sandbox:desktop`. Bên trong có môi trường đồ họa:
 
 - Trình quản lý file **Thunar**
 - **Google Chrome**
 - **Terminal** (xfce4-terminal)
 - Thanh dock (Plank) để mở nhanh các ứng dụng đó
 
-Khác nhau chỉ ở chỗ container chạy: máy bạn (Local VM) hay VPS Host (vẫn chạy khi tắt máy).
+Khác nhau ở chỗ container chạy: máy bạn, hoặc máy chủ bạn đã chỉ định.
 
 <Frame caption="Ảnh test thật: desktop trong sandbox (Thunar, Chrome trên dock, cửa sổ Terminal)">
   <img src="/images/35-sandbox-desktop.png" alt="Màn hình desktop của sandbox: cửa sổ Terminal, trình quản lý file Thunar và biểu tượng Chrome trên dock" />
@@ -74,11 +73,3 @@ Bot nhớ đăng nhập trong trình duyệt riêng của nó giữa các lần 
     Bấm **Dừng**. Bot lưu thành một **kỹ năng**. Lần sau chỉ cần nhắn “làm việc X như mình đã dạy”.
   </Step>
 </Steps>
-
-## Local gateway vẫn như cũ
-
-Bạn không bắt buộc phải dùng Host. Trong **Cài đặt → Gateway**, chọn **Local**: chat, Local VM, PC này và lịch tự động chạy hết trên máy bạn như trước, không cần `host.codefuel.space`. Tắt máy thì bot local dừng — đúng hành vi của bản desktop thông thường.
-
-## Khi trang web chặn trình duyệt của bot
-
-Một số trang chặn trình duyệt tự động. Nếu bạn bật tuỳ chọn tương ứng trong **Cài đặt**, bot có thể chuyển sang trình duyệt thật trên máy (Chrome hoặc Edge). Tuỳ chọn này mặc định tắt.

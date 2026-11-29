@@ -1,63 +1,64 @@
 ---
 title: "Cài đặt ứng dụng"
-description: "Các nhóm cài đặt chính và những tuỳ chọn hay dùng."
+description: "Các nhóm Settings chính của ViberVN Bot v0.9.6 và những tuỳ chọn hay dùng."
 icon: "gear"
 ---
 
-Bấm tên hồ sơ ở góc dưới bên trái (mặc định là **default**) rồi chọn **Cài đặt**. Ô **Tìm kiếm** ở trên cùng giúp tìm nhanh một tuỳ chọn.
+Mở Settings bằng **Ctrl+,** (trên macOS dùng **Cmd+,**), hoặc từ menu hồ sơ. Giao diện bản v0.9.6 đang dùng tiếng Anh. Ô tìm kiếm ở trên cùng giúp tìm nhanh một trang.
 
-<Frame caption="Cài đặt › Model › Model chính">
-  <img src="/images/24-settings-model.png" alt="Cửa sổ Cài đặt, mục Model chính" />
+<Frame caption="Settings → Model → Main model">
+  <img src="/images/24-settings-model.png" alt="Cửa sổ Settings, mục Main model" />
 </Frame>
 
-## Các nhóm cài đặt
+## Các nhóm Settings
 
 | Nhóm | Có gì |
 |---|---|
-| **Model** | Model chính, model dự phòng, model phụ trợ, agent con và **Nhà cung cấp** (khóa API, endpoint tuỳ chỉnh) |
-| **Trò chuyện** | Tính cách mặc định, múi giờ, bật tắt khối suy luận, tệp đính kèm |
-| **Giao diện** | Ngôn ngữ, chủ đề Sáng/Tối/Hệ thống, kiểu chữ, cửa sổ & bố cục |
-| **Không gian làm việc** | Thư mục làm việc và cách tìm dự án trên máy |
-| **An toàn** | Khi nào bot phải hỏi bạn trước khi làm việc có rủi ro |
-| **Browser** | Hồ sơ trình duyệt của bot, nơi giữ các phiên đăng nhập |
-| **Kho bảo mật** | Thông tin bot được phép dùng để điền biểu mẫu, liên kết trình quản lý mật khẩu |
-| **Bộ nhớ & ngữ cảnh** | Bật tắt bộ nhớ lâu dài và cách làm gọn hội thoại dài |
-| **Giọng nói** | Trò chuyện bằng giọng nói, nhận dạng giọng nói, đọc to câu trả lời |
-| **Nâng cao** | Giữ máy tính thức, chạy lại phần làm quen và tuỳ chọn cho người dùng nâng cao |
-| **Thông báo** | Cảnh báo và âm thanh trên máy tính |
-| **Gateway** | Máy chủ ViberVN Bot mà ứng dụng đang kết nối |
-| **Phím tắt** | Xem và đổi phím tắt |
-| **Công cụ & khóa** | Bật tắt từng công cụ, thêm khóa cho công cụ cần |
-| **Phiên** | Tự lưu trữ cuộc trò chuyện cũ, xem cuộc trò chuyện đã lưu trữ |
-| **Giới thiệu** | Phiên bản và cập nhật |
+| **Model** | **Main model**, **Providers** (Accounts, API keys, Custom Endpoints). Một số trang khác trong nhóm (Fallback, Auxiliary, Decision, Subagents, Mixture of Agents) lấy cấu hình từ backend khi có. |
+| **Chat** | Hành vi trò chuyện và tệp đính kèm |
+| **Appearance** | Chủ đề **System**, **Light** hoặc **Dark** |
+| **Workspace** | **Bot computer** (chọn Local VM, máy này, tắt, hoặc sandbox trên máy SSH) và các trang dự án/file |
+| **Safety** | Khi nào bot phải hỏi trước khi làm việc có rủi ro |
+| **Browser** | Hồ sơ trình duyệt của bot |
+| **Vault** | Mục đã lưu và trình quản lý mật khẩu |
+| **Travel & shopping** | Tuỳ chọn đi lại và mua sắm |
+| **Memory & Context** | Bộ nhớ lâu dài và cách làm gọn hội thoại dài |
+| **Voice** | Giọng nói, nhận dạng và đọc to |
+| **Advanced** | **Desktop & startup** (giữ máy thức, đóng vào khay), giới hạn agent, công cụ, terminal |
+| **Notifications** | Cảnh báo trên máy tính và âm thanh |
+| **Gateways** | **Phone & web** (mở trên điện thoại), **This window** (trạng thái backend local), **Saved connections** (gateway từ xa) |
+| **Keyboard Shortcuts** | Các phím tắt hiện có. Đổi tổ hợp phím chưa có trong bản này. |
+| **Tools & Keys** | Bật tắt công cụ và khóa đi kèm |
+| **Sessions** | Lưu trữ cuộc trò chuyện và thư mục dự án mặc định |
+| **Storage** | Xem dung lượng và dọn dữ liệu an toàn |
+| **Command center** | System và Maintenance |
+| **Feature packs** và **Plugins** | Gói tính năng và plugin |
+| **About** | **Version & updates** — kiểm tra và cài bản mới |
+
+Bản v0.9.6 chưa có trang đổi ngôn ngữ giao diện trong **Appearance**. Mục **Linked computers** (liên kết máy như bản cũ) cũng không có trên thanh Settings; muốn dùng trên điện thoại hãy dùng **Phone & web**.
 
 ## Những tuỳ chọn hay dùng
 
 <AccordionGroup>
   <Accordion title="Đổi mô hình mặc định">
-    **Model → Model chính** → chọn **Nhà cung cấp** và **Model** → bấm **Áp dụng**. Cuộc trò chuyện mới sẽ dùng model này. Muốn đổi model chỉ cho cuộc trò chuyện đang mở, bấm tên model ở ô nhắn tin.
+    **Settings → Model → Main model**: chọn nhà cung cấp và mô hình, rồi bấm **Apply**. Cuộc trò chuyện mới dùng mô hình này. Muốn đổi chỉ cho cuộc trò chuyện đang mở, bấm tên mô hình ở ô nhắn tin.
   </Accordion>
   <Accordion title="Giữ máy không ngủ khi bot đang làm">
-    **Nâng cao → Desktop & khởi động → Giữ máy tính thức**, chọn **Tắt**, **Khi đang làm việc** hoặc **Luôn luôn**. Màn hình vẫn có thể tắt; gập laptop vẫn làm máy ngủ.
+    **Settings → Advanced → Desktop & startup → Keep this computer awake**: **Off**, **While working** (chỉ khi bot đang chạy một lượt) hoặc **Always**. Màn hình vẫn có thể mờ; gập laptop vẫn có thể làm máy ngủ.
   </Accordion>
-  <Accordion title="Đổi giao diện sáng/tối và chủ đề">
-    **Giao diện → Chủ đề** → chọn **Sáng**, **Tối** hoặc **Hệ thống** (theo máy).
+  <Accordion title="Đổi giao diện sáng/tối">
+    **Settings → Appearance → Theme**: **System**, **Light** hoặc **Dark**.
   </Accordion>
-  <Accordion title="Ẩn phần suy nghĩ của mô hình">
-    **Trò chuyện → Hành vi → Khối suy luận**, tắt để chỉ xem câu trả lời.
+  <Accordion title="Dọn dung lượng">
+    **Settings → Storage** cho biết dữ liệu nào chiếm chỗ và có nút dọn an toàn. Thư mục dữ liệu là `~/.vibervnbot` (Windows: `%USERPROFILE%\.vibervnbot`).
   </Accordion>
-  <Accordion title="Đổi ngôn ngữ giao diện">
-    **Giao diện → Chung → Ngôn ngữ** → chọn **Tiếng Việt** hoặc ngôn ngữ khác.
+  <Accordion title="Cập nhật">
+    **Settings → About → Version & updates**: **Check for updates**, rồi **Update and restart** khi có bản mới.
   </Accordion>
 </AccordionGroup>
 
-<Frame caption="Cài đặt › Giao diện › Chung">
-  <img src="/images/28-settings-appearance-language.png" alt="Chọn ngôn ngữ Tiếng Việt trong Cài đặt" />
-</Frame>
+## Gateway từ xa
 
+Mặc định, cửa sổ này dùng backend local (gọi là *local sidecar*) ngay trên máy bạn. **Settings → Gateways → This window** cho biết liên kết đó đang Connected hay không.
 
-## Khi kết nối Remote gateway
-
-Nếu ứng dụng đang nối tới ViberVN Host, **Cài đặt → Model** đọc cấu hình từ Host (`/api/config`, `/api/model/options`). Trang phải mở được sau khi đăng nhập. Khóa API được lưu theo từng tài khoản trên Host, không dùng chung toàn máy chủ.
-
-Xem [Kết nối Remote gateway](/cai-dat-va-thiet-lap/ket-noi-host) nếu trang cài đặt không tải.
+Muốn nối tới một ViberVN Host hoặc gateway khác, vào **Settings → Gateways → Saved connections**, bấm **Add connection**, nhập tên và URL, rồi **Switch**. Chi tiết ở [Kết nối Remote gateway](/cai-dat-va-thiet-lap/ket-noi-host).

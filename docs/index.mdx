@@ -1,42 +1,31 @@
 ---
 title: "Giới thiệu"
 description: "ViberVN Bot là trợ lý AI cá nhân chạy trên máy tính của bạn, làm việc thay bạn mỗi ngày."
-icon: "house"
 ---
 
+# Giới thiệu
+
+ViberVN Bot là một trợ lý AI chạy ngay trên máy tính của bạn. Bạn nhắn việc bằng tiếng Việt, bot tự tìm thông tin, dùng trình duyệt, tạo file, chạy việc theo lịch và báo lại cho bạn trong ứng dụng hoặc qua kênh nhắn tin bạn đã kết nối.
+
+Bản hiện tại là **ViberVN Bot v0.9.6** (ứng dụng desktop viết bằng Rust, còn gọi là ViberVN Bot Lite). Bộ cài được phát hành trên [GitHub Releases](https://github.com/nthuy2810/viberbot-landing/releases/tag/v0.9.6) và trang [Tải ứng dụng](https://viberbot.viber.vn/#download).
+
 <Frame>
-  <img src="/images/04-chat-reply.png" alt="Giao diện trò chuyện của ViberVN Bot" />
+  <img src="/images/04-chat-reply.png" alt="Bot trả lời một yêu cầu trong cửa sổ trò chuyện" />
 </Frame>
 
-ViberVN Bot là một trợ lý AI chạy ngay trên máy tính của bạn. Bạn nhắn việc bằng tiếng Việt, bot tự tìm thông tin, dùng trình duyệt, tạo file, chạy việc theo lịch và báo lại cho bạn trong ứng dụng hoặc qua Telegram, Zalo.
+## Bot làm gì được?
 
-## Bot làm được gì?
-
-<CardGroup cols={2}>
-  <Card title="Trò chuyện và giao việc" icon="message" href="/huong-dan/tro-chuyen">
-    Hỏi đáp, soạn nội dung, tổng hợp tài liệu, so sánh lựa chọn và trả về kết quả gọn gàng.
-  </Card>
-  <Card title="Dùng máy tính thay bạn" icon="display" href="/huong-dan/may-tinh">
-    Xem bot thao tác trên trình duyệt, giành quyền điều khiển khi cần, hoặc làm mẫu để bot học.
-  </Card>
-  <Card title="Tự động theo lịch" icon="clock" href="/huong-dan/tu-dong-hoa">
-    Bản tin sáng, tóm tắt email, theo dõi trang web. Đặt một lần, bot tự chạy mỗi ngày.
-  </Card>
-  <Card title="Nhắn từ điện thoại" icon="mobile" href="/nhan-tin/tong-quan">
-    Kết nối Telegram hoặc Zalo, hoặc mở ứng dụng trên điện thoại bằng mã QR.
-  </Card>
-  <Card title="Nhớ và học" icon="brain" href="/huong-dan/tri-nho-va-ky-nang">
-    Bot nhớ điều bạn thích và tự tạo kỹ năng mới sau những việc khó.
-  </Card>
-  <Card title="Đội bot" icon="users" href="/huong-dan/doi-bot">
-    Tạo nhiều bot, mỗi bot một vai trò, mô hình và trí nhớ riêng.
-  </Card>
-</CardGroup>
+- Hỏi đáp, soạn nội dung, tổng hợp tài liệu, so sánh lựa chọn và trả về kết quả gọn gàng.
+- **Dùng máy tính thay bạn.** Xem bot thao tác trên **Bot Computer** (máy ảo Docker trên máy bạn, hoặc ngay trên máy này), giành quyền điều khiển khi cần.
+- **Tự động theo lịch.** Bản tin sáng, tóm tắt email, theo dõi trang web. Đặt một lần, bot tự chạy khi máy đang bật.
+- **Nhắn từ điện thoại.** Mở **Settings → Gateways → Phone & web** để dùng ứng dụng trên điện thoại qua HTTPS, hoặc kết nối kênh nhắn tin nếu bạn đã cài plugin.
+- **Nhớ và học.** Bot nhớ điều bạn thích và có thể tạo kỹ năng mới sau những việc khó.
+- **Đội bot.** Tạo nhiều bot, mỗi bot một vai trò, mô hình và trí nhớ riêng.
 
 ## Dữ liệu của bạn ở đâu?
 
-Lịch sử trò chuyện, trí nhớ, cài đặt và các file bot tạo ra được lưu trên máy của bạn. Khi bot cần suy nghĩ, nội dung liên quan được gửi tới nhà cung cấp mô hình AI mà **bạn tự chọn** (ví dụ OpenAI, Anthropic, Google Gemini), hoặc ở lại trên máy nếu bạn dùng mô hình chạy cục bộ như Ollama.
+Lịch sử trò chuyện, trí nhớ, cài đặt và các file bot tạo ra được lưu trên máy của bạn, trong thư mục dữ liệu `~/.vibervnbot` (trên Windows là `%USERPROFILE%\.vibervnbot`). Nếu bạn từng dùng bản Lite cũ, dữ liệu ở `~/.viberbot-lite` được sao chép sang thư mục mới, không ghi đè file đã có.
 
-<Tip>
+Khi bot cần suy nghĩ, nội dung liên quan được gửi tới nhà cung cấp mô hình AI mà **bạn tự chọn** (ví dụ OpenAI, Anthropic, Google Gemini, OpenRouter, Fireworks, xAI), hoặc tới endpoint bạn tự trỏ tới.
+
 Mới dùng lần đầu? Đi thẳng tới [Bắt đầu nhanh](/bat-dau-nhanh) để có câu trả lời đầu tiên trong vài phút.
-</Tip>

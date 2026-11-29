@@ -34,7 +34,7 @@ export function Channels() {
               { icon: Smartphone, t: "Telegram và Zalo", d: "Nhắn như với một người, gửi ảnh, file hay tin nhắn thoại." },
               { icon: QrCode, t: "Mở trên điện thoại", d: "Quét mã QR để dùng toàn bộ ứng dụng trên điện thoại qua HTTPS." },
               { icon: Link2, t: "Liên kết thiết bị", d: "Giao việc cho một máy khác ở nhà hay văn phòng mà không cần mở cổng mạng." },
-              { icon: Laptop, t: "Desktop và dòng lệnh", d: "Ứng dụng desktop cho mọi người, lệnh vibervnbot cho người thích terminal." },
+              { icon: Laptop, t: "Desktop và dòng lệnh", d: "Ứng dụng desktop cho mọi người, kèm dòng lệnh cho người thích terminal." },
             ].map((x) => (
               <div key={x.t} className="glass rounded-2xl p-4">
                 <x.icon className="mb-3 size-5 text-emerald-300" />

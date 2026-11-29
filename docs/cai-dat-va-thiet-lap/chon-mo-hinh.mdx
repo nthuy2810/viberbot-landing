@@ -4,27 +4,36 @@ description: "Kết nối nhà cung cấp mô hình AI bằng tài khoản hoặ
 icon: "microchip"
 ---
 
-ViberVN Bot không đi kèm mô hình AI riêng. Bạn chọn nhà cung cấp mình muốn và trả phí trực tiếp cho họ (hoặc dùng mô hình miễn phí chạy trên máy).
+ViberVN Bot không đi kèm mô hình AI riêng. Bạn chọn nhà cung cấp mình muốn và trả phí trực tiếp cho họ, hoặc trỏ tới endpoint tự chạy.
 
 ## Lần đầu mở ứng dụng
 
-Màn hình **Hãy thiết lập ViberVN Bot cho bạn** hỏi bạn muốn dùng nhà cung cấp nào. Đăng nhập tài khoản, hoặc bấm **Tôi đã có khóa API**, chọn nhà cung cấp, dán khóa vào ô **Dán khóa API** (chưa có thì bấm **Lấy khóa**) rồi bấm **Kết nối**. Chưa có sẵn khóa thì bấm **Tôi sẽ chọn nhà cung cấp sau** để thiết lập sau.
+Thẻ thiết lập liệt kê các cách đăng nhập (Fireworks, các tài khoản đăng nhập, OpenRouter) cùng hai liên kết:
 
-<Frame caption="Màn hình thiết lập lần đầu › Tôi đã có khóa API">
+- **I have an API key** — chọn nhà cung cấp, dán khóa (ô dán khóa), rồi kết nối. Chưa có khóa thì mở liên kết lấy khóa của nhà cung cấp đó.
+- **I'll choose a provider later** — vào ứng dụng và thiết lập sau. Lần mở sau sẽ không hiện lại thẻ này.
+
+Nhà cung cấp hiện trên bước dán khóa: **Fireworks AI**, **OpenRouter**, **OpenAI**, **Google Gemini**, **xAI**.
+
+Sau khi kết nối, ứng dụng cho biết mô hình mặc định rồi bấm **Start chatting**.
+
+<Frame caption="Màn hình thiết lập lần đầu, bước dán khóa API">
   <img src="/images/02-onboarding-api-key.png" alt="Chọn nhà cung cấp và dán khóa API" />
 </Frame>
 
 ## Đổi mô hình mặc định
 
-Mở **Cài đặt → Model → Model chính**, chọn **Nhà cung cấp** và **Model** rồi bấm **Áp dụng**. Mô hình này được dùng cho cuộc trò chuyện mới, việc chạy theo lịch và các bot phụ.
+Mở **Settings → Model → Main model**, chọn nhà cung cấp và mô hình, rồi bấm **Apply**. Mô hình này được dùng cho cuộc trò chuyện mới, việc chạy theo lịch và các bot.
 
-<Frame caption="Cài đặt › Model › Model chính">
+Bạn có thể đổi phạm vi (**scope**): `@global` hoặc một Bot cụ thể.
+
+<Frame caption="Settings → Model → Main model">
   <img src="/images/24-settings-model.png" alt="Cài đặt Model chính" />
 </Frame>
 
 ## Đổi mô hình cho một cuộc trò chuyện
 
-Bấm vào tên mô hình trong ô nhắn tin (bên trái nút micro) để chọn mô hình khác chỉ cho cuộc trò chuyện đang mở. Ô **Tìm model** giúp tìm nhanh, ngôi sao cạnh một mô hình đánh dấu nó là yêu thích.
+Bấm tên mô hình trong ô nhắn tin để chọn mô hình khác chỉ cho cuộc trò chuyện đang mở.
 
 <Tip>
 Đổi mô hình giữa một cuộc trò chuyện dài làm lần trả lời tiếp theo tốn phí hơn, vì mô hình mới phải đọc lại toàn bộ hội thoại. Với việc mới, mở cuộc trò chuyện mới sẽ tiết kiệm hơn.
@@ -34,22 +43,24 @@ Bấm vào tên mô hình trong ô nhắn tin (bên trái nút micro) để ch�
 
 | Nhà cung cấp | Cách kết nối | Ghi chú |
 |---|---|---|
-| OpenAI | Khóa API | Lấy khóa ở trang quản lý API của OpenAI |
-| Anthropic | Khóa API | Lấy khóa ở Anthropic Console |
-| Google Gemini | Khóa API | Lấy khóa ở Google AI Studio |
-| OpenRouter | Khóa API | Một khóa dùng được nhiều mô hình của nhiều hãng |
-| xAI Grok | Đăng nhập tài khoản | Đăng nhập qua trình duyệt |
-| Ollama | Chạy trên máy | Miễn phí, dữ liệu không rời khỏi máy, cần máy đủ mạnh |
-| Endpoint tuỳ chỉnh | Địa chỉ + khóa | Bất kỳ dịch vụ nào tương thích OpenAI hoặc Anthropic |
+| Fireworks AI | Khóa API | Mô hình frontier do Fireworks lưu trữ |
+| OpenRouter | Khóa API | Một khóa dùng được nhiều mô hình của nhiều hãng; lựa chọn mặc định tốt khi mới cài |
+| OpenAI | Khóa API, hoặc đăng nhập tài khoản (ChatGPT / Codex) ở **Providers → Accounts** | Lấy khóa tại trang API của OpenAI |
+| Google Gemini | Khóa API | Lấy khóa tại Google AI Studio |
+| xAI Grok | Khóa API, hoặc đăng nhập tài khoản ở **Accounts** | Lấy khóa tại console xAI |
+| Anthropic | Đăng nhập tài khoản ở **Accounts**, hoặc khóa / endpoint tuỳ chỉnh | Tuỳ cách nhà cung cấp được cấu hình trên máy bạn |
+| Endpoint tuỳ chỉnh | Địa chỉ + khóa | Dịch vụ tương thích OpenAI hoặc Anthropic, kể cả mô hình tự chạy trên máy (ví dụ Ollama qua API tương thích) |
+
+Bản v0.9.6 chưa có trang **Settings → Local models** riêng. Muốn dùng mô hình chạy trên máy, thêm một **Custom Endpoint** trỏ tới API local.
 
 ## Thêm hoặc đổi khóa API
 
-Mở **Cài đặt → Model → Nhà cung cấp → Khóa API** để thêm hoặc thay khóa. Mục **Endpoint tuỳ chỉnh** ngay bên dưới dùng cho dịch vụ tương thích OpenAI hoặc mô hình tự chạy.
+Mở **Settings → Model → Providers → API keys** để thêm hoặc thay khóa. **Custom Endpoints** nằm ngay trong nhóm Providers.
 
-<Frame caption="Cài đặt › Model › Nhà cung cấp › Khóa API">
+<Frame caption="Settings → Model → Providers → API keys">
   <img src="/images/25-settings-providers-api-keys.png" alt="Cài đặt khóa API cho nhà cung cấp" />
 </Frame>
 
 <Note>
-Khóa API được lưu trên máy của bạn. Đừng chia sẻ khóa cho người khác. Nếu nghi ngờ khóa bị lộ, hãy thu hồi nó ở trang của nhà cung cấp và tạo khóa mới.
+Khóa API được lưu trên máy của bạn (trong thư mục dữ liệu `~/.vibervnbot`). Đừng chia sẻ khóa. Nếu nghi khóa bị lộ, thu hồi nó ở trang của nhà cung cấp và tạo khóa mới.
 </Note>

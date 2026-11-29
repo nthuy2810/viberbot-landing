@@ -1,6 +1,6 @@
 ---
 title: "Khắc phục sự cố"
-description: "Cách xử lý các lỗi hay gặp khi cài và dùng ViberVN Bot."
+description: "Cách xử lý các lỗi hay gặp khi cài và dùng ViberVN Bot v0.9.6."
 icon: "wrench"
 ---
 
@@ -12,51 +12,40 @@ icon: "wrench"
     Import-Certificate -FilePath .\ViberVN-signing.cer -CertStoreLocation Cert:\LocalMachine\TrustedPeople
     ```
 
-    Sau đó mở lại file `.msix`.
-  </Accordion>
-  <Accordion title="Phần mềm diệt virus chặn file uv.exe">
-    Đây là báo nhầm. `uv.exe` là công cụ quản lý môi trường Python mà ứng dụng dùng. Thêm thư mục ứng dụng vào danh sách loại trừ của phần mềm diệt virus (loại trừ **thư mục**, không phải từng file, vì file thay đổi mỗi lần cập nhật).
+    Sau đó mở lại file `.msix`. Chỉ tải bộ cài từ [trang tải](https://viberbot.viber.vn/#download) hoặc [GitHub Releases v0.9.6](https://github.com/nthuy2810/viberbot-landing/releases/tag/v0.9.6).
   </Accordion>
   <Accordion title="macOS báo ứng dụng bị hỏng hoặc không mở được">
-    Vào **System Settings → Privacy & Security → Open Anyway**. Nếu vẫn lỗi, mở Terminal và chạy:
+    Ứng dụng nằm ở `/Applications/ViberVN Bot Lite.app` và đã được ký ad-hoc khi đóng gói. Vào **System Settings → Privacy & Security → Open Anyway**. Nếu vẫn lỗi, chạy:
 
     ```bash
-    xattr -dr com.apple.quarantine "/Applications/ViberVN Bot.app"
-    codesign --force --deep --sign - "/Applications/ViberVN Bot.app"
+    xattr -dr com.apple.quarantine "/Applications/ViberVN Bot Lite.app"
     ```
+
+    Không cần chạy `codesign` thêm.
   </Accordion>
   <Accordion title="Bot không trả lời, báo lỗi mô hình">
-    Kiểm tra khóa API ở **Cài đặt → Nhà cung cấp**: khóa còn hạn, tài khoản còn tiền, đúng mô hình. Thử đổi sang mô hình khác trong ô nhắn tin để xem lỗi ở nhà cung cấp hay ở máy.
+    Kiểm tra khóa hoặc đăng nhập ở **Settings → Model → Providers**. Khóa còn hạn, tài khoản còn tiền, đúng mô hình. Thử đổi mô hình trong ô nhắn tin để xem lỗi ở nhà cung cấp hay ở máy.
   </Accordion>
-  <Accordion title="Ứng dụng báo mất kết nối, hiện nút Kết nối lại">
-    Bấm **Kết nối lại**. Nếu không được, thoát hẳn ứng dụng và mở lại.
+  <Accordion title="Ứng dụng báo mất kết nối Gateway">
+    Mở **Settings → Gateways → This window** để xem trạng thái liên kết tới backend local. Thoát hẳn ứng dụng rồi mở lại. Nếu bạn đã **Switch** sang một Saved connection, thử chuyển về local hoặc kiểm tra URL Host.
   </Accordion>
-  <Accordion title="Telegram không nhận tin nhắn">
-    1. Ứng dụng trên máy tính phải đang chạy.
-    2. Kiểm tra ID của bạn có trong **Người dùng được phép**.
-    3. Sau khi đổi cài đặt, bấm **Khởi động lại ngay** trên trang Nhắn tin.
-    4. Chạy `vibervnbot gateway restart` nếu vẫn không được.
+  <Accordion title="Không mở được trên điện thoại">
+    Dùng **Settings → Gateways → Phone & web**, đặt mật khẩu ít nhất 8 ký tự rồi lưu. Máy tính phải đang chạy ứng dụng và có mạng. Đổi mật khẩu sẽ đăng xuất các thiết bị cũ.
+  </Accordion>
+  <Accordion title="Không thấy kết nối Telegram hoặc Zalo">
+    Đúng với v0.9.6: tab **Plugins → Messaging** ghi **Not available yet** và chưa cho thiết lập kênh bên ngoài. Để nhắn từ điện thoại, dùng **Settings → Gateways → Phone & web**.
   </Accordion>
   <Accordion title="Tự động hóa không chạy đúng giờ">
-    Máy tính phải bật và không ngủ vào giờ chạy. Bật **Cài đặt → Nâng cao → Giữ máy tính thức**. Xem tab **Lượt chạy** trong Tự động hóa để biết lần chạy gần nhất bị lỗi gì. Nếu bạn đặt giờ yên tĩnh, việc trong khoảng đó sẽ chạy khi hết giờ.
+    Máy tính phải bật và không ngủ vào giờ chạy. Bật **Settings → Advanced → Desktop & startup → Keep this computer awake** (chọn **While working** hoặc **Always**). Xem lịch sử chạy trong mục tự động hóa để biết lần gần nhất bị lỗi gì.
   </Accordion>
-  <Accordion title="Cửa sổ đăng nhập Host hiện JSON Not Found">
-    Ứng dụng đang mở `https://…/login` nhưng Host chưa có trang đăng nhập. Cần ViberVN Host **v0.2.0** trở lên. Kiểm tra `https://host.codefuel.space/login` phải ra form tiếng Việt, không phải JSON lỗi.
+  <Accordion title="Không nối được ViberVN Host">
+    Thêm URL trong **Settings → Gateways → Saved connections** rồi bấm **Switch**. Host cần bản đủ mới, có trang đăng nhập HTTPS. Mỗi tài khoản Host giữ khóa mô hình riêng. Nếu chỉ cần nhắn từ điện thoại khi laptop đang mở, dùng **Phone & web** cho đơn giản.
   </Accordion>
-  <Accordion title="Cài đặt → Model báo không tải được">
-    Ở chế độ Remote gateway, ứng dụng gọi `/api/config` và `/api/model/*` trên Host. Bản Host cũ thiếu các API này. Cập nhật Host lên v0.2.0, đăng nhập lại, rồi bấm tải lại. Mỗi người dùng đặt khóa mô hình của riêng mình trên Host.
-  </Accordion>
-  <Accordion title="Không đổi được nơi chạy máy tính / sandbox không khởi động">
-    Cần Host **v0.3.0** trở lên để dùng sandbox Docker trên VPS. Chọn **Sandbox trên Host / VPS** (Local VM khi đang nối Remote gateway). Image phải có trên VPS (`vibervnbot-sandbox:desktop`). Chế độ này **vẫn chạy khi bạn tắt PC**. Nếu bạn chọn SSH hoặc PC/Local VM trên máy bạn, bot sẽ dừng khi máy đó tắt — đó là đúng hành vi, không phải lỗi.
-  </Accordion>
-  <Accordion title="Dùng Host nhưng tắt máy thì bot có còn chạy?">
-    Có, nếu máy tính của bot đang ở chế độ **sandbox trên Host/VPS**. Agent, phiên chat, lịch tự động (cron) và container đều chạy trên VPS; ứng dụng desktop chỉ cần mở lại để xem. Nếu đang chọn SSH hoặc PC/Local VM trên máy bạn thì tắt máy sẽ dừng chế độ đó.
+  <Accordion title="Bot Computer / Local VM không khởi động">
+    Mở **Settings → Workspace → Bot computer**. **Local VM** cần Docker trên máy bạn. **This device** không dùng sandbox riêng. **Off** tắt hẳn máy tính của bot. Bot dừng khi máy chứa nó tắt — đó là đúng hành vi.
   </Accordion>
   <Accordion title="Bị chặn bởi trang web khi bot dùng trình duyệt">
-    Một số trang chặn trình duyệt tự động. Mở **Xem máy tính**, bấm **Điều khiển** để tự vượt bước kiểm tra, rồi **Dừng** để trả máy lại cho bot.
-  </Accordion>
-  <Accordion title="Vẫn dùng Local gateway được không?">
-    Được. Local gateway không đổi: trong **Cài đặt → Gateway** chọn **Local**, không nhập Remote URL. Chat, Local VM (Docker trên máy bạn) và PC này chạy hết trên máy bạn như trước. Xem [Máy tính của bot](/huong-dan/may-tinh) cho ảnh desktop Local VM/sandbox (file manager, Chrome, terminal).
+    Mở màn hình Bot Computer, giành quyền điều khiển để tự vượt bước kiểm tra, rồi trả máy lại cho bot.
   </Accordion>
 </AccordionGroup>
 
@@ -64,15 +53,17 @@ icon: "wrench"
 
 | Hệ điều hành | Thư mục |
 |---|---|
-| Windows | `%LOCALAPPDATA%\vibervnbot` |
+| Windows | `%USERPROFILE%\.vibervnbot` |
 | macOS, Linux | `~/.vibervnbot` |
 
-Sao lưu thư mục này để giữ toàn bộ cài đặt, trí nhớ và lịch sử trò chuyện.
+Nếu bạn từng dùng bản Lite cũ, dữ liệu ở `~/.viberbot-lite` được sao chép sang thư mục mới (không ghi đè file đã có). Sao lưu thư mục này để giữ cài đặt, trí nhớ và lịch sử trò chuyện. Gỡ ứng dụng không xoá thư mục này.
 
 ## Tự kiểm tra
 
+Nếu lệnh CLI có trên PATH:
+
 ```bash
-vibervnbot doctor
+viberbot doctor
 ```
 
-Lệnh này kiểm tra cấu hình, kết nối mô hình và các thành phần đi kèm, rồi chỉ ra cách sửa.
+Nếu không, dùng **Settings → Command center → System**.

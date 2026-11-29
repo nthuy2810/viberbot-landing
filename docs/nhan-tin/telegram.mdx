@@ -1,58 +1,20 @@
 ---
 title: "Telegram"
-description: "Kết nối bot với Telegram để giao việc từ điện thoại."
+description: "Telegram được liệt kê trong Plugins, nhưng chưa thiết lập được ở ViberVN Bot Lite v0.9.6."
 icon: "telegram"
 ---
 
-## Cách nhanh: tạo bot bằng mã QR
-
-<Note>
-Nút **Tạo bằng mã QR** chỉ có trong ứng dụng cài trên máy tính. Nếu không thấy nút này, dùng cách thủ công bên dưới.
-</Note>
-
-<Steps>
-  <Step title="Mở trang Telegram">
-    Vào **Plugin → Nhắn tin → Telegram**.
-  </Step>
-  <Step title="Chọn Thiết lập nhanh">
-    Bấm **Tạo bằng mã QR**.
-  </Step>
-  <Step title="Quét mã bằng Telegram">
-    Quét mã bằng ứng dụng Telegram trên điện thoại (hoặc bấm **Mở Telegram** nếu đang dùng Telegram trên máy tính) và xác nhận. ViberVN Bot tự tạo bot, nhận diện ID Telegram của bạn để chỉ bạn nhắn được với bot, lưu thông tin và khởi động lại kết nối.
-  </Step>
-  <Step title="Nhắn thử">
-    Mở bot vừa tạo trong Telegram và gửi “Chào bạn”.
-  </Step>
-</Steps>
-
-## Cách thủ công: tự tạo bot với BotFather
-
-<Steps>
-  <Step title="Tạo bot">
-    Trong Telegram, tìm **@BotFather**, gửi `/newbot`, đặt tên hiển thị và tên người dùng (phải kết thúc bằng `bot`, ví dụ `minh_tro_ly_bot`).
-  </Step>
-  <Step title="Sao chép token">
-    BotFather gửi cho bạn một **token** dạng `123456789:ABCdef…`. Giữ bí mật token này.
-  </Step>
-  <Step title="Lấy ID Telegram của bạn">
-    Nhắn cho **@userinfobot** để biết ID số của bạn.
-  </Step>
-  <Step title="Dán vào ứng dụng">
-    Ở **Plugin → Nhắn tin → Telegram**, dán token vào ô **Token bot**, điền ID của bạn vào **ID người dùng Telegram được phép** rồi bấm **Lưu thay đổi**. Ô **Webhook secret** có thể để trống.
-
-    <Frame caption="Plugin › Nhắn tin › Telegram">
-      <img src="/images/22-plugins-messaging-telegram.png" alt="Form kết nối Telegram trong Plugin › Nhắn tin" />
-    </Frame>
-  </Step>
-</Steps>
-
 <Warning>
-Ai có token đều điều khiển được bot. Nếu lỡ để lộ, gửi `/revoke` cho @BotFather để thu hồi rồi tạo token mới.
+Trong **ViberVN Bot Lite v0.9.6**, trò chuyện với bot từ Telegram **chưa được phục vụ**. Tab **Plugins → Messaging** hiện Telegram với dòng **Not available yet**, kèm ghi chú không có gì ở đây để thiết lập. Không có nút **Tạo bằng mã QR**, cũng không có form token BotFather.
 </Warning>
 
-## Mẹo
+Muốn dùng bot khi không ngồi trước máy, hãy [mở ứng dụng trên điện thoại](/nhan-tin/dien-thoai) qua **Settings → Gateways → Phone & web**.
 
-- Gửi **tin nhắn thoại**, bot tự chuyển thành chữ.
-- Gửi ảnh, PDF, file Excel để bot đọc và xử lý.
-- Gõ `/sethome` trong cuộc trò chuyện với bot để nhận kết quả các [tự động hóa](/huong-dan/tu-dong-hoa) tại đây.
-- Muốn dùng bot trong nhóm, thêm bot vào nhóm và nhắc tên bot khi giao việc.
+## Bạn sẽ thấy gì trong ứng dụng
+
+1. Bấm **Plugins** ở thanh bên trái.
+2. Chọn tab **Messaging**.
+3. Ô **Telegram** (cùng các nền tảng khác) ghi **Not available yet**.
+4. Nút **Open Settings** mở Settings chung, không phải trang kết nối Telegram.
+
+Khi tính năng này được thêm ở phiên bản sau, trang này sẽ được cập nhật. Đừng cài bot Telegram thủ công với kỳ vọng v0.9.6 sẽ nhận tin.

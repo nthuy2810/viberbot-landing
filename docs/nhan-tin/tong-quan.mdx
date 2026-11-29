@@ -1,46 +1,48 @@
 ---
 title: "Nhắn tin với bot"
-description: "Giao việc cho bot từ Telegram, Zalo và các ứng dụng nhắn tin khác."
+description: "Cách dùng bot khi không ngồi trước máy tính, và những kênh chưa có trong v0.9.6."
 icon: "comments"
 ---
 
-Sau khi kết nối, bạn nhắn cho bot như nhắn với một người. Đó vẫn là **cùng một bot** với cùng trí nhớ và kỹ năng như trong ứng dụng trên máy tính.
+Cách dùng bot khi bạn không ngồi trước máy là [Mở trên điện thoại](/nhan-tin/dien-thoai): vào **Settings → Gateways → Phone & web**, đặt mật khẩu, rồi quét mã QR. Đó là **chính ứng dụng** (cùng cuộc trò chuyện và cài đặt), không phải một bot Telegram hay Zalo riêng.
 
 <CardGroup cols={2}>
-  <Card title="Telegram" icon="telegram" href="/nhan-tin/telegram">
-    Thiết lập nhanh bằng mã QR, hỗ trợ tin nhắn thoại, ảnh, file và nhóm.
-  </Card>
-  <Card title="Zalo" icon="comment-dots" href="/nhan-tin/zalo">
-    Qua Zalo Bot Platform chính thức, dùng được trong tin nhắn riêng và nhóm.
-  </Card>
   <Card title="Mở trên điện thoại" icon="qrcode" href="/nhan-tin/dien-thoai">
-    Dùng toàn bộ ứng dụng trên điện thoại bằng mã QR.
+    Dùng toàn bộ ứng dụng trên điện thoại qua mã QR (Phone & web).
   </Card>
   <Card title="Liên kết thiết bị" icon="link" href="/nhan-tin/lien-ket-thiet-bi">
-    Giao việc cho một máy khác ở nhà hay văn phòng.
+    Phone & web hoặc Saved connections. Bản v0.9.6 không còn lệnh peer.
+  </Card>
+  <Card title="Telegram" icon="telegram" href="/nhan-tin/telegram">
+    Có trong danh sách Plugins → Messaging, nhưng chưa dùng được ở v0.9.6.
+  </Card>
+  <Card title="Zalo" icon="comment-dots" href="/nhan-tin/zalo">
+    Chưa có trong ViberVN Bot Lite v0.9.6.
   </Card>
 </CardGroup>
 
-## Các kênh khác
+## Plugins → Messaging trong v0.9.6
 
-Bot còn kết nối được với Discord, Slack, WhatsApp, Signal, Email, Microsoft Teams, Matrix, LINE và nhiều kênh khác. Thiết lập trong **Plugin → Nhắn tin**.
+Cửa sổ **Plugins** (hàng **Plugins** ở thanh bên trái) có tab **Messaging**. Tab này liệt kê một số nền tảng (Telegram, Discord, Slack, Mattermost, Matrix, WhatsApp, Signal, Email, Feishu / Lark, WeCom, DingTalk, Home Assistant). Mỗi ô ghi **Not available yet**. Ứng dụng cũng ghi rõ: nói chuyện với bot từ các ứng dụng này **chưa được phục vụ**, nên không có gì ở đây để thiết lập.
 
-<Frame caption="Các kênh nhắn tin nằm ở cột bên trái của Plugin › Nhắn tin">
-  <img src="/images/22-plugins-messaging-telegram.png" alt="Danh sách kênh nhắn tin trong Plugin › Nhắn tin" />
-</Frame>
+Nút **Open Settings** trên tab đó chỉ mở Settings chung, không phải form kết nối Telegram hay Zalo.
 
-## Lệnh dùng trong ứng dụng nhắn tin
+Muốn nhắn từ điện thoại, hãy dùng [Phone & web](/nhan-tin/dien-thoai). Máy tính phải đang chạy ứng dụng.
+
+## Lệnh gõ trong ô nhắn tin trên máy tính
+
+Trong ô soạn thảo của ứng dụng desktop, gõ `/` để xem lệnh, hoặc `/help` để xem tóm tắt. Một số lệnh có sẵn ở v0.9.6:
 
 | Lệnh | Tác dụng |
 |---|---|
 | `/new` | Bắt đầu cuộc trò chuyện mới |
-| `/stop` | Dừng việc bot đang làm |
-| `/retry`, `/undo` | Trả lời lại, hoặc bỏ lượt vừa rồi |
-| `/model` | Xem hoặc đổi mô hình AI |
-| `/usage` | Xem mức dùng và chi phí |
-| `/status` | Xem trạng thái kết nối |
-| `/sethome` | Đặt cuộc trò chuyện này làm nơi nhận kết quả tự động hóa |
+| `/clear` | Xóa khung trò chuyện hiện tại |
+| `/model [id]` | Mở bộ chọn mô hình, hoặc đổi mô hình |
+| `/stop` | Dừng lượt đang chạy |
+| `/retry` | Chạy lại tin nhắn gần nhất của bạn |
+| `/undo [n]` | Lùi lại N lượt |
+| `/usage` | Xem mức dùng token của cuộc trò chuyện này |
+| `/settings` | Mở Settings |
+| `/palette` | Mở Command Palette (`Ctrl+K`) |
 
-<Note>
-Bot nhận tin nhắn khi ứng dụng trên máy tính đang chạy. Nếu máy tắt, tin nhắn sẽ được xử lý khi máy bật lại.
-</Note>
+Các lệnh kiểu `/sethome` (đặt cuộc trò chuyện trên Telegram làm nơi nhận tự động hóa) **không** có trong v0.9.6, vì kênh nhắn tin bên ngoài chưa được phục vụ.

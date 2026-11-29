@@ -1,95 +1,100 @@
 ---
 title: "Cài đặt"
-description: "Tải và cài ViberVN Bot trên Windows, macOS hoặc Linux."
+description: "Tải và cài ViberVN Bot Lite v0.9.6 trên Windows, macOS hoặc Linux."
 icon: "download"
 ---
+
+Bản phát hành hiện tại là **ViberVN Bot v0.9.6** (ứng dụng desktop Rust, gói macOS tên **ViberVN Bot Lite**). Bộ cài được lấy từ [GitHub Releases](https://github.com/nthuy2810/viberbot-landing/releases/tag/v0.9.6); trang này chỉ giữ đường dẫn ổn định, không lưu file trên máy chủ.
 
 ## Yêu cầu
 
 | Hệ điều hành | Phiên bản | Bộ cài |
 |---|---|---|
 | Windows | Windows 11 bản 22H2 trở lên, x64 | `.msix` + chứng chỉ `.cer` |
-| macOS | macOS 13 trở lên, Apple Silicon hoặc Intel | `.dmg` |
+| macOS | macOS 13 trở lên, Apple Silicon hoặc Intel | `.dmg` (có thêm `.zip` nếu cần) |
 | Linux | x86_64 hoặc arm64 | `.AppImage` |
 
-Các liên kết dưới đây luôn tải bản mới nhất:
+Các liên kết dưới đây luôn trỏ tới bản phát hành mới nhất:
 
-- **Windows 11 (x64):** [bộ cài .msix](/downloads/windows) và [chứng chỉ ViberVN-signing.cer](/downloads/windows-cert)
-- **macOS:** [Apple Silicon (M1 trở lên)](/downloads/mac-arm64) hoặc [Intel](/downloads/mac-x64)
-- **Linux:** [AppImage x86_64](/downloads/linux-x64) hoặc [AppImage arm64](/downloads/linux-arm64)
-
-Bộ cài được tải trực tiếp từ trang này.
+- **Windows 11 (x64):** [bộ cài .msix](https://viberbot.viber.vn/downloads/windows) và [chứng chỉ ViberVN-signing.cer](https://viberbot.viber.vn/downloads/windows-cert)
+- **macOS:** [Apple Silicon (M1 trở lên)](https://viberbot.viber.vn/downloads/mac-arm64) hoặc [Intel](https://viberbot.viber.vn/downloads/mac-x64). Nếu cần, dùng bản [.zip Apple Silicon](https://viberbot.viber.vn/downloads/mac-arm64-zip) hoặc [.zip Intel](https://viberbot.viber.vn/downloads/mac-x64-zip).
+- **Linux:** [AppImage x86_64](https://viberbot.viber.vn/downloads/linux-x64) hoặc [AppImage arm64](https://viberbot.viber.vn/downloads/linux-arm64)
 
 <Tabs>
   <Tab title="Windows">
     <Steps>
       <Step title="Tải hai file">
-        Tải file `VibervnbotBundled-…-win-x64.msix` và file chứng chỉ `ViberVN-signing.cer`.
+        Tải `VibervnbotBundled-0.9.6-win-x64.msix` và chứng chỉ `ViberVN-signing.cer`.
       </Step>
       <Step title="Tin cậy chứng chỉ (chỉ làm một lần)">
-        Mở **PowerShell** bằng quyền Administrator (chuột phải vào PowerShell, chọn *Run as administrator*), di chuyển tới thư mục chứa file vừa tải rồi chạy:
+        Bộ cài được ký bằng chứng chỉ của ViberVN, chưa phải nhà phát hành mà Windows tin cậy sẵn. Mở **PowerShell** bằng quyền Administrator, vào thư mục chứa file vừa tải rồi chạy:
 
         ```powershell
         Import-Certificate -FilePath .\ViberVN-signing.cer -CertStoreLocation Cert:\LocalMachine\TrustedPeople
         ```
       </Step>
       <Step title="Cài ứng dụng">
-        Nhấp đúp file `.msix` và chọn **Install**. Sau khi cài xong, mở ViberVN Bot từ menu Start.
+        Nhấp đúp file `.msix` và chọn **Install**. Sau khi cài xong, mở ứng dụng từ menu Start. Gói cài đặt hiện tên **ViberVN Bot Rust** — đó là bản Rust v0.9.6 của ViberVN Bot.
       </Step>
     </Steps>
   </Tab>
   <Tab title="macOS">
     <Steps>
       <Step title="Chọn đúng bản">
-        Máy dùng chip M1, M2, M3… tải bản **Apple Silicon** (`mac-arm64.dmg`). Máy chip Intel tải bản **Intel** (`mac-x64.dmg`).
+        Máy chip M1, M2, M3… tải bản **Apple Silicon** (`mac-arm64.dmg`). Máy chip Intel tải bản **Intel** (`mac-x64.dmg`).
       </Step>
       <Step title="Kéo vào Applications">
-        Mở file `.dmg` và kéo ViberVN Bot vào thư mục **Applications**.
+        Mở file `.dmg` và kéo **ViberVN Bot Lite** vào thư mục **Applications**.
       </Step>
       <Step title="Mở lần đầu">
-        macOS sẽ chặn lần đầu vì ứng dụng tải từ Internet. Vào **System Settings → Privacy & Security**, kéo xuống và chọn **Open Anyway**.
+        Ứng dụng đã được ký ad-hoc khi đóng gói. macOS vẫn có thể chặn lần đầu vì file tải từ Internet. Vào **System Settings → Privacy & Security**, kéo xuống và chọn **Open Anyway**.
 
-        Nếu vẫn không mở được, mở ứng dụng **Terminal** và chạy:
-
-        ```bash
-        xattr -dr com.apple.quarantine "/Applications/ViberVN Bot.app"
-        ```
-
-        Nếu macOS báo ứng dụng bị hỏng, chạy thêm lệnh sau rồi mở lại:
+        Nếu vẫn không mở được, chạy trong Terminal:
 
         ```bash
-        codesign --force --deep --sign - "/Applications/ViberVN Bot.app"
+        xattr -dr com.apple.quarantine "/Applications/ViberVN Bot Lite.app"
         ```
+
+        Không cần chạy `codesign` thêm.
       </Step>
     </Steps>
   </Tab>
   <Tab title="Linux">
     <Steps>
       <Step title="Tải đúng kiến trúc">
-        Máy thông thường tải bản `x86_64`. Máy ARM (ví dụ Raspberry Pi 64-bit) tải bản `arm64`.
+        Máy thông thường tải bản `x86_64`. Máy ARM 64-bit tải bản `arm64`.
       </Step>
       <Step title="Cho phép chạy và mở">
         ```bash
-        chmod +x VibervnbotBundled-*-linux-x86_64.AppImage
-        ./VibervnbotBundled-*-linux-x86_64.AppImage
+        chmod +x VibervnbotBundled-0.9.6-linux-x86_64.AppImage
+        ./VibervnbotBundled-0.9.6-linux-x86_64.AppImage
         ```
+
+        Với bản ARM, đổi tên file thành `VibervnbotBundled-0.9.6-linux-arm64.AppImage`.
       </Step>
     </Steps>
   </Tab>
 </Tabs>
 
 <Warning>
-Bộ cài chưa được ký bởi nhà phát hành mà hệ điều hành tin cậy sẵn, nên mỗi hệ điều hành sẽ cảnh báo **một lần** khi cài. Đây là điều bình thường. Chỉ tải bộ cài từ trang phát hành chính thức.
+Bộ cài chưa được ký bởi nhà phát hành mà hệ điều hành tin cậy sẵn, nên mỗi hệ điều hành sẽ cảnh báo **một lần** khi cài. Đây là điều bình thường. Chỉ tải bộ cài từ [viberbot.viber.vn](https://viberbot.viber.vn/#download) hoặc [GitHub Releases v0.9.6](https://github.com/nthuy2810/viberbot-landing/releases/tag/v0.9.6).
 </Warning>
 
 ## Cập nhật lên bản mới
 
-Tải bộ cài bản mới và **cài đè** lên bản cũ. Lịch sử trò chuyện, trí nhớ và cài đặt của bạn được giữ nguyên.
+Trong ứng dụng, mở **Settings → About → Version & updates**, bấm **Check for updates**. Nếu có bản mới, chọn **Update and restart**. Bạn cũng có thể tải bộ cài mới và cài đè lên bản cũ.
+
+Lịch sử trò chuyện, trí nhớ và cài đặt nằm ngoài thư mục chương trình (xem bên dưới) nên được giữ nguyên.
 
 ## Gỡ cài đặt
 
-- **Windows:** Settings → Apps → Installed apps → ViberVN Bot → Uninstall.
-- **macOS:** kéo ViberVN Bot từ Applications vào Thùng rác.
+- **Windows:** Settings → Apps → Installed apps → ViberVN Bot Rust → Uninstall.
+- **macOS:** kéo **ViberVN Bot Lite** từ Applications vào Thùng rác.
 - **Linux:** xoá file `.AppImage`.
 
-Gỡ ứng dụng không xoá dữ liệu của bạn. Xem [Khắc phục sự cố](/khac-phuc-su-co) nếu muốn xoá sạch.
+Gỡ ứng dụng **không** xoá dữ liệu của bạn. Dữ liệu nằm ở:
+
+- macOS và Linux: `~/.vibervnbot`
+- Windows: `%USERPROFILE%\.vibervnbot`
+
+Xem [Khắc phục sự cố](/khac-phuc-su-co) nếu muốn xoá sạch.
