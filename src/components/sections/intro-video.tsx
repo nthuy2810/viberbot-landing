@@ -20,15 +20,6 @@ export function IntroVideo() {
             Video giới thiệu ViberVN Bot v0.9.6, lồng tiếng tiếng Việt.
           </video>
         </div>
-        <p className="mt-4 text-center text-sm text-muted-foreground">
-          Quay từ app thật, có lời thoại tiếng Việt. Dài khoảng 2 phút.{" "}
-          <a
-            href="/video/viberbot-v0.9.6-promo-square.mp4"
-            className="font-medium text-emerald-300 underline-offset-4 hover:underline"
-          >
-            Xem bản vuông 1 phút
-          </a>
-        </p>
       </div>
     </section>
   );
