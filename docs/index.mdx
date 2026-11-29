@@ -7,7 +7,7 @@ description: "ViberVN Bot là trợ lý AI cá nhân chạy trên máy tính c�
 
 ViberVN Bot là một trợ lý AI chạy ngay trên máy tính của bạn. Bạn nhắn việc bằng tiếng Việt, bot tự tìm thông tin, dùng trình duyệt, tạo file, chạy việc theo lịch và báo lại cho bạn trong ứng dụng hoặc qua kênh nhắn tin bạn đã kết nối.
 
-Bản hiện tại là **ViberVN Bot v0.9.6** (ứng dụng desktop viết bằng Rust, còn gọi là ViberVN Bot Lite). Bộ cài được phát hành trên [GitHub Releases](https://github.com/nthuy2810/viberbot-landing/releases/tag/v0.9.6) và trang [Tải ứng dụng](https://viberbot.viber.vn/#download).
+Bản hiện tại là **ViberVN Bot v0.9.6** (ứng dụng desktop viết lại bằng Rust, thay bản Electron trước đây). Bộ cài được phát hành trên [GitHub Releases](https://github.com/nthuy2810/viberbot-landing/releases/tag/v0.9.6) và trang [Tải ứng dụng](https://viberbot.viber.vn/#download).
 
 <Frame>
   <img src="/images/04-chat-reply.png" alt="Bot trả lời một yêu cầu trong cửa sổ trò chuyện" />
@@ -24,8 +24,10 @@ Bản hiện tại là **ViberVN Bot v0.9.6** (ứng dụng desktop viết bằn
 
 ## Dữ liệu của bạn ở đâu?
 
-Lịch sử trò chuyện, trí nhớ, cài đặt và các file bot tạo ra được lưu trên máy của bạn, trong thư mục dữ liệu `~/.vibervnbot` (trên Windows là `%USERPROFILE%\.vibervnbot`). Nếu bạn từng dùng bản Lite cũ, dữ liệu ở `~/.viberbot-lite` được sao chép sang thư mục mới, không ghi đè file đã có.
+Lịch sử trò chuyện, trí nhớ, cài đặt và các file bot tạo ra được lưu trên máy của bạn, trong thư mục dữ liệu `~/.vibervnbot` (trên Windows là `%USERPROFILE%\.vibervnbot`). Nếu bạn từng dùng bản cũ, dữ liệu ở `~/.viberbot-lite` được sao chép sang thư mục mới, không ghi đè file đã có.
 
 Khi bot cần suy nghĩ, nội dung liên quan được gửi tới nhà cung cấp mô hình AI mà **bạn tự chọn** (ví dụ OpenAI, Anthropic, Google Gemini, OpenRouter, Fireworks, xAI), hoặc tới endpoint bạn tự trỏ tới.
+
+Xem [Có gì mới trong v0.9.6](/moi-trong-v0-9-6) để biết những thay đổi chính và các lỗi đã biết.
 
 Mới dùng lần đầu? Đi thẳng tới [Bắt đầu nhanh](/bat-dau-nhanh) để có câu trả lời đầu tiên trong vài phút.

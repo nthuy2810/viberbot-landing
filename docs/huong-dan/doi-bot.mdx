@@ -36,6 +36,16 @@ Bấm vào một bot để vào **cuộc trò chuyện chính** của nó. Đây
 - Tạo **nhóm chat** để nhiều bot cùng bàn một chủ đề.
 - Sắp xếp bot vào **mục** (ví dụ Khách hàng, Nội bộ) và **ẩn** bot ít dùng mà không làm dừng lịch làm việc của nó.
 
+## Subagent
+
+Với việc nhiều phần, bot có thể tự chia nhỏ và giao từng phần cho các **subagent** chạy song song. Thẻ **Subagents** dưới cuộc trò chuyện hiện từng việc con, trạng thái (**Done**) và thời gian chạy. Khi xong, bot gộp kết quả lại thành một câu trả lời.
+
+Bạn chỉ cần giao việc như bình thường, ví dụ *"Viết 3 caption Facebook cho quán và gợi ý 5 món cho menu Tết"*. Mô hình dùng cho subagent chỉnh ở **Settings → Model → Subagents**.
+
+<Frame caption="Hai subagent chạy song song, bot gộp kết quả">
+  <img src="/images/40-subagents.png" alt="Thẻ Subagents · 2 done dưới câu trả lời đã gộp: 3 caption Facebook và bảng menu 5 món" />
+</Frame>
+
 ## Cài đặt riêng cho từng bot
 
 Khi có từ hai bot trở lên, cửa sổ **Plugins** có hàng **Configuring:** để chọn bot mà tab Connectors / Skills / Extensions đang chỉnh. Nút **Configure** trên một bot chuyển sang bot đó.

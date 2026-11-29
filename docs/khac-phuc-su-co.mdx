@@ -15,7 +15,7 @@ icon: "wrench"
     Sau đó mở lại file `.msix`. Chỉ tải bộ cài từ [trang tải](https://viberbot.viber.vn/#download) hoặc [GitHub Releases v0.9.6](https://github.com/nthuy2810/viberbot-landing/releases/tag/v0.9.6).
   </Accordion>
   <Accordion title="macOS báo ứng dụng bị hỏng hoặc không mở được">
-    Ứng dụng nằm ở `/Applications/ViberVN Bot Lite.app` và đã được ký ad-hoc khi đóng gói. Vào **System Settings → Privacy & Security → Open Anyway**. Nếu vẫn lỗi, chạy:
+    Ở bản v0.9.6, ứng dụng nằm ở `/Applications/ViberVN Bot Lite.app` (tên file cũ) và đã được ký ad-hoc khi đóng gói. Vào **System Settings → Privacy & Security → Open Anyway**. Nếu vẫn lỗi, chạy:
 
     ```bash
     xattr -dr com.apple.quarantine "/Applications/ViberVN Bot Lite.app"
@@ -49,6 +49,30 @@ icon: "wrench"
   </Accordion>
 </AccordionGroup>
 
+## Lỗi đã biết trong v0.9.6
+
+<AccordionGroup>
+  <Accordion title="Linux: AppImage mở lên nhưng backend không khởi động">
+    Ở bản AppImage v0.9.6, backend đóng gói có thể chỉ in phần trợ giúp dòng lệnh rồi thoát, nên ứng dụng không kết nối được backend. Cách chạy tạm: giải nén AppImage và trỏ ứng dụng tới backend qua một đường dẫn khác.
+
+    ```bash
+    ./VibervnbotBundled-0.9.6-linux-x86_64.AppImage --appimage-extract
+    ln -s "$PWD/squashfs-root/lib/backend/main.mjs" "$PWD/backend-entry.mjs"
+    VIBERBOT_BACKEND_MAIN="$PWD/backend-entry.mjs" \
+    VIBERBOT_NODE="$PWD/squashfs-root/lib/runtime/node" \
+      ./squashfs-root/AppRun
+    ```
+
+    Với bản ARM, đổi tên file thành `VibervnbotBundled-0.9.6-linux-arm64.AppImage`. Lỗi sẽ được sửa ở bản sau.
+  </Accordion>
+  <Accordion title="Lỗi part def?.context is not a function khi kết nối dịch vụ">
+    Khi nhờ bot kết nối một dịch vụ (ví dụ *"kết nối Google Sheets"*), thẻ kết nối (Connect) có thể không hiện và cuộc trò chuyện dừng với lỗi `part def?.context is not a function`. Hiện chưa có cách khắc phục trong ứng dụng. Các việc khác của bot vẫn chạy bình thường.
+  </Accordion>
+  <Accordion title="Outbound allowlist của Bot Computer chưa có hiệu lực">
+    Danh sách tên miền trong **Outbound allowlist** được lưu, nhưng ứng dụng ghi rõ bộ lọc lưu lượng ra chưa chạy nên quy tắc chưa được áp dụng.
+  </Accordion>
+</AccordionGroup>
+
 ## Dữ liệu được lưu ở đâu?
 
 | Hệ điều hành | Thư mục |
@@ -56,7 +80,7 @@ icon: "wrench"
 | Windows | `%USERPROFILE%\.vibervnbot` |
 | macOS, Linux | `~/.vibervnbot` |
 
-Nếu bạn từng dùng bản Lite cũ, dữ liệu ở `~/.viberbot-lite` được sao chép sang thư mục mới (không ghi đè file đã có). Sao lưu thư mục này để giữ cài đặt, trí nhớ và lịch sử trò chuyện. Gỡ ứng dụng không xoá thư mục này.
+Nếu bạn từng dùng bản cũ, dữ liệu ở `~/.viberbot-lite` được sao chép sang thư mục mới (không ghi đè file đã có). Sao lưu thư mục này để giữ cài đặt, trí nhớ và lịch sử trò chuyện. Gỡ ứng dụng không xoá thư mục này.
 
 ## Tự kiểm tra
 

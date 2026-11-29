@@ -10,9 +10,7 @@ Giao diện **Máy tính** trong ứng dụng đã ổn định: bạn xem màn 
   <img src="/images/09-computer-pane.png" alt="Khung Máy tính trong ứng dụng, trạng thái Đang xem, có nút Điều khiển; Chrome đang mở một trang web, dock có trình quản lý file, terminal và Chrome" />
 </Frame>
 
-## Ba nơi máy tính có thể chạy
-
-| Nơi chạy | Đó là gì | Tắt PC / đóng app thì sao?## Nơi máy tính của bot có thể chạy
+## Nơi máy tính của bot có thể chạy
 
 | Lựa chọn trên Settings | Đó là gì | Tắt máy / đóng app thì sao? |
 |---|---|---|
@@ -23,7 +21,29 @@ Giao diện **Máy tính** trong ứng dụng đã ổn định: bạn xem màn 
 
 Mặc định, bản v0.9.6 dùng backend local trên máy bạn (xem **Settings → Gateways → This window**). Xem [Kết nối Remote gateway](/cai-dat-va-thiet-lap/ket-noi-host) nếu bạn nối tới Host.
 
-ng chung image `vibervnbot-sandbox:desktop`. Bên trong có môi trường đồ họa:
+## Mức cho phép
+
+Trong màn hình máy tính của bot, mục **Bot Computer permissions** quyết định bot được tự thao tác tới đâu:
+
+| Mức | Ý nghĩa |
+|---|---|
+| **Ask first** | Hiện thẻ phê duyệt trước khi bot bấm, gõ hoặc nhấn phím trên Bot Computer. |
+| **Auto** / **YOLO** | Bot được tự thao tác nhiều hơn, YOLO là mức thoáng nhất. Chỉ dùng khi bạn tin việc bot đang làm. |
+| **Off** | Bot không được điều khiển Bot Computer. |
+
+Các nút **Open screen**, **Take over** và **Sleep** ở ngay trên để mở màn hình lớn, giành quyền điều khiển, hoặc cho máy nghỉ.
+
+<Frame caption="Nơi chạy và mức cho phép của Bot Computer (Local VM = Docker sandbox)">
+  <img src="/images/41-bot-computer-permissions.png" alt="Màn hình Bot Computer: Docker Sandbox đang Live, chọn Local VM, mức cho phép Ask first / Auto / YOLO / Off" />
+</Frame>
+
+<Warning>
+Mục **Outbound allowlist** (giới hạn tên miền Bot Computer được truy cập) chưa có hiệu lực trong v0.9.6: ứng dụng ghi rõ bộ lọc lưu lượng ra chưa chạy.
+</Warning>
+
+## Bên trong sandbox
+
+Local VM và sandbox trên máy chủ dùng chung image `vibervnbot-sandbox:desktop`. Bên trong có môi trường đồ họa:
 
 - Trình quản lý file **Thunar**
 - **Google Chrome**
