@@ -20,7 +20,7 @@ Tên sản phẩm là **ViberVN Bot**. Một số tên file trong bản v0.9.6 v
 | Linux x86_64 | `VibervnbotBundled-0.9.6-linux-x86_64.AppImage` | `chmod +x` rồi chạy |
 | Linux arm64 | `VibervnbotBundled-0.9.6-linux-arm64.AppImage` | |
 
-`SHA256SUMS` trong bản phát hành chứa mã kiểm tra của từng file. Hướng dẫn chi tiết cho từng hệ điều hành nằm ở trang [Cài đặt](/cai-dat-va-thiet-lap/cai-dat).
+`SHA256SUMS` trong bản phát hành chứa mã kiểm tra của từng file (xem [cách kiểm tra](/cai-dat-va-thiet-lap/cai-dat#kiểm-tra-file-tải-về)). Hướng dẫn chi tiết cho từng hệ điều hành nằm ở trang [Cài đặt](/cai-dat-va-thiet-lap/cai-dat).
 
 ## Lần đầu mở ứng dụng
 
@@ -58,7 +58,7 @@ Mục **Tự động hoá** có sẵn các mẫu như *Daily activity log*, *Mor
 
 ## Lỗi đã biết trong v0.9.6
 
-- **Linux AppImage: backend không khởi động.** Ứng dụng mở lên nhưng không kết nối được backend, và log của backend chỉ in phần trợ giúp dòng lệnh. Có cách chạy tạm trong [Khắc phục sự cố](/khac-phuc-su-co#lỗi-đã-biết-trong-v0-9-6).
+- **Linux AppImage: backend không khởi động.** Cửa sổ ứng dụng báo *The Backend could not start* (backend in phần trợ giúp dòng lệnh thay vì khởi động). Vẫn còn ở bộ cài tải lên lại ngày 29/11/2026. Có cách chạy tạm trong [Khắc phục sự cố](/khac-phuc-su-co#lỗi-đã-biết-trong-v0-9-6).
 - **Thẻ kết nối dịch vụ (Connect) báo lỗi.** Khi nhờ bot kết nối một dịch vụ (ví dụ Google Sheets), cuộc trò chuyện có thể dừng với lỗi `part def?.context is not a function`.
 - **Danh sách tên miền được phép của Bot Computer** (*Outbound allowlist*) chưa có hiệu lực. Chính ứng dụng ghi rõ bộ lọc lưu lượng ra chưa chạy.
 - Nhắn tin qua Telegram, Zalo và các kênh khác **chưa có** trong bản này. Xem [Nhắn tin với bot](/nhan-tin/tong-quan).

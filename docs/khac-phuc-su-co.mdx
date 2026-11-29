@@ -53,7 +53,7 @@ icon: "wrench"
 
 <AccordionGroup>
   <Accordion title="Linux: AppImage mở lên nhưng backend không khởi động">
-    Ở bản AppImage v0.9.6, backend đóng gói có thể chỉ in phần trợ giúp dòng lệnh rồi thoát, nên ứng dụng không kết nối được backend. Cách chạy tạm: giải nén AppImage và trỏ ứng dụng tới backend qua một đường dẫn khác.
+    Ở bản AppImage v0.9.6, cửa sổ ứng dụng chỉ hiện **The Backend could not start** kèm dòng `unexpected first line from backend: "viberbot - ViberVN Bot CLI\n"`: backend đóng gói in phần trợ giúp dòng lệnh thay vì khởi động. Lỗi vẫn còn ở bộ cài tải lên lại ngày 29/11/2026 (SHA-256 của bản x86_64 bắt đầu bằng `8abc48b5`). Cách chạy tạm: giải nén AppImage và trỏ ứng dụng tới backend qua một đường dẫn khác.
 
     ```bash
     ./VibervnbotBundled-0.9.6-linux-x86_64.AppImage --appimage-extract

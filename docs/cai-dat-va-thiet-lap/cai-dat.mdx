@@ -80,6 +80,28 @@ Các liên kết dưới đây luôn trỏ tới bản phát hành mới nhất:
 Bộ cài chưa được ký bởi nhà phát hành mà hệ điều hành tin cậy sẵn, nên mỗi hệ điều hành sẽ cảnh báo **một lần** khi cài. Đây là điều bình thường. Chỉ tải bộ cài từ [viberbot.viber.vn](https://viberbot.viber.vn/#download) hoặc [GitHub Releases v0.9.6](https://github.com/nthuy2810/viberbot-landing/releases/tag/v0.9.6).
 </Warning>
 
+## Kiểm tra file tải về
+
+Bản phát hành có file `SHA256SUMS` chứa mã SHA-256 của từng bộ cài. Tải file này cùng thư mục với bộ cài rồi so:
+
+<CodeGroup>
+```bash macOS
+shasum -a 256 VibervnbotBundled-0.9.6-mac-arm64.dmg
+# so với dòng tương ứng trong SHA256SUMS
+```
+
+```bash Linux
+sha256sum -c SHA256SUMS --ignore-missing
+```
+
+```powershell Windows
+(Get-FileHash .\VibervnbotBundled-0.9.6-win-x64.msix -Algorithm SHA256).Hash
+# so với dòng tương ứng trong SHA256SUMS
+```
+</CodeGroup>
+
+Bộ cài v0.9.6 đã được tải lên lại ngày 29/11/2026. Nếu bạn tải trước thời điểm đó, mã sẽ không khớp với `SHA256SUMS` hiện tại; hãy tải lại.
+
 ## Cập nhật lên bản mới
 
 Trong ứng dụng, mở **Settings → About → Version & updates**, bấm **Check for updates**. Nếu có bản mới, chọn **Update and restart**. Bạn cũng có thể tải bộ cài mới và cài đè lên bản cũ.
