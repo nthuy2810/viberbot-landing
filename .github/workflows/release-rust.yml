@@ -210,10 +210,10 @@ jobs:
           sudo mdutil -a -i off || true
           mkdir -p dist
           sh packaging/macos/build.sh "$VERSION" "${{ matrix.arch }}" dist
-          codesign --verify --deep --strict --verbose=2 "dist/ViberVN Bot Lite.app"
+          codesign --verify --deep --strict --verbose=2 "dist/ViberVN Bot.app"
           out="$RUNNER_TEMP/out"; mkdir -p "$out"
           mv "dist/viberbot-lite-$VERSION-macos-${{ matrix.arch }}.dmg" "$out/VibervnbotBundled-$VERSION-mac-${{ matrix.arch }}.dmg"
-          ditto -c -k --keepParent "dist/ViberVN Bot Lite.app" "$out/VibervnbotBundled-$VERSION-mac-${{ matrix.arch }}.zip"
+          ditto -c -k --keepParent "dist/ViberVN Bot.app" "$out/VibervnbotBundled-$VERSION-mac-${{ matrix.arch }}.zip"
 
       - name: Package (Linux AppImage)
         if: runner.os == 'Linux'
@@ -311,7 +311,7 @@ jobs:
           then open the \`.msix\` and choose Install.
 
           **macOS 13+**: \`arm64\` is Apple Silicon, \`x64\` is Intel. Open the \`.dmg\` and drag the app to Applications. macOS blocks it the first time: open System Settings → Privacy & Security → Open Anyway, or run
-          \`xattr -dr com.apple.quarantine "/Applications/ViberVN Bot Lite.app"\`.
+          \`xattr -dr com.apple.quarantine "/Applications/ViberVN Bot.app"\`.
 
           **Linux**: \`chmod +x\` the \`.AppImage\` for your architecture and run it.
           EOF
