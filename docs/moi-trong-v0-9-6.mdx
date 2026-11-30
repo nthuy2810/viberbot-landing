@@ -7,7 +7,7 @@ icon: "sparkles"
 **ViberVN Bot v0.9.6** là bản đầu tiên của ứng dụng desktop viết lại bằng **Rust**. Giao diện native dựng bằng **GPUI**, chạy cùng một backend Node đóng gói sẵn, và thay hoàn toàn bản Electron trước đây. Bộ cài có cho **macOS**, **Windows** và **Linux** trên [GitHub Releases v0.9.6](https://github.com/nthuy2810/viberbot-landing/releases/tag/v0.9.6).
 
 <Note>
-Tên sản phẩm là **ViberVN Bot**. Một số tên file trong bản v0.9.6 vẫn giữ tên cũ: trên macOS ứng dụng nằm ở `/Applications/ViberVN Bot Lite.app`, và trên Windows gói cài hiện tên **ViberVN Bot Rust**. Đó vẫn là cùng một ứng dụng.
+Tên sản phẩm là **ViberVN Bot**. Trên macOS ứng dụng nằm ở `/Applications/ViberVN Bot.app`. Trên Windows gói cài hiện tên **ViberVN Bot Rust**; đó vẫn là cùng một ứng dụng.
 </Note>
 
 ## Tải về
@@ -58,7 +58,7 @@ Mục **Tự động hoá** có sẵn các mẫu như *Daily activity log*, *Mor
 
 ## Lỗi đã biết trong v0.9.6
 
-- **Linux AppImage: backend không khởi động.** Cửa sổ ứng dụng báo *The Backend could not start* (backend in phần trợ giúp dòng lệnh thay vì khởi động). Vẫn còn ở bộ cài tải lên lại ngày 29/11/2026. Có cách chạy tạm trong [Khắc phục sự cố](/khac-phuc-su-co#lỗi-đã-biết-trong-v0-9-6).
+- **Linux AppImage: backend không khởi động.** Cửa sổ ứng dụng báo *The Backend could not start* (backend in phần trợ giúp dòng lệnh thay vì khởi động). Vẫn còn ở bộ cài tải lên lại ngày 30/11/2026. Có cách chạy tạm trong [Khắc phục sự cố](/khac-phuc-su-co#lỗi-đã-biết-trong-v0-9-6).
 - **Thẻ kết nối dịch vụ (Connect) báo lỗi.** Khi nhờ bot kết nối một dịch vụ (ví dụ Google Sheets), cuộc trò chuyện có thể dừng với lỗi `part def?.context is not a function`.
 - **Danh sách tên miền được phép của Bot Computer** (*Outbound allowlist*) chưa có hiệu lực. Chính ứng dụng ghi rõ bộ lọc lưu lượng ra chưa chạy.
 - Nhắn tin qua Telegram, Zalo và các kênh khác **chưa có** trong bản này. Xem [Nhắn tin với bot](/nhan-tin/tong-quan).

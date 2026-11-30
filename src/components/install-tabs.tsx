@@ -61,7 +61,7 @@ export function InstallTabs() {
               &amp; Security → Open Anyway, hoặc:
             </p>
             <pre className="overflow-x-auto rounded-xl border border-border bg-black/40 p-4 font-mono text-xs text-emerald-200">
-              {`xattr -dr com.apple.quarantine "/Applications/ViberVN Bot Lite.app"`}
+              {`xattr -dr com.apple.quarantine "/Applications/ViberVN Bot.app"`}
             </pre>
           </CardContent>
         </Card>

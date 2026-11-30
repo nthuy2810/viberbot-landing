@@ -15,10 +15,10 @@ icon: "wrench"
     Sau đó mở lại file `.msix`. Chỉ tải bộ cài từ [trang tải](https://viberbot.viber.vn/#download) hoặc [GitHub Releases v0.9.6](https://github.com/nthuy2810/viberbot-landing/releases/tag/v0.9.6).
   </Accordion>
   <Accordion title="macOS báo ứng dụng bị hỏng hoặc không mở được">
-    Ở bản v0.9.6, ứng dụng nằm ở `/Applications/ViberVN Bot Lite.app` (tên file cũ) và đã được ký ad-hoc khi đóng gói. Vào **System Settings → Privacy & Security → Open Anyway**. Nếu vẫn lỗi, chạy:
+    Ứng dụng nằm ở `/Applications/ViberVN Bot.app` và đã được ký ad-hoc khi đóng gói. Vào **System Settings → Privacy & Security → Open Anyway**. Nếu vẫn lỗi, chạy:
 
     ```bash
-    xattr -dr com.apple.quarantine "/Applications/ViberVN Bot Lite.app"
+    xattr -dr com.apple.quarantine "/Applications/ViberVN Bot.app"
     ```
 
     Không cần chạy `codesign` thêm.
@@ -53,7 +53,7 @@ icon: "wrench"
 
 <AccordionGroup>
   <Accordion title="Linux: AppImage mở lên nhưng backend không khởi động">
-    Ở bản AppImage v0.9.6, cửa sổ ứng dụng chỉ hiện **The Backend could not start** kèm dòng `unexpected first line from backend: "viberbot - ViberVN Bot CLI\n"`: backend đóng gói in phần trợ giúp dòng lệnh thay vì khởi động. Lỗi vẫn còn ở bộ cài tải lên lại ngày 29/11/2026 (SHA-256 của bản x86_64 bắt đầu bằng `8abc48b5`). Cách chạy tạm: giải nén AppImage và trỏ ứng dụng tới backend qua một đường dẫn khác.
+    Ở bản AppImage v0.9.6, cửa sổ ứng dụng chỉ hiện **The Backend could not start** kèm dòng `unexpected first line from backend: "viberbot - ViberVN Bot CLI\n"`: backend đóng gói in phần trợ giúp dòng lệnh thay vì khởi động. Lỗi vẫn còn ở bộ cài tải lên lại ngày 30/11/2026 (SHA-256 của bản x86_64 bắt đầu bằng `5c006681`); cách chạy tạm bên dưới đã được kiểm tra lại với bản này. Cách chạy tạm: giải nén AppImage và trỏ ứng dụng tới backend qua một đường dẫn khác.
 
     ```bash
     ./VibervnbotBundled-0.9.6-linux-x86_64.AppImage --appimage-extract
