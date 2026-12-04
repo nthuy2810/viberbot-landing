@@ -1,37 +1,19 @@
 ---
 title: "Liên kết thiết bị"
-description: "Giao việc cho một máy tính khác, kể cả máy ở nhà sau router, mà không cần mở cổng mạng."
+description: "Cách dùng bot từ máy khác trong bản v0.9.6."
 icon: "link"
 ---
 
-Liên kết thiết bị cho phép một máy trung tâm (ví dụ máy chủ VPS của bạn) giao việc cho máy khác ở nhà hay văn phòng. Máy ở nhà tự kết nối ra ngoài tới máy trung tâm, nên không cần mở cổng router hay cài đường hầm.
+Bản ViberVN Bot v0.9.6 **không** còn trang Linked computers (liên kết máy ngang hàng bằng mã `peer`) trên Settings.
 
-<Note>
-Tính năng này dành cho người dùng có từ hai máy trở lên và thao tác bằng [dòng lệnh](/dong-lenh).
-</Note>
+Muốn dùng bot từ điện thoại hoặc máy khác, chọn một trong hai cách sau.
 
-<Steps>
-  <Step title="Tạo mã ghép nối trên máy trung tâm">
-    ```bash
-    vibervnbot peer pair-code may-nha
-    ```
-    Lệnh in ra một mã dùng một lần, hết hạn sau 10 phút.
-  </Step>
-  <Step title="Liên kết từ máy ở nhà">
-    ```bash
-    vibervnbot peer link --hub https://dia-chi-may-trung-tam:8642 --name may-nha --code ABCD-2345
-    vibervnbot gateway restart
-    ```
-  </Step>
-  <Step title="Kiểm tra và giao việc">
-    Trên máy trung tâm:
-    ```bash
-    vibervnbot peer devices
-    vibervnbot peer run may-nha "dọn thư mục Downloads"
-    ```
-  </Step>
-</Steps>
+## Mở ứng dụng trên điện thoại
 
-- Việc gửi tới máy đang tắt được giữ lại và chạy khi máy kết nối lại.
-- Máy ở nhà vẫn áp dụng quy tắc phê duyệt và giới hạn chi phí của chính nó.
-- Cắt liên kết bất cứ lúc nào: `vibervnbot peer revoke may-nha`.
+Dùng **Settings → Gateways → Phone & web**: đặt mật khẩu, quét mã QR. Bot vẫn chạy trên máy tính đang mở ứng dụng. Xem [Mở trên điện thoại](/nhan-tin/dien-thoai).
+
+## Nối cửa sổ desktop tới một máy chủ
+
+Nếu bạn có ViberVN Host hoặc gateway trên một máy luôn bật, lưu URL đó ở **Settings → Gateways → Saved connections** rồi bấm **Switch**. Xem [Kết nối Remote gateway](/cai-dat-va-thiet-lap/ket-noi-host).
+
+Các lệnh `vibervnbot peer …` của bản cũ không có trong CLI v0.9.6.

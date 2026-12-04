@@ -8,6 +8,7 @@ import { How } from "@/components/sections/how";
 import { Channels } from "@/components/sections/channels";
 import { DownloadSection } from "@/components/sections/download";
 import { IntroVideo } from "@/components/sections/intro-video";
+import { PromoVideoModal } from "@/components/promo-video-modal";
 import { Pricing } from "@/components/sections/pricing";
 import { FinalCta, SiteFooter } from "@/components/sections/cta-footer";
 import { SectionHead } from "@/components/sections/section-head";
@@ -38,6 +39,7 @@ export default async function HomePage() {
         <FinalCta />
       </main>
       <SiteFooter version={version} />
+      <PromoVideoModal />
     </>
   );
 }

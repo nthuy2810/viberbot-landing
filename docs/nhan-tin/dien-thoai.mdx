@@ -1,38 +1,31 @@
 ---
 title: "Mở trên điện thoại"
-description: "Dùng toàn bộ ứng dụng ViberVN Bot trên điện thoại bằng mã QR."
+description: "Dùng ViberVN Bot trên điện thoại qua Settings → Gateways → Phone & web."
 icon: "qrcode"
 ---
 
-Ngoài Telegram và Zalo, bạn có thể mở **chính ứng dụng ViberVN Bot** trên điện thoại hoặc máy tính khác, với đầy đủ cuộc trò chuyện, tự động hóa và cài đặt.
+Bạn có thể mở **chính ứng dụng** trên điện thoại hoặc máy tính khác, với cùng cuộc trò chuyện và cài đặt, trong khi bot vẫn chạy trên máy tính đã cài v0.9.6.
 
 <Steps>
-  <Step title="Bấm nút QR">
-    Trong ứng dụng trên máy tính, bấm nút **QR** ở đầu cuộc trò chuyện (cạnh **Xem máy tính**), chọn **Mở trên điện thoại**.
+  <Step title="Mở Phone & web">
+    Trên máy tính, vào **Settings → Gateways → Phone & web**.
   </Step>
   <Step title="Đặt mật khẩu (lần đầu)">
-    Chọn mật khẩu đăng nhập ít nhất 8 ký tự rồi bấm **Lưu và tiếp tục**.
-  </Step>
-  <Step title="Chờ ứng dụng chuẩn bị">
-    Ứng dụng mở một liên kết bảo mật riêng (HTTPS) tới máy của bạn. Lần đầu có thể mất vài phút.
+    Đặt mật khẩu đăng nhập ít nhất 8 ký tự rồi lưu. Ứng dụng tự cài `cloudflared` nếu chưa có, rồi mở một liên kết HTTPS riêng (dạng `https://….trycloudflare.com`) và hiện mã QR.
   </Step>
   <Step title="Quét mã">
-    Quét mã QR bằng camera điện thoại và đăng nhập bằng mật khẩu vừa đặt. Có thể thêm vào màn hình chính để mở như một ứng dụng.
+    Quét mã QR bằng camera điện thoại, nhập mật khẩu vừa đặt. Có thể thêm trang vào màn hình chính để mở như một ứng dụng.
   </Step>
 </Steps>
 
 <Note>
-Tính năng này chỉ có trong ứng dụng cài trên máy tính (Windows, macOS, Linux).
+Máy tính phải đang chạy ứng dụng. Tắt máy hoặc thoát app thì điện thoại không điều khiển được bot.
 </Note>
 
-- **Đổi mật khẩu**: mọi điện thoại đang đăng nhập bằng mật khẩu cũ sẽ bị đăng xuất.
-- **Dừng chia sẻ**: đóng liên kết và đưa cài đặt về như cũ.
-- Liên kết vẫn hoạt động khi bạn tắt rồi mở lại ứng dụng. Liên kết đổi khi bạn dừng chia sẻ hoặc khởi động lại máy.
+- **Đổi mật khẩu**: mọi thiết bị đang đăng nhập bằng mật khẩu cũ sẽ bị đăng xuất.
+- Dừng chia sẻ thì đường hầm tắt.
+- Liên kết giữ nguyên khi bạn tắt rồi mở lại ứng dụng.
 
 <Warning>
-Ai đăng nhập được vào đây đều có thể chạy lệnh trên máy tính của bạn. Dùng mật khẩu mạnh và không chia sẻ liên kết.
+Ai đăng nhập được vào đây đều dùng được bot trên máy tính của bạn. Dùng mật khẩu mạnh và không chia sẻ liên kết hay mã QR.
 </Warning>
-
-## Dùng trong cùng mạng nhà, văn phòng
-
-**Cài đặt → Gateway → Truy cập web** cho phép mở ứng dụng từ thiết bị khác trong cùng mạng. Bấm **Khởi động** và mở địa chỉ hiện ra trên thiết bị kia.

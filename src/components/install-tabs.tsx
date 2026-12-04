@@ -63,10 +63,6 @@ export function InstallTabs() {
             <pre className="overflow-x-auto rounded-xl border border-border bg-black/40 p-4 font-mono text-xs text-emerald-200">
               {`xattr -dr com.apple.quarantine "/Applications/ViberVN Bot.app"`}
             </pre>
-            <p>Nếu vẫn báo ứng dụng bị hỏng, tự ký một lần:</p>
-            <pre className="overflow-x-auto rounded-xl border border-border bg-black/40 p-4 font-mono text-xs text-emerald-200">
-              {`codesign --force --deep --sign - "/Applications/ViberVN Bot.app"`}
-            </pre>
           </CardContent>
         </Card>
       </TabsContent>

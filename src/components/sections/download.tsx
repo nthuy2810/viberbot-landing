@@ -102,7 +102,7 @@ export function DownloadSection({ version }: { version: string }) {
               Tải ViberVN Bot v<LatestVersion initial={version} />
             </>
           }
-          desc="Chọn bản cho hệ điều hành của bạn. Nhấn là tải trực tiếp bộ cài, không qua GitHub. Lần đầu mở, hệ điều hành có thể cảnh báo một lần; làm theo hướng dẫn ngay bên dưới."
+          desc="Chọn bản cho hệ điều hành của bạn. Nhấn để tải bộ cài từ GitHub Releases. Lần đầu mở, hệ điều hành có thể cảnh báo một lần; làm theo hướng dẫn ngay bên dưới."
           center
         />
         {stats ? (
@@ -158,7 +158,7 @@ export function DownloadSection({ version }: { version: string }) {
           ))}
         </div>
         <p className="mt-5 text-center text-sm text-muted-foreground">
-          Bộ cài đang phục vụ là bản v<LatestVersion initial={version} />, lưu trên máy chủ này.
+          Bộ cài đang phục vụ là bản v<LatestVersion initial={version} />, lấy từ GitHub Releases.
         </p>
 
         <div className="mx-auto mt-14 max-w-3xl">

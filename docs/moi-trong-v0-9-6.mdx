@@ -1,0 +1,64 @@
+---
+title: "Có gì mới trong v0.9.6"
+description: "ViberVN Bot v0.9.6: ứng dụng Rust mới thay bản Electron, bot tự tạo file, Bot Computer, subagent, kỹ năng, tự động hóa và các lỗi đã biết."
+icon: "sparkles"
+---
+
+**ViberVN Bot v0.9.6** là bản đầu tiên của ứng dụng desktop viết lại bằng **Rust**. Giao diện native dựng bằng **GPUI**, chạy cùng một backend Node đóng gói sẵn, và thay hoàn toàn bản Electron trước đây. Bộ cài có cho **macOS**, **Windows** và **Linux** trên [GitHub Releases v0.9.6](https://github.com/nthuy2810/viberbot-landing/releases/tag/v0.9.6).
+
+<Note>
+Tên sản phẩm là **ViberVN Bot**. Trên macOS ứng dụng nằm ở `/Applications/ViberVN Bot.app`. Trên Windows gói cài hiện tên **ViberVN Bot Rust**; đó vẫn là cùng một ứng dụng.
+</Note>
+
+## Tải về
+
+| Hệ điều hành | File trong bản phát hành | Ghi chú |
+|---|---|---|
+| Windows 11 22H2+ (x64) | `VibervnbotBundled-0.9.6-win-x64.msix` + `ViberVN-signing.cer` | Tin cậy chứng chỉ một lần rồi cài `.msix` |
+| macOS 13+ Apple Silicon | `VibervnbotBundled-0.9.6-mac-arm64.dmg` (hoặc `.zip`) | Máy M1, M2, M3… |
+| macOS 13+ Intel | `VibervnbotBundled-0.9.6-mac-x64.dmg` (hoặc `.zip`) | |
+| Linux x86_64 | `VibervnbotBundled-0.9.6-linux-x86_64.AppImage` | `chmod +x` rồi chạy |
+| Linux arm64 | `VibervnbotBundled-0.9.6-linux-arm64.AppImage` | |
+
+`SHA256SUMS` trong bản phát hành chứa mã kiểm tra của từng file (xem [cách kiểm tra](/cai-dat-va-thiet-lap/cai-dat#kiểm-tra-file-tải-về)). Hướng dẫn chi tiết cho từng hệ điều hành nằm ở trang [Cài đặt](/cai-dat-va-thiet-lap/cai-dat).
+
+## Lần đầu mở ứng dụng
+
+Thẻ thiết lập lần đầu cho bạn chọn cách dùng mô hình AI:
+
+- **Đăng nhập tài khoản** của nhà cung cấp (ở **Providers → Accounts**).
+- **Dán khóa API** (*I have an API key*): Fireworks AI, OpenRouter, OpenAI, Google Gemini, xAI.
+- **Endpoint riêng** tương thích OpenAI (hoặc Anthropic), kể cả mô hình tự chạy trên máy: thêm ở **Settings → Model → Providers → Custom Endpoints**.
+
+Xem [Chọn mô hình AI](/cai-dat-va-thiet-lap/chon-mo-hinh).
+
+## Tạo bot
+
+Bấm **+** cạnh mục **Bot** ở thanh bên trái. Đặt tên, viết mô tả, chọn ảnh đại diện và màu, rồi bấm tạo. Mỗi bot có mô hình, trí nhớ, kỹ năng và máy tính riêng. Xem [Đội bot](/huong-dan/doi-bot).
+
+## Bot tự tạo file
+
+Chỉ cần một câu lệnh, bot viết trang **HTML** (ví dụ một trang giới thiệu dùng Bootstrap), file **Excel** có bảng đã định dạng, dòng tổng và biểu đồ, hoặc bộ slide **PowerPoint**. Kết quả hiện ngay trong cuộc trò chuyện và nằm trong mục **Files** của bot. Xem [Tạo file: HTML, Excel, PowerPoint](/huong-dan/tao-file).
+
+## Bot Computer
+
+Bot có một máy tính riêng. Mặc định là **Local VM**, một sandbox Docker cô lập trên máy của bạn. Bạn xem trực tiếp bot thao tác, bấm **Take over** để giành quyền điều khiển, và chọn mức cho phép: **Ask first** (hỏi trước khi bấm, gõ phím), **Auto**, **YOLO** hoặc **Off**. Xem [Máy tính của bot](/huong-dan/may-tinh).
+
+## Subagent
+
+Việc lớn được chia nhỏ: bot giao từng phần cho các **subagent** chạy song song, hiện tiến độ trong thẻ **Subagents**, rồi gộp kết quả lại. Xem [Đội bot → Subagent](/huong-dan/doi-bot#subagent).
+
+## Kỹ năng
+
+Sau một việc khó, bot có thể tự ghi lại **kỹ năng** mới để dùng lần sau. Ứng dụng báo bằng dòng *Self-improvement review: Skill … created*. Xem và bật tắt kỹ năng ở mục **Kỹ năng** hoặc **Plugin → Skills**. Xem [Trí nhớ và kỹ năng](/huong-dan/tri-nho-va-ky-nang).
+
+## Tự động hóa
+
+Mục **Tự động hoá** có sẵn các mẫu như *Daily activity log*, *Morning briefing*, *Weekly review*, *Topic news digest*, *Bills and renewals reminder*, *Evening wind-down*. Bấm **Add** để dùng một mẫu, hoặc **New Automation** để tự tạo. Xem [Tự động hóa](/huong-dan/tu-dong-hoa).
+
+## Lỗi đã biết trong v0.9.6
+
+- **Linux AppImage: backend không khởi động.** Cửa sổ ứng dụng báo *The Backend could not start* (backend in phần trợ giúp dòng lệnh thay vì khởi động). Vẫn còn ở bộ cài tải lên lại ngày 30/11/2026. Có cách chạy tạm trong [Khắc phục sự cố](/khac-phuc-su-co#lỗi-đã-biết-trong-v0-9-6).
+- **Thẻ kết nối dịch vụ (Connect) báo lỗi.** Khi nhờ bot kết nối một dịch vụ (ví dụ Google Sheets), cuộc trò chuyện có thể dừng với lỗi `part def?.context is not a function`.
+- **Danh sách tên miền được phép của Bot Computer** (*Outbound allowlist*) chưa có hiệu lực. Chính ứng dụng ghi rõ bộ lọc lưu lượng ra chưa chạy.
+- Nhắn tin qua Telegram, Zalo và các kênh khác **chưa có** trong bản này. Xem [Nhắn tin với bot](/nhan-tin/tong-quan).

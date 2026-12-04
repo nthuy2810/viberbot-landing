@@ -23,7 +23,7 @@
     "primary": {
       "type": "button",
       "label": "Tải ứng dụng",
-      "href": "/#download"
+      "href": "https://viberbot.viber.vn/#download"
     }
   },
   "navigation": {
@@ -32,6 +32,7 @@
         "group": "Bắt đầu",
         "pages": [
           "index",
+          "moi-trong-v0-9-6",
           "bat-dau-nhanh",
           "cai-dat-va-thiet-lap/cai-dat",
           "cai-dat-va-thiet-lap/chon-mo-hinh",
@@ -43,6 +44,7 @@
         "pages": [
           "huong-dan/giao-dien",
           "huong-dan/tro-chuyen",
+          "huong-dan/tao-file",
           "huong-dan/may-tinh",
           "huong-dan/tu-dong-hoa",
           "huong-dan/thu-vien",

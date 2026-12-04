@@ -1,42 +1,35 @@
 ---
 title: "Dòng lệnh cơ bản"
-description: "Các lệnh vibervnbot hữu ích cho người thích dùng terminal."
+description: "CLI đi kèm bản Rust cho người thích dùng terminal."
 icon: "terminal"
 ---
 
-Ứng dụng desktop đã đủ cho phần lớn người dùng. Nếu thích terminal, lệnh `vibervnbot` dùng chung cài đặt, cuộc trò chuyện và trí nhớ với ứng dụng.
+Ứng dụng desktop đã đủ cho phần lớn người dùng. Bản v0.9.6 có CLI đi kèm backend, dùng chung dữ liệu với ứng dụng.
 
-## Lệnh thường dùng
+Trợ giúp của lệnh hiện in tên `viberbot`. Trên một số máy, lệnh có thể chưa có trên PATH sau khi cài bộ `.msix` / `.AppImage`; khi đó hãy dùng ứng dụng desktop cho cùng việc (Settings, trò chuyện, tự động hóa, plugin).
+
+## Lệnh có trong bản này
 
 | Lệnh | Tác dụng |
 |---|---|
-| `vibervnbot` | Mở trò chuyện trong terminal |
-| `vibervnbot chat -q "câu hỏi"` | Hỏi một câu rồi thoát |
-| `vibervnbot model` | Chọn nhà cung cấp và mô hình AI |
-| `vibervnbot setup` | Trình thiết lập từng bước |
-| `vibervnbot status` | Xem trạng thái hiện tại |
-| `vibervnbot doctor` | Tự kiểm tra và chỉ ra lỗi cấu hình |
-| `vibervnbot gateway` | Chạy kết nối nhắn tin (Telegram, Zalo…) |
-| `vibervnbot gateway restart` | Khởi động lại kết nối nhắn tin |
-| `vibervnbot cron list` | Liệt kê tự động hóa |
-| `vibervnbot plugins install <tên>` | Cài plugin từ danh mục |
-| `vibervnbot config set <khóa> <giá trị>` | Đổi một cài đặt |
-| `vibervnbot config get <khóa>` | Xem một cài đặt |
-| `vibervnbot insights` | Thống kê sử dụng và chi phí |
+| `viberbot help` | Xem trợ giúp |
+| `viberbot chat` hoặc `viberbot tui` | Trò chuyện trong terminal; `viberbot chat "câu hỏi"` để hỏi một câu rồi thoát |
+| `viberbot sessions list` | Liệt kê cuộc trò chuyện đã lưu |
+| `viberbot bots list` | Liệt kê bot |
+| `viberbot skills list` | Liệt kê kỹ năng |
+| `viberbot cron list` | Liệt kê tự động hóa |
+| `viberbot config show` | In cấu hình hiện tại |
+| `viberbot status` | Kiểm tra backend |
+| `viberbot doctor` | Chẩn đoán môi trường |
+| `viberbot import <thư-mục-dữ-liệu>` | Nhập dữ liệu từ một thư mục home ViberVN Bot khác |
+| `viberbot gateway` | Chạy máy chủ Gateway |
 
-## Ví dụ
+Trong TUI, gõ `/exit` để thoát, `/approve <id>` hoặc `/deny <id>` để trả lời phiếu duyệt công cụ.
 
-```bash
-# Hỏi nhanh
-vibervnbot chat -q "Tỷ giá USD hôm nay khoảng bao nhiêu?"
+<Note>
+Các lệnh của bản cũ như `vibervnbot model`, `vibervnbot plugins install`, `vibervnbot peer`, `vibervnbot config set` **không** có trong CLI v0.9.6. Hãy dùng Settings và trang Plugin trong ứng dụng.
+</Note>
 
-# Kiểm tra khi có lỗi
-vibervnbot doctor
+## Dữ liệu
 
-# Đặt giới hạn chi phí 5 USD mỗi ngày
-vibervnbot config set cost_cap.daily_usd 5
-```
-
-## Lệnh trong cuộc trò chuyện
-
-Trong terminal và ứng dụng nhắn tin đều dùng được: `/new`, `/retry`, `/undo`, `/model`, `/usage`, `/compress` (làm gọn hội thoại dài). Nhấn <kbd>Ctrl</kbd> + <kbd>C</kbd> để dừng bot giữa chừng.
+CLI và ứng dụng đọc cùng thư mục `~/.vibervnbot` (Windows: `%USERPROFILE%\.vibervnbot`).

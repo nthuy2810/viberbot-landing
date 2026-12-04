@@ -25,19 +25,17 @@ docker compose up -d --build
 ```
 
 The site listens on host port **8083** (change with `HOST_PORT`). The `downloads/`
-directory is a bind mount, so a new release can be dropped in without rebuilding
-the image. nginx serves those files with `Content-Disposition: attachment`, and
-stable aliases such as `/downloads/windows` 302 to the current filename.
+directory is a bind mount holding `latest.json` and `nginx-aliases.conf` only.
+Stable aliases such as `/downloads/windows` 302 to the current GitHub release
+asset. Installer binaries are not stored on the VPS.
 
-Do not put a GitHub token on the VPS. Sync installers from a machine where `gh`
-is already logged in:
+Do not put a GitHub token on the VPS. Write the feed on any machine, then copy
+only those two files:
 
 ```bash
-# write into ./downloads
-scripts/sync-downloads.sh
-
-# or copy straight to the VPS after a local sync
-REMOTE=root@167.104.100.64:/opt/viberbot-landing/downloads scripts/sync-downloads.sh
+TAG=v0.9.6 scripts/sync-downloads.sh
+# copy downloads/latest.json and downloads/nginx-aliases.conf to
+# /opt/viberbot-landing/downloads on the VPS, then reload nginx
 ```
 
 `REPO` (default `nthuy2810/viberbot-landing`) and `TAG` (default: latest release)

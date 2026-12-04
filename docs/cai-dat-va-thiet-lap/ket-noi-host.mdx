@@ -1,75 +1,61 @@
 ---
 title: "Kết nối Remote gateway"
-description: "Kết nối ứng dụng desktop với ViberVN Host để bot chạy trên máy chủ, kể cả khi bạn đóng ứng dụng."
+description: "Nối cửa sổ desktop tới ViberVN Host hoặc gateway từ xa, và mở ứng dụng trên điện thoại."
 icon: "cloud"
 ---
 
-Remote gateway cho phép ứng dụng desktop đăng nhập vào một **ViberVN Host** (ví dụ [host.codefuel.space](https://host.codefuel.space)) thay vì chỉ chạy bot trên máy của bạn. Chat, mô hình, lịch tự động và kênh nhắn tin tiếp tục chạy trên Host.
+Mặc định, ViberVN Bot v0.9.6 chạy **backend ngay trên máy bạn** (local sidecar). **Settings → Gateways → This window** cho biết liên kết Gateway tới backend đó đang *Connected*, *Connecting* hay *Disconnected*.
 
-<Frame caption="Cửa sổ đăng nhập Host — Sign in to ViberVN Bot gateway">
-  <img src="/images/32-host-login.png" alt="Trang đăng nhập ViberVN Host, tiêu đề Đăng nhập ViberVN Host" />
-</Frame>
+Có hai hướng mở rộng:
 
-## Bạn cần gì?
+1. **Phone & web** — dùng cùng ứng dụng trên điện thoại hoặc trình duyệt, trong khi bot vẫn chạy trên máy tính này.
+2. **Saved connections** — lưu URL của một gateway từ xa (ví dụ ViberVN Host) và chuyển sang đó.
 
-- Ứng dụng ViberVN Bot bản mới nhất (tải ở [trang chủ](/#download)).
-- Địa chỉ Host, ví dụ `https://host.codefuel.space`.
-- Tài khoản trên Host (do quản trị viên cấp, hoặc bạn nhận mã mời).
-
-## Các bước kết nối
+## Mở trên điện thoại (Phone & web)
 
 <Steps>
-  <Step title="Mở ứng dụng và chọn Remote gateway">
-    Trong phần kết nối, chọn chế độ **Remote gateway** (không dùng máy cục bộ).
+  <Step title="Đặt mật khẩu">
+    Mở **Settings → Gateways → Phone & web**. Đặt mật khẩu đăng nhập (ít nhất 8 ký tự) rồi lưu. Ứng dụng tự cài `cloudflared` nếu chưa có, rồi mở một đường hầm HTTPS dạng `https://….trycloudflare.com` và hiện mã QR.
   </Step>
-  <Step title="Nhập Remote URL">
-    Điền đúng địa chỉ Host, gồm `https://`, không thêm dấu `/` thừa ở cuối nếu ứng dụng tự chuẩn hoá. Ví dụ: `https://host.codefuel.space`.
-  </Step>
-  <Step title="Đăng nhập">
-    Bấm **Sign in with your identity provider** (hoặc nút đăng nhập tương đương). Cửa sổ **Sign in to ViberVN Bot gateway** mở trang `/login` của Host. Nhập tên đăng nhập và mật khẩu, rồi bấm **Đăng nhập**.
-  </Step>
-  <Step title="Kiểm tra Cài đặt">
-    Vào **Cài đặt → Model → Model chính**. Trang phải tải được danh sách model (không còn báo “Tải cài đặt thất bại”). Nếu chưa có khóa mô hình, đặt khóa của bạn trên Host (mỗi người dùng có khóa riêng).
-  </Step>
-  <Step title="Chọn nơi máy tính chạy">
-    Sau khi đăng nhập, mở phần **Máy tính của bot** và chọn một trong các chế độ:
-
-    | Chế độ | Máy chạy ở đâu | Tắt PC thì sao? |
-    |---|---|---|
-    | **Sandbox trên Host / VPS** (Local VM khi đang nối Remote gateway) | Container Docker trên VPS Host | **Vẫn chạy.** Bot, phiên, lịch tự động và máy tính tiếp tục trên Host. Ứng dụng desktop chỉ là client, mở lại là thấy trạng thái mới. |
-    | **SSH / Cloud / VPS của bạn** | Máy hoặc container bạn đăng ký qua SSH | Dừng khi máy đó tắt. |
-    | **PC của bạn / Local VM trên máy bạn** | Máy đang mở ứng dụng | Dừng khi tắt máy hoặc đóng app. |
-
-    Image sandbox (`vibervnbot-sandbox:desktop`) có môi trường desktop (trình quản lý file, Chromium/Chrome, terminal) cho chế độ Docker.
+  <Step title="Quét mã và đăng nhập">
+    Dùng camera điện thoại quét QR, nhập mật khẩu vừa đặt. Bạn dùng cùng bot, cùng trí nhớ, khi máy tính vẫn đang chạy ứng dụng.
   </Step>
 </Steps>
 
-<Tip>
-  Đăng nhập dùng cookie phiên `vibervnbot_session_at` trên HTTPS. Nếu cửa sổ đăng nhập hiện JSON `{"detail": "Not Found"}`, Host chưa có trang `/login` — cần bản Host v0.2.0 trở lên. Sandbox trên Host (chạy khi tắt máy) cần Host **v0.3.0** trở lên.
-</Tip>
+Liên kết giữ nguyên khi mở lại app. Dừng chia sẻ thì đường hầm tắt. Đổi mật khẩu thì các thiết bị đang đăng nhập phải đăng nhập lại. Chi tiết ở [Mở trên điện thoại](/nhan-tin/dien-thoai).
 
-## Máy tính chạy ở đâu?
+<Note>
+Cách này **không** giữ bot chạy khi bạn tắt máy tính. Bot chỉ làm việc khi ứng dụng trên máy còn mở (hoặc máy không ngủ, xem **Keep this computer awake**).
+</Note>
 
-| Lựa chọn | Hành vi | Tắt PC |
-|---|---|---|
-| Sandbox trên Host / VPS (Docker) | Container biệt lập trên VPS, image desktop (file manager, Chrome, terminal) | Vẫn chạy |
-| SSH / Cloud 24/7 | Máy bạn đã đăng ký (host, user, khóa) | Dừng khi máy đó tắt |
-| VPS (SSH) + container | Container Docker trên máy chủ của bạn, cùng image Local VM | Dừng khi máy chủ đó tắt |
-| PC / Local VM trên máy bạn | Máy đang mở app | Dừng khi tắt máy |
-| This device trên Host | Không dùng — đó là hệ điều hành dùng chung của VPS | — |
+## Lưu một gateway từ xa
 
+<Steps>
+  <Step title="Thêm kết nối">
+    Mở **Settings → Gateways → Saved connections**, bấm **Add connection**, nhập tên và URL của Host hoặc gateway (ví dụ `https://host.codefuel.space`), rồi **Save**.
+  </Step>
+  <Step title="Chuyển sang kết nối đó">
+    Bấm **Switch** trên kết nối vừa lưu. Cửa sổ dùng URL đó thay cho local sidecar. Bấm **Rename** hoặc xoá khi không cần nữa.
+  </Step>
+</Steps>
 
-<Frame caption="Ảnh test thật: desktop trong sandbox trên Host — Thunar, Chrome trên dock, Terminal">
-  <img src="/images/35-sandbox-desktop.png" alt="Desktop sandbox với cửa sổ Terminal, trình quản lý file Thunar và biểu tượng Chrome trên dock" />
-</Frame>
+Khi chưa có kết nối nào, trang ghi rõ: cửa sổ này đang dùng local sidecar.
 
-Chi tiết giao diện máy tính, Local VM, sandbox trên VPS và PC của bạn nằm ở [Máy tính của bot](/huong-dan/may-tinh).
+Nếu Host yêu cầu đăng nhập, hãy dùng đúng địa chỉ HTTPS của Host. Bản Host đủ mới cần có trang đăng nhập tiếng Việt (không phải JSON lỗi). Mỗi tài khoản trên Host giữ khóa mô hình riêng.
 
-Xem thêm [Khắc phục sự cố](/khac-phuc-su-co).
+## Bot Computer khi nối từ xa
 
+Ở **Settings → Workspace → Bot computer** bạn chọn nơi bot thao tác:
 
-## Vẫn dùng hoàn toàn trên máy bạn (Local gateway) {#local-gateway}
+| Lựa chọn | Ý nghĩa |
+|---|---|
+| **Local VM** | Sandbox Docker cô lập trên máy đang chạy app |
+| **This device** | Bot dùng trực tiếp máy này, không có sandbox riêng |
+| **Off** | Tắt Bot Computer và màn hình máy tính của bot |
+| Sandbox trên máy SSH / cloud | Máy ảo trên máy chủ bạn chỉ định; chỉ chạy khi máy chủ đó còn bật |
 
-Bạn không bắt buộc phải dùng Host. Trong **Cài đặt → Gateway**, chọn **Local** (không nhập Remote URL). Ứng dụng chạy backend ngay trên máy bạn như trước: chat, Local VM (Docker trên máy bạn), PC này, lịch tự động — tất cả ở local, không cần `host.codefuel.space`. Tắt máy thì bot local dừng, đúng như bản desktop thông thường.
+Bot dừng khi máy chứa nó tắt — đó là đúng hành vi, không phải lỗi.
 
-Remote gateway chỉ là thêm lựa chọn khi bạn muốn bot chạy trên VPS lúc tắt máy.
+## Khi nào dùng Host?
+
+Dùng Host khi bạn muốn não bot nằm trên một máy chủ luôn bật, còn cửa sổ desktop chỉ là giao diện. Muốn chỉ nhắn việc từ điện thoại trong lúc laptop đang mở, **Phone & web** thường đủ và đơn giản hơn.

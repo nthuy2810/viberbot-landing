@@ -4,33 +4,41 @@ description: "Từ lúc tải về tới việc đầu tiên bot làm cho bạn,
 icon: "rocket"
 ---
 
+Giao diện bản v0.9.6 đang dùng tiếng Anh. Các bước dưới đây ghi đúng chữ trên màn hình, kèm giải thích tiếng Việt.
+
 <Steps>
   <Step title="Tải và cài ứng dụng">
-    Tải bộ cài cho máy của bạn rồi cài như phần mềm bình thường. Chi tiết từng hệ điều hành ở trang [Cài đặt](/cai-dat-va-thiet-lap/cai-dat).
+    Tải bộ cài v0.9.6 cho máy của bạn trên [trang tải](https://viberbot.viber.vn/#download), rồi cài như hướng dẫn ở [Cài đặt](/cai-dat-va-thiet-lap/cai-dat).
   </Step>
   <Step title="Mở ứng dụng và chọn mô hình AI">
-    Lần đầu mở, màn hình **Hãy thiết lập ViberVN Bot cho bạn** hỏi bạn dùng mô hình AI nào. Đăng nhập tài khoản, hoặc chọn **Tôi đã có khóa API** để dán khóa của nhà cung cấp bạn chọn. Xem [Chọn mô hình AI](/cai-dat-va-thiet-lap/chon-mo-hinh).
+    Lần đầu mở, ứng dụng hiện thẻ chọn nhà cung cấp mô hình. Bạn có thể:
+
+    - Đăng nhập tài khoản (ví dụ ChatGPT/Codex, xAI, Anthropic) từ danh sách trên thẻ.
+    - Bấm **I have an API key**, chọn nhà cung cấp (Fireworks AI, OpenRouter, OpenAI, Google Gemini hoặc xAI), dán khóa rồi kết nối.
+    - Hoặc bấm **I'll choose a provider later** để vào ứng dụng và thiết lập sau trong **Settings → Model**.
+
+    Sau khi kết nối thành công, bấm **Start chatting**. Chi tiết ở [Chọn mô hình AI](/cai-dat-va-thiet-lap/chon-mo-hinh).
 
     <Frame>
       <img src="/images/01-onboarding.png" alt="Màn hình thiết lập lần đầu của ViberVN Bot" />
     </Frame>
   </Step>
   <Step title="Giao việc đầu tiên">
-    Bấm **Trò chuyện** ở thanh bên trái, gõ yêu cầu vào ô nhắn tin rồi nhấn Enter. Ví dụ:
+    Mở một cuộc trò chuyện, gõ yêu cầu vào ô nhắn tin rồi nhấn Enter. Ví dụ:
 
     - “Tóm tắt giúp mình file PDF này trong 5 ý”
     - “Lập kế hoạch đi Đà Lạt 3 ngày 2 đêm cho 4 người, ngân sách 8 triệu”
     - “Mỗi sáng 7 giờ gửi mình tin tức công nghệ nổi bật”
 
-    <Frame caption="Bot tóm tắt lịch hôm nay thành bảng">
+    <Frame caption="Bot trả lời một yêu cầu trong cửa sổ trò chuyện">
       <img src="/images/04-chat-reply.png" alt="Bot trả lời một yêu cầu bằng bảng lịch làm việc" />
     </Frame>
   </Step>
-  <Step title="(Tuỳ chọn) Nhắn bot từ điện thoại">
-    Kết nối [Telegram](/nhan-tin/telegram) hoặc [Zalo](/nhan-tin/zalo) để giao việc khi không ngồi trước máy.
+  <Step title="(Tuỳ chọn) Dùng trên điện thoại">
+    Vào **Settings → Gateways → Phone & web**, đặt mật khẩu đăng nhập (ít nhất 8 ký tự), rồi bấm lưu để ứng dụng mở đường hầm HTTPS và hiện mã QR. Quét mã bằng điện thoại, nhập mật khẩu là dùng được cùng bot trên máy tính. Xem [Mở trên điện thoại](/nhan-tin/dien-thoai).
   </Step>
 </Steps>
 
 <Note>
-Bản miễn phí chạy trên máy của bạn, nên bot làm việc khi máy đang bật. Nếu muốn bot chạy suốt đêm, bật **Giữ máy tính thức** trong [Cài đặt](/cai-dat-va-thiet-lap/cai-dat-ung-dung) › Nâng cao.
+Bot chạy trên máy của bạn, nên chỉ làm việc khi máy đang bật. Muốn máy không ngủ khi bot đang chạy, vào **Settings → Advanced → Desktop & startup** và chọn **Keep this computer awake**: **Off**, **While working** (chỉ khi bot đang làm một lượt) hoặc **Always**. Màn hình vẫn có thể mờ; gập laptop vẫn có thể làm máy ngủ.
 </Note>
