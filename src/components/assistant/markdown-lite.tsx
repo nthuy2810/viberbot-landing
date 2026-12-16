@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { CopyButton } from "./copy-button";
 
 function renderCodeOnly(text: string): React.ReactNode[] {
   const nodes: React.ReactNode[] = [];
@@ -91,12 +92,14 @@ function renderInline(text: string): React.ReactNode[] {
   return nodes;
 }
 
-type Segment = { kind: "code"; code: string } | { kind: "text"; content: string };
+type Segment =
+  | { kind: "code"; lang: string; code: string }
+  | { kind: "text"; content: string };
 
 function splitFencedCode(raw: string): Segment[] {
   const normalized = raw.replace(/\r\n/g, "\n");
   const segments: Segment[] = [];
-  const fenceRe = /```[^\n]*\n([\s\S]*?)```/g;
+  const fenceRe = /```([^\n]*)\n([\s\S]*?)```/g;
   let lastIdx = 0;
   let match: RegExpExecArray | null;
 
@@ -105,7 +108,11 @@ function splitFencedCode(raw: string): Segment[] {
       const textPart = normalized.slice(lastIdx, match.index).trim();
       if (textPart) segments.push({ kind: "text", content: textPart });
     }
-    segments.push({ kind: "code", code: match[1].replace(/\n$/, "") });
+    segments.push({
+      kind: "code",
+      lang: match[1].trim() || "code",
+      code: match[2].replace(/\n$/, ""),
+    });
     lastIdx = match.index + match[0].length;
   }
 
@@ -118,23 +125,31 @@ function splitFencedCode(raw: string): Segment[] {
 
 /**
  * Safe minimal Markdown renderer without dangerouslySetInnerHTML.
- * Supports paragraphs, unordered/ordered lists, fenced code blocks,
+ * Supports paragraphs, unordered/ordered lists, fenced code blocks with copy button,
  * **bold**, `inline code`, and safe /docs/... links only.
  */
 export function MarkdownLite({ text }: { text: string }) {
   const segments = splitFencedCode(text);
 
   return (
-    <div className="space-y-2.5 text-[13.5px] leading-relaxed text-[#cbd5e1]">
+    <div className="space-y-2.5 text-[13.5px] leading-relaxed text-[#d0d6e0]">
       {segments.map((seg, sIdx) => {
         if (seg.kind === "code") {
           return (
-            <pre
+            <div
               key={`code-${sIdx}`}
-              className="overflow-x-auto rounded-xl border border-white/[0.08] bg-[#070a0f] px-3 py-2.5 font-mono text-[12px] leading-relaxed text-emerald-200"
+              className="overflow-hidden rounded-xl border border-white/[0.09] bg-[#070a0f]"
             >
-              <code>{seg.code}</code>
-            </pre>
+              <div className="flex items-center justify-between border-b border-white/[0.06] bg-white/[0.02] px-3 py-1.5">
+                <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#8b95a7]">
+                  {seg.lang}
+                </span>
+                <CopyButton text={seg.code} ariaLabel="Sao chép đoạn mã" />
+              </div>
+              <pre className="overflow-x-auto px-3 py-2.5 font-mono text-[12px] leading-relaxed text-emerald-200">
+                <code>{seg.code}</code>
+              </pre>
+            </div>
           );
         }
 
@@ -155,7 +170,7 @@ export function MarkdownLite({ text }: { text: string }) {
             return (
               <ul
                 key={`${sIdx}-${bIdx}`}
-                className="list-disc space-y-1.5 pl-4 marker:text-emerald-400/70"
+                className="list-disc space-y-1.5 pl-4 marker:text-emerald-400/75"
               >
                 {lines.map((line, lIdx) => (
                   <li key={lIdx}>{renderInline(line.replace(/^[-•*]\s+/, ""))}</li>
@@ -168,7 +183,7 @@ export function MarkdownLite({ text }: { text: string }) {
             return (
               <ol
                 key={`${sIdx}-${bIdx}`}
-                className="list-decimal space-y-1.5 pl-4 marker:text-emerald-400/70"
+                className="list-decimal space-y-1.5 pl-4 marker:text-emerald-400/75"
               >
                 {lines.map((line, lIdx) => (
                   <li key={lIdx}>{renderInline(line.replace(/^\d+\.\s+/, ""))}</li>

@@ -72,11 +72,22 @@ export interface ChatHistoryTurn {
 
 export const OPEN_ASSISTANT_EVENT = "viberbot:open-assistant";
 
-export function dispatchOpenAssistant(initialQuestion?: string): void {
+export interface OpenAssistantDetail {
+  /** Câu hỏi điền sẵn vào ô nhập hoặc gửi ngay */
+  prompt?: string;
+  /** true = mở panel và tự động gửi ngay (dùng cho Hero Command Bar / Jev Showcase) */
+  autoSend?: boolean;
+  /** Tương thích ngược với call-site truyền chuỗi trực tiếp */
+  question?: string;
+}
+
+export function dispatchOpenAssistant(input?: string | OpenAssistantDetail): void {
   if (typeof window === "undefined") return;
-  window.dispatchEvent(
-    new CustomEvent(OPEN_ASSISTANT_EVENT, { detail: { question: initialQuestion } }),
-  );
+  const detail: OpenAssistantDetail =
+    typeof input === "string"
+      ? { prompt: input, autoSend: true, question: input }
+      : input ?? {};
+  window.dispatchEvent(new CustomEvent<OpenAssistantDetail>(OPEN_ASSISTANT_EVENT, { detail }));
 }
 
 export async function fetchAssistantHealth(): Promise<AssistantHealth | null> {

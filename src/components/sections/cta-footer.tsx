@@ -9,16 +9,16 @@ import { cn } from "@/lib/utils";
 export function FinalCta() {
   return (
     <section className="px-4 pb-24 pt-8 sm:px-6">
-      <div className="relative mx-auto w-full max-w-[1200px] overflow-hidden rounded-[32px] border border-white/[0.1] bg-[#0b0e14]/85 px-6 py-16 text-center sm:px-12 sm:py-20">
+      <div className="surface-panel relative mx-auto w-full max-w-[1200px] overflow-hidden rounded-[32px] px-6 py-16 text-center sm:px-12 sm:py-20">
         <div
-          className="absolute inset-0 -z-10 bg-[radial-gradient(620px_320px_at_50%_0%,rgba(52,211,153,0.22),transparent),radial-gradient(520px_320px_at_80%_100%,rgba(34,211,238,0.14),transparent)]"
+          className="absolute inset-0 -z-10 bg-[radial-gradient(620px_320px_at_50%_0%,rgba(52,211,153,0.18),transparent),radial-gradient(520px_320px_at_80%_100%,rgba(34,211,238,0.12),transparent)]"
           aria-hidden
         />
-        <div className="grid-bg absolute inset-0 -z-10 opacity-55" aria-hidden />
+        <div className="grid-bg absolute inset-0 -z-10 opacity-50" aria-hidden />
         <h2 className="mx-auto max-w-2xl text-balance text-3xl font-bold leading-[1.15] tracking-[-0.03em] text-[#f4f7fb] sm:text-5xl">
           Giao việc đầu tiên cho đội Bot ngay hôm nay
         </h2>
-        <p className="mx-auto mt-4 max-w-xl text-[#9aa6b8] sm:text-lg">
+        <p className="mx-auto mt-4 max-w-xl text-[#8b95a7] sm:text-lg">
           Miễn phí trên máy bạn. Cài nhanh không cần Python, sẵn sàng Team Studio, Bộ não ACP Agent
           và mở trên điện thoại.
         </p>
@@ -36,7 +36,7 @@ export function FinalCta() {
             href={DOCS_URL}
             className={cn(
               buttonVariants({ variant: "outline", size: "lg" }),
-              "h-12 rounded-full border-white/12 bg-[#111621]/80 px-7 text-[#f4f7fb]",
+              "h-12 rounded-full border-white/12 bg-[#121620]/85 px-7 text-[#f4f7fb] hover:bg-[#181e2c]",
             )}
           >
             <BookOpen className="size-4 text-emerald-300" /> Xem hướng dẫn
@@ -72,7 +72,7 @@ export function SiteFooter({ version }: { version: string }) {
     },
   ];
   return (
-    <footer className="relative z-10 border-t border-white/[0.06] bg-[#050608]/90">
+    <footer className="relative z-10 border-t border-white/[0.06] bg-[#050608]/95">
       <div className="mx-auto grid w-full max-w-[1200px] gap-10 px-4 py-14 sm:px-6 md:grid-cols-[1.5fr_1fr_1fr]">
         <div>
           <Logo />
@@ -83,7 +83,7 @@ export function SiteFooter({ version }: { version: string }) {
         </div>
         {cols.map((c) => (
           <div key={c.t}>
-            <div className="mb-3 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#cbd5e1]">
+            <div className="mb-3 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#d0d6e0]">
               {c.t}
             </div>
             <ul className="space-y-2 text-sm text-[#8b95a7]">

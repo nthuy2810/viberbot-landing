@@ -24,8 +24,11 @@ const items = [
 export function Marquee() {
   const row = [...items, ...items];
   return (
-    <section className="px-4 py-14 sm:px-6" aria-label="Hệ sinh thái kết nối">
-      <p className="mb-6 text-center font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-[#8b95a7]">
+    <section
+      className="border-t border-white/[0.06] bg-[#050608] px-4 py-12 sm:px-6"
+      aria-label="Hệ sinh thái kết nối"
+    >
+      <p className="kicker-mono mb-6 text-center text-[#8b95a7]">
         Kết nối mượt với công cụ, kênh nhắn tin và bộ não AI bạn đang dùng
       </p>
       <div className="marquee-mask mx-auto max-w-[1140px] overflow-hidden">
@@ -33,7 +36,7 @@ export function Marquee() {
           {row.map((name, i) => (
             <span
               key={`${name}-${i}`}
-              className="whitespace-nowrap rounded-full border border-white/[0.08] bg-[#0b0e14]/80 px-4 py-2 font-mono text-xs text-[#9aa6b8]"
+              className="whitespace-nowrap rounded-full border border-white/[0.08] bg-[#0b0e14] px-4 py-1.5 font-mono text-xs text-[#8b95a7] shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]"
             >
               {name}
             </span>

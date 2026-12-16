@@ -1,10 +1,17 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Apple, CheckCircle2, Download as DownloadIcon, KeyRound, Monitor, Terminal } from "lucide-react";
-import { InstallTabs } from "@/components/install-tabs";
-import { LatestVersion } from "@/components/latest-version";
+import {
+  Apple,
+  CheckCircle2,
+  Download as DownloadIcon,
+  KeyRound,
+  Monitor,
+  Terminal,
+} from "lucide-react";
 import { DOWNLOAD_CLICK, DOWNLOAD_STATS_URL } from "@/lib/site";
+import { LatestVersion } from "@/components/latest-version";
+import { InstallTabs } from "@/components/install-tabs";
 import { fetchLatestManifest, formatBytes, type DownloadManifest } from "@/lib/release";
 import { SectionHead } from "./section-head";
 
@@ -116,7 +123,7 @@ export function DownloadSection({ version }: { version: string }) {
         />
 
         {stats ? (
-          <p className="mb-8 text-center font-mono text-xs text-[#9aa6b8]">
+          <p className="mb-8 text-center font-mono text-xs text-[#8b95a7]">
             <span className="font-semibold text-[#f4f7fb]">{formatLuotTai(stats.total)}</span> lượt tải
             <span className="mx-2 text-white/20">·</span>
             Windows {formatLuotTai(stats.byPlatform.windows ?? 0)}
@@ -127,60 +134,62 @@ export function DownloadSection({ version }: { version: string }) {
           </p>
         ) : null}
 
-        <div className="grid gap-4 md:grid-cols-3">
-          {platforms.map((p) => (
-            <div key={p.title} className="glass card-hover rounded-3xl p-6">
-              <div className="mb-5 flex items-center gap-3">
-                <span className="grid size-11 place-items-center rounded-2xl border border-white/[0.1] bg-[#111621]">
-                  <p.icon className="size-5 text-emerald-300" />
-                </span>
-                <div>
-                  <div className="font-semibold text-[#f4f7fb]">{p.title}</div>
-                  <div className="text-xs text-[#8b95a7]">{p.note}</div>
+        <div className="surface-panel rounded-3xl p-4 sm:p-6">
+          <div className="grid gap-4 md:grid-cols-3">
+            {platforms.map((p) => (
+              <div key={p.title} className="surface-card rounded-2xl p-5">
+                <div className="mb-5 flex items-center gap-3">
+                  <span className="grid size-11 place-items-center rounded-2xl border border-white/[0.1] bg-[#121620]">
+                    <p.icon className="size-5 text-emerald-300" />
+                  </span>
+                  <div>
+                    <div className="font-semibold text-[#f4f7fb]">{p.title}</div>
+                    <div className="text-xs text-[#8b95a7]">{p.note}</div>
+                  </div>
+                </div>
+                <div className="flex flex-col gap-2">
+                  {p.links.map((raw) => {
+                    const l = resolveLink(raw, manifest);
+                    return (
+                      <a
+                        key={l.id}
+                        href={l.href}
+                        download
+                        className="group flex items-center justify-between gap-2 rounded-xl border border-white/[0.08] bg-[#080a0f] px-3.5 py-3 text-sm text-[#d0d6e0] transition hover:border-emerald-400/45 hover:bg-[#121620] hover:text-[#f4f7fb]"
+                      >
+                        <span className="flex min-w-0 items-center gap-2 font-medium">
+                          <DownloadIcon className="size-4 shrink-0 text-[#8b95a7] transition group-hover:text-emerald-300" />
+                          <span className="truncate">{l.label}</span>
+                        </span>
+                        <span className="flex shrink-0 items-center gap-2">
+                          {l.size ? (
+                            <span className="font-mono text-[11px] text-[#8b95a7]">
+                              {formatBytes(l.size)}
+                            </span>
+                          ) : null}
+                          <span className="rounded-full bg-white/[0.07] px-2 py-0.5 font-mono text-[10.5px] text-[#8b95a7]">
+                            {l.badge}
+                          </span>
+                        </span>
+                      </a>
+                    );
+                  })}
                 </div>
               </div>
-              <div className="flex flex-col gap-2">
-                {p.links.map((raw) => {
-                  const l = resolveLink(raw, manifest);
-                  return (
-                    <a
-                      key={l.id}
-                      href={l.href}
-                      download
-                      className="group flex items-center justify-between gap-2 rounded-xl border border-white/[0.08] bg-[#070a0f] px-3.5 py-3 text-sm text-[#cbd5e1] transition hover:border-emerald-400/45 hover:bg-[#111621] hover:text-[#f4f7fb]"
-                    >
-                      <span className="flex min-w-0 items-center gap-2 font-medium">
-                        <DownloadIcon className="size-4 shrink-0 text-[#8b95a7] transition group-hover:text-emerald-300" />
-                        <span className="truncate">{l.label}</span>
-                      </span>
-                      <span className="flex shrink-0 items-center gap-2">
-                        {l.size ? (
-                          <span className="font-mono text-[11px] text-[#8b95a7]">
-                            {formatBytes(l.size)}
-                          </span>
-                        ) : null}
-                        <span className="rounded-full bg-white/[0.07] px-2 py-0.5 font-mono text-[10.5px] text-[#9aa6b8]">
-                          {l.badge}
-                        </span>
-                      </span>
-                    </a>
-                  );
-                })}
-              </div>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
 
-        <div className="mx-auto mt-6 flex max-w-3xl flex-wrap items-center justify-center gap-4 text-xs text-[#9aa6b8]">
-          <span className="inline-flex items-center gap-1.5">
-            <KeyRound className="size-3.5 text-emerald-300" />
-            Tự cập nhật kiểm tra SHA-256 &amp; chữ ký Ed25519 (có hoàn nguyên{" "}
-            <code className="font-mono text-[#cbd5e1]">previous</code>)
-          </span>
-          <span className="inline-flex items-center gap-1.5">
-            <CheckCircle2 className="size-3.5 text-emerald-300" />
-            Tự nhập dữ liệu cũ tại <code className="font-mono text-[#cbd5e1]">~/.vibervnbot</code>
-          </span>
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-4 border-t border-white/[0.06] pt-4 text-xs text-[#8b95a7]">
+            <span className="inline-flex items-center gap-1.5">
+              <KeyRound className="size-3.5 text-emerald-300" />
+              Tự cập nhật kiểm tra SHA-256 &amp; chữ ký Ed25519 (có hoàn nguyên{" "}
+              <code className="font-mono text-[#d0d6e0]">previous</code>)
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <CheckCircle2 className="size-3.5 text-emerald-300" />
+              Tự nhập dữ liệu cũ tại <code className="font-mono text-[#d0d6e0]">~/.vibervnbot</code>
+            </span>
+          </div>
         </div>
 
         <div className="mx-auto mt-14 max-w-3xl">

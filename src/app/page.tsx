@@ -2,12 +2,14 @@ import { SiteHeader } from "@/components/site-header";
 import { FaqSection } from "@/components/faq-section";
 import { Hero } from "@/components/sections/hero";
 import { Marquee } from "@/components/sections/marquee";
+import { AppShowcase } from "@/components/sections/app-showcase";
+import { JevShowcase } from "@/components/sections/jev-showcase";
 import { Features } from "@/components/sections/features";
 import { Computer } from "@/components/sections/computer";
-import { How } from "@/components/sections/how";
 import { Channels } from "@/components/sections/channels";
-import { DownloadSection } from "@/components/sections/download";
 import { IntroVideo } from "@/components/sections/intro-video";
+import { How } from "@/components/sections/how";
+import { DownloadSection } from "@/components/sections/download";
 import { Pricing } from "@/components/sections/pricing";
 import { FinalCta, SiteFooter } from "@/components/sections/cta-footer";
 import { SectionHead } from "@/components/sections/section-head";
@@ -19,15 +21,17 @@ export default async function HomePage() {
   return (
     <>
       <div className="page-glow" aria-hidden />
-      <SiteHeader />
+      <SiteHeader version={version} />
       <main id="top" className="relative z-10 flex-1">
         <Hero shot="/screens/04-chat-reply.webp" version={version} />
-        <IntroVideo />
         <Marquee />
+        <AppShowcase />
+        <JevShowcase />
         <Features />
         <Computer />
-        <How />
         <Channels />
+        <IntroVideo />
+        <How />
         <DownloadSection version={version} />
         <Pricing />
         <section id="faq" className="scroll-mt-20 px-4 py-24 sm:px-6">

@@ -15,6 +15,7 @@ import {
   sendAssistantMessage,
   type AssistantHealth,
   type ChatHistoryTurn,
+  type OpenAssistantDetail,
 } from "@/lib/assistant";
 import { cn } from "@/lib/utils";
 import { MessageBubble, type UiMessage } from "./message-bubble";
@@ -43,9 +44,15 @@ export function AssistantWidget() {
   const inputRef = useRef<HTMLTextAreaElement | null>(null);
   const scrollRef = useRef<HTMLDivElement | null>(null);
   const messagesRef = useRef<UiMessage[]>(messages);
+  const loadingRef = useRef(loading);
+
   useEffect(() => {
     messagesRef.current = messages;
   }, [messages]);
+
+  useEffect(() => {
+    loadingRef.current = loading;
+  }, [loading]);
 
   useEffect(() => {
     let live = true;
@@ -83,7 +90,7 @@ export function AssistantWidget() {
   const submitQuery = useCallback(
     async (rawText: string) => {
       const text = rawText.trim();
-      if (!text || loading) return;
+      if (!text || loadingRef.current) return;
 
       const userMsg: UiMessage = {
         id: `u_${Date.now()}`,
@@ -99,6 +106,7 @@ export function AssistantWidget() {
       setInput("");
       setLastFailedQuery(null);
       setLoading(true);
+      loadingRef.current = true;
 
       abortRef.current?.abort();
       const controller = new AbortController();
@@ -135,18 +143,26 @@ export function AssistantWidget() {
           },
         ]);
       } finally {
+        loadingRef.current = false;
         setLoading(false);
       }
     },
-    [loading, sessionId],
+    [sessionId],
   );
 
   useEffect(() => {
     const onOpen = (evt: Event) => {
       setOpen(true);
-      const custom = evt as CustomEvent<{ question?: string }>;
-      if (custom.detail?.question) {
-        void submitQuery(custom.detail.question);
+      const custom = evt as CustomEvent<OpenAssistantDetail>;
+      const rawPrompt = custom.detail?.prompt ?? custom.detail?.question;
+      const trimmed = rawPrompt?.trim();
+      if (!trimmed) return;
+
+      if (custom.detail?.autoSend === false) {
+        setInput(trimmed);
+        setTimeout(() => inputRef.current?.focus(), 60);
+      } else {
+        void submitQuery(trimmed);
       }
     };
     window.addEventListener(OPEN_ASSISTANT_EVENT, onOpen);
@@ -155,6 +171,7 @@ export function AssistantWidget() {
 
   function handleReset() {
     abortRef.current?.abort();
+    loadingRef.current = false;
     setLoading(false);
     setMessages([]);
     setInput("");
@@ -186,7 +203,7 @@ export function AssistantWidget() {
         aria-label={open ? "Đóng Trợ lý AI ViberVN Bot" : "Mở Trợ lý AI ViberVN Bot"}
         aria-expanded={open}
         className={cn(
-          "fixed bottom-4 right-4 z-50 inline-flex h-12 items-center gap-2 rounded-full border border-emerald-400/40 bg-[#0b0e14]/95 px-4 text-sm font-semibold text-[#f4f7fb] shadow-[0_14px_40px_-10px_rgba(16,185,129,0.55)] backdrop-blur-xl transition hover:border-emerald-300/70 hover:bg-[#111621] sm:bottom-5 sm:right-5",
+          "fixed bottom-4 right-4 z-50 inline-flex h-12 items-center gap-2 rounded-full border border-emerald-400/40 bg-[#0b0e14]/95 px-4 text-sm font-semibold text-[#f4f7fb] shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_14px_40px_-10px_rgba(16,185,129,0.55)] backdrop-blur-xl transition hover:border-emerald-300/70 hover:bg-[#121620] sm:bottom-5 sm:right-5",
           open && "hidden sm:inline-flex",
         )}
       >
@@ -200,7 +217,7 @@ export function AssistantWidget() {
             <span className="relative flex size-2">
               <span
                 className={cn(
-                  "absolute inline-flex h-full w-full animate-ping rounded-full opacity-60",
+                  "animate-ping absolute inline-flex h-full w-full rounded-full opacity-60",
                   healthDotClass,
                 )}
               />
@@ -216,13 +233,14 @@ export function AssistantWidget() {
       {open ? (
         <div
           role="dialog"
+          aria-modal="true"
           aria-label="Trợ lý AI ViberVN Bot"
-          className="fixed inset-0 z-50 flex h-[100dvh] w-full flex-col bg-[#0b0e14] pb-[env(safe-area-inset-bottom)] sm:inset-auto sm:bottom-20 sm:right-5 sm:h-[min(600px,calc(100dvh-7rem))] sm:w-[400px] sm:max-w-[calc(100vw-2.5rem)] sm:rounded-2xl sm:border sm:border-white/[0.12] sm:bg-[#0b0e14]/95 sm:pb-0 sm:backdrop-blur-xl sm:shadow-2xl"
+          className="fixed inset-0 z-50 flex h-[100dvh] w-full flex-col bg-[#0b0e14] pb-[env(safe-area-inset-bottom)] sm:inset-auto sm:bottom-20 sm:right-5 sm:h-[min(640px,calc(100dvh-6.5rem))] sm:w-[432px] sm:max-w-[calc(100vw-2.5rem)] sm:rounded-2xl sm:border sm:border-white/[0.12] sm:bg-[#0b0e14]/96 sm:pb-0 sm:backdrop-blur-xl sm:shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_28px_80px_-20px_rgba(0,0,0,0.9)]"
         >
           {/* Header */}
-          <div className="flex items-center justify-between gap-2 border-b border-white/[0.08] px-4 py-3">
+          <div className="flex items-center justify-between gap-2 border-b border-white/[0.08] bg-[#0e121b] px-4 py-3 sm:rounded-t-2xl">
             <div className="flex min-w-0 items-center gap-2.5">
-              <span className="grid size-9 shrink-0 place-items-center rounded-xl border border-emerald-400/30 bg-emerald-400/12 text-emerald-300">
+              <span className="grid size-9 shrink-0 place-items-center rounded-xl border border-emerald-400/30 bg-emerald-400/12 text-emerald-300 shadow-[inset_0_1px_0_rgba(167,243,208,0.16)]">
                 <Sparkles className="size-4" />
               </span>
               <div className="min-w-0">
@@ -247,7 +265,7 @@ export function AssistantWidget() {
               <button
                 type="button"
                 onClick={() => setOpen(false)}
-                title="Đóng"
+                title="Đóng (Esc)"
                 aria-label="Đóng khung Trợ lý AI"
                 className="grid size-10 place-items-center rounded-xl text-[#8b95a7] transition hover:bg-white/[0.06] hover:text-[#f4f7fb] sm:size-8"
               >
@@ -264,12 +282,12 @@ export function AssistantWidget() {
           >
             {messages.length === 0 ? (
               <div className="space-y-4">
-                <div className="rounded-2xl border border-white/[0.08] bg-[#111621] p-4">
+                <div className="rounded-2xl border border-white/[0.08] bg-[#121620] p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
                   <div className="mb-2 inline-flex items-center gap-1.5 rounded-full border border-emerald-400/25 bg-emerald-400/10 px-2.5 py-0.5 font-mono text-[10.5px] text-emerald-300">
                     <ShieldCheck className="size-3" />
                     Jev Decision Gate + LLM
                   </div>
-                  <p className="text-[13.5px] leading-relaxed text-[#cbd5e1]">
+                  <p className="text-[13.5px] leading-relaxed text-[#d0d6e0]">
                     Chào bạn! Hãy hỏi bất kỳ điều gì về{" "}
                     <strong className="text-[#f4f7fb]">ViberVN Bot</strong> (cài đặt, Team
                     Studio, Bộ não ACP Agent, xuất file, VietQR, mở trên điện thoại…). Mình chỉ
@@ -287,7 +305,7 @@ export function AssistantWidget() {
                         key={q}
                         type="button"
                         onClick={() => void submitQuery(q)}
-                        className="w-full rounded-xl border border-white/[0.08] bg-[#111621]/80 px-3.5 py-2.5 text-left text-[13px] text-[#cbd5e1] transition hover:border-emerald-400/35 hover:bg-[#171f2e] hover:text-[#f4f7fb]"
+                        className="w-full rounded-xl border border-white/[0.08] bg-[#121620]/90 px-3.5 py-2.5 text-left text-[13px] text-[#d0d6e0] transition hover:border-emerald-400/40 hover:bg-[#181e2c] hover:text-[#f4f7fb]"
                       >
                         {q}
                       </button>
@@ -312,7 +330,7 @@ export function AssistantWidget() {
 
             {loading ? (
               <div className="flex justify-start">
-                <div className="w-[82%] rounded-2xl rounded-bl-md border border-white/[0.08] bg-[#111621] px-3.5 py-3">
+                <div className="w-[82%] rounded-2xl rounded-bl-md border border-white/[0.08] bg-[#121620] px-3.5 py-3">
                   <div className="flex items-center gap-2 text-xs text-emerald-300">
                     <span className="size-2 animate-pulse rounded-full bg-emerald-400" />
                     Đang đối chiếu tài liệu qua Jev...
@@ -327,8 +345,8 @@ export function AssistantWidget() {
           </div>
 
           {/* Composer */}
-          <div className="border-t border-white/[0.08] bg-[#090c11] p-3">
-            <div className="flex items-end gap-2 rounded-xl border border-white/[0.10] bg-[#111621] p-1.5 focus-within:border-emerald-400/45">
+          <div className="border-t border-white/[0.08] bg-[#080a0f] p-3 sm:rounded-b-2xl">
+            <div className="flex items-end gap-2 rounded-xl border border-white/[0.11] bg-[#121620] p-1.5 focus-within:border-emerald-400/50">
               <textarea
                 ref={inputRef}
                 rows={1}
@@ -351,7 +369,7 @@ export function AssistantWidget() {
               </button>
             </div>
             <div className="mt-1.5 flex items-center justify-between px-1 text-[10.5px] text-[#8b95a7]">
-              <span>Enter để gửi · Shift+Enter xuống dòng</span>
+              <span>Enter để gửi · Shift+Enter xuống dòng · Esc để đóng</span>
               {input.length >= 850 ? (
                 <span className="font-mono text-amber-300">{input.length}/1000</span>
               ) : null}

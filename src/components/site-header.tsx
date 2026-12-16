@@ -12,8 +12,9 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { Logo } from "@/components/logo";
+import { LatestVersion } from "@/components/latest-version";
 import { dispatchOpenAssistant } from "@/lib/assistant";
-import { DOCS_URL } from "@/lib/site";
+import { DOCS_URL, FALLBACK_VERSION } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 const links = [
@@ -25,7 +26,7 @@ const links = [
   { href: DOCS_URL, label: "Tài liệu" },
 ];
 
-export function SiteHeader() {
+export function SiteHeader({ version = FALLBACK_VERSION }: { version?: string }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -41,17 +42,22 @@ export function SiteHeader() {
       className={cn(
         "sticky top-0 z-40 transition-colors duration-300",
         scrolled
-          ? "border-b border-white/[0.08] bg-[#050608]/80 backdrop-blur-xl"
+          ? "border-b border-white/[0.08] bg-[#050608]/85 backdrop-blur-xl shadow-[inset_0_-1px_0_rgba(255,255,255,0.04)]"
           : "border-b border-transparent",
       )}
     >
-      <div className="mx-auto flex h-16 w-full max-w-[1200px] items-center justify-between gap-4 px-4 sm:px-6">
-        <a href="#top" aria-label="ViberVN Bot">
-          <Logo />
-        </a>
+      <div className="mx-auto flex h-16 w-full max-w-[1200px] items-center justify-between gap-3 px-4 sm:px-6">
+        <div className="flex items-center gap-2.5">
+          <a href="#top" aria-label="ViberVN Bot">
+            <Logo />
+          </a>
+          <span className="hidden rounded-full border border-white/[0.09] bg-[#121620] px-2 py-0.5 font-mono text-[10.5px] text-emerald-300 sm:inline-flex">
+            v<LatestVersion initial={version} />
+          </span>
+        </div>
 
         <nav
-          className="hidden items-center gap-1 text-sm text-[#9aa6b8] lg:flex"
+          className="hidden items-center gap-1 text-sm text-[#8b95a7] lg:flex"
           aria-label="Điều hướng"
         >
           {links.map((l) => (
@@ -69,10 +75,10 @@ export function SiteHeader() {
           <button
             type="button"
             onClick={() => dispatchOpenAssistant()}
-            className="hidden h-9 items-center gap-1.5 rounded-full border border-emerald-400/35 bg-emerald-400/[0.08] px-3.5 text-xs font-medium text-emerald-200 transition hover:border-emerald-300/60 hover:bg-emerald-400/[0.16] hover:text-[#f4f7fb] sm:inline-flex"
+            className="hidden h-9 items-center gap-1.5 rounded-full border border-emerald-400/35 bg-emerald-400/[0.08] px-3.5 text-xs font-medium text-emerald-200 shadow-[inset_0_1px_0_rgba(167,243,208,0.12)] transition hover:border-emerald-300/60 hover:bg-emerald-400/[0.16] hover:text-[#f4f7fb] sm:inline-flex"
           >
             <Sparkles className="size-3.5 text-emerald-300" />
-            <span>Hỏi Trợ lý AI</span>
+            <span>Hỏi AI</span>
           </button>
 
           <a
@@ -92,14 +98,14 @@ export function SiteHeader() {
                 <Button
                   variant="outline"
                   size="icon-sm"
-                  className="lg:hidden"
+                  className="border-white/[0.12] bg-[#0b0e14] lg:hidden"
                   aria-label="Mở menu"
                 />
               }
             >
               <Menu />
             </SheetTrigger>
-            <SheetContent side="right" className="bg-[#0b0e14]/98 backdrop-blur-xl">
+            <SheetContent side="right" className="w-[85vw] max-w-xs border-white/[0.08] bg-[#0b0e14]/98 backdrop-blur-xl">
               <SheetHeader>
                 <SheetTitle>
                   <Logo />
@@ -112,7 +118,7 @@ export function SiteHeader() {
                     render={
                       <a
                         href={l.href}
-                        className="rounded-lg px-3 py-2.5 text-sm text-[#cbd5e1] hover:bg-white/[0.06] hover:text-[#f4f7fb]"
+                        className="rounded-lg px-3 py-2.5 text-sm text-[#d0d6e0] hover:bg-white/[0.06] hover:text-[#f4f7fb]"
                       />
                     }
                     onClick={() => setOpen(false)}

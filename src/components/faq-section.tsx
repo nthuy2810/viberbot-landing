@@ -87,24 +87,24 @@ export function FaqSection() {
           <AccordionItem
             key={item.q}
             value={`item-${i}`}
-            className="glass mb-3 rounded-2xl border px-5 last:border-b"
+            className="surface-card mb-3 rounded-2xl border px-5 last:border-b"
           >
             <AccordionTrigger className="py-4 text-left text-base text-[#f4f7fb] hover:no-underline">
               {item.q}
             </AccordionTrigger>
-            <AccordionContent className="pb-4 leading-relaxed text-[#9aa6b8]">
+            <AccordionContent className="pb-4 leading-relaxed text-[#8b95a7]">
               <p>{item.a}</p>
             </AccordionContent>
           </AccordionItem>
         ))}
       </Accordion>
 
-      <div className="mt-8 flex flex-col items-center justify-between gap-4 rounded-2xl border border-emerald-400/20 bg-[#0b0e14]/90 p-5 text-center sm:flex-row sm:text-left">
+      <div className="surface-elevated mt-8 flex flex-col items-center justify-between gap-4 rounded-2xl p-5 text-center sm:flex-row sm:text-left">
         <div>
           <div className="text-sm font-semibold text-[#f4f7fb]">
             Còn câu hỏi khác về ViberVN Bot?
           </div>
-          <p className="mt-1 text-xs text-[#9aa6b8]">
+          <p className="mt-1 text-xs text-[#8b95a7]">
             Hỏi trực tiếp Trợ lý AI — kiểm chứng căn cứ bằng Jev và trích dẫn đúng trang tài liệu.
           </p>
         </div>
