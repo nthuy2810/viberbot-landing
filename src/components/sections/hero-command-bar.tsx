@@ -49,7 +49,7 @@ export function HeroCommandBar() {
           value={query}
           maxLength={400}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Hỏi nhanh Trợ lý AI (ví dụ: Team Studio, ACP Agent, VietQR...)"
+          placeholder="Hỏi về ViberVN Bot..."
           aria-label="Hỏi nhanh Trợ lý AI ViberVN Bot"
           className="min-w-0 flex-1 bg-transparent py-2 text-[13.5px] text-[#f4f7fb] placeholder:text-[#8b95a7] focus:outline-none"
         />
