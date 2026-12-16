@@ -3,7 +3,6 @@
 import { ArrowUpRight, BookOpen } from "lucide-react";
 import type { AssistantChatResponse } from "@/lib/assistant";
 import { CopyButton } from "./copy-button";
-import { JevBadge } from "./jev-badge";
 import { MarkdownLite } from "./markdown-lite";
 
 function isSafeSourceUrl(url: string): boolean {
@@ -16,6 +15,7 @@ export interface UiMessage {
   role: "user" | "assistant";
   content: string;
   response?: AssistantChatResponse;
+  streaming?: boolean;
   error?: boolean;
 }
 
@@ -40,11 +40,33 @@ export function MessageBubble({
 
   const res = message.response;
   const safeSources = res ? res.sources.filter((src) => isSafeSourceUrl(src.url)) : [];
+  const suggestions = res?.suggested_questions ?? [];
 
   return (
     <div className="flex justify-start">
       <div className="w-full max-w-[96%] rounded-2xl rounded-bl-md border border-white/[0.09] bg-[#121620] px-3.5 py-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
-        <MarkdownLite text={message.content} />
+        {message.streaming && !message.content ? (
+          <div>
+            <div className="flex items-center gap-2 text-xs text-emerald-300">
+              <span className="size-2 animate-pulse rounded-full bg-emerald-400" />
+              Đang soạn câu trả lời...
+            </div>
+            <div className="mt-2.5 space-y-1.5">
+              <div className="h-2.5 w-11/12 animate-pulse rounded bg-white/[0.07]" />
+              <div className="h-2.5 w-2/3 animate-pulse rounded bg-white/[0.05]" />
+            </div>
+          </div>
+        ) : (
+          <div>
+            <MarkdownLite text={message.content} />
+            {message.streaming ? (
+              <span
+                aria-hidden="true"
+                className="mt-1 inline-block h-3.5 w-1.5 animate-pulse rounded-sm bg-emerald-400/80"
+              />
+            ) : null}
+          </div>
+        )}
 
         {message.error && onRetry ? (
           <button
@@ -56,10 +78,10 @@ export function MessageBubble({
           </button>
         ) : null}
 
-        {safeSources.length > 0 ? (
+        {!message.streaming && safeSources.length > 0 ? (
           <div className="mt-3 space-y-1.5">
             <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#8b95a7]">
-              Nguồn tài liệu
+              Tài liệu liên quan
             </div>
             <div className="grid gap-1.5">
               {safeSources.map((src) => (
@@ -88,9 +110,9 @@ export function MessageBubble({
           </div>
         ) : null}
 
-        {res && res.suggested_questions.length > 0 && onSuggestionClick ? (
+        {!message.streaming && suggestions.length > 0 && onSuggestionClick ? (
           <div className="mt-3 flex flex-wrap gap-1.5">
-            {res.suggested_questions.slice(0, 3).map((q) => (
+            {suggestions.slice(0, 3).map((q) => (
               <button
                 key={q}
                 type="button"
@@ -103,23 +125,7 @@ export function MessageBubble({
           </div>
         ) : null}
 
-        {res ? (
-          <JevBadge
-            decision={res.decision}
-            llmCalled={res.llm_called}
-            sourcesCount={res.sources.length}
-            jev={res.jev}
-            latencyMs={res.meta.latency_ms}
-            actions={
-              !message.error ? (
-                <CopyButton
-                  text={message.content}
-                  ariaLabel="Sao chép câu trả lời"
-                />
-              ) : undefined
-            }
-          />
-        ) : !message.error ? (
+        {!message.streaming && !message.error && message.content ? (
           <div className="mt-2.5 flex justify-end border-t border-white/[0.06] pt-2">
             <CopyButton text={message.content} ariaLabel="Sao chép câu trả lời" />
           </div>

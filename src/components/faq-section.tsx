@@ -105,7 +105,7 @@ export function FaqSection() {
             Còn câu hỏi khác về ViberVN Bot?
           </div>
           <p className="mt-1 text-xs text-[#8b95a7]">
-            Hỏi trực tiếp Trợ lý AI — kiểm chứng căn cứ bằng Jev và trích dẫn đúng trang tài liệu.
+            Hỏi trực tiếp Trợ lý AI để được giải đáp nhanh và dẫn tới đúng trang hướng dẫn.
           </p>
         </div>
         <OpenAssistantButton label="Hỏi Trợ lý AI ngay" className="shrink-0" />

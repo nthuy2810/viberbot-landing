@@ -3,7 +3,6 @@ import { FaqSection } from "@/components/faq-section";
 import { Hero } from "@/components/sections/hero";
 import { Marquee } from "@/components/sections/marquee";
 import { AppShowcase } from "@/components/sections/app-showcase";
-import { JevShowcase } from "@/components/sections/jev-showcase";
 import { Features } from "@/components/sections/features";
 import { Computer } from "@/components/sections/computer";
 import { Channels } from "@/components/sections/channels";
@@ -26,7 +25,6 @@ export default async function HomePage() {
         <Hero shot="/screens/04-chat-reply.webp" version={version} />
         <Marquee />
         <AppShowcase />
-        <JevShowcase />
         <Features />
         <Computer />
         <Channels />

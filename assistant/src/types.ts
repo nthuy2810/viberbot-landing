@@ -28,6 +28,7 @@ export interface ChatRequest {
   message: string;
   history?: ChatHistoryItem[];
   session_id?: string;
+  stream?: boolean;
 }
 
 export interface AssistantSource {
@@ -62,6 +63,42 @@ export interface ChatResponse {
     jev_latency_ms: number;
     llm_latency_ms: number;
   };
+}
+
+export type InternalChatResult = ChatResponse;
+
+export interface PublicChatSource {
+  title: string;
+  section: string;
+  url: string;
+}
+
+export interface PublicChatResponse {
+  answer: string;
+  sources: PublicChatSource[];
+  suggested_questions?: string[];
+}
+
+export interface PublicHealthResponse {
+  status: "ok" | "degraded";
+  ready: boolean;
+}
+
+export type SseChatEvent =
+  | { event: "delta"; data: { text: string } }
+  | { event: "done"; data: PublicChatResponse }
+  | { event: "error"; data: { message: string } };
+
+export interface LlmStreamCallbacks {
+  onDelta: (text: string) => void;
+  signal?: AbortSignal;
+}
+
+export interface LlmGenerateInput {
+  query: string;
+  keptPassages: GroundedPassage[];
+  needsHuman: boolean;
+  history?: ChatHistoryItem[];
 }
 
 export interface HealthResponse {
@@ -155,12 +192,11 @@ export interface LlmClient {
   readonly configured: boolean;
   readonly provider: LlmProvider | "mock";
   readonly model: string;
-  generate(input: {
-    query: string;
-    keptPassages: GroundedPassage[];
-    needsHuman: boolean;
-    history?: ChatHistoryItem[];
-  }): Promise<{ text: string; inputTokens?: number; outputTokens?: number }>;
+  generate(input: LlmGenerateInput): Promise<{ text: string; inputTokens?: number; outputTokens?: number }>;
+  generateStream?(
+    input: LlmGenerateInput,
+    callbacks: LlmStreamCallbacks,
+  ): Promise<{ text: string; inputTokens?: number; outputTokens?: number }>;
 }
 
 export interface DecisionThresholds {

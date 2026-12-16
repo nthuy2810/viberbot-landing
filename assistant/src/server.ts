@@ -6,7 +6,12 @@ import { createHttpJevClient } from "./jev-client.js";
 import { createHttpLlmClient } from "./llm-client.js";
 import { createMockJevClient, createMockLlmClient } from "./mock-clients.js";
 import { SlidingWindowRateLimiter } from "./rate-limit.js";
-import { createAssistantService, type AssistantService } from "./service.js";
+import {
+  createAssistantService,
+  toPublicChatResponse,
+  toPublicHealthResponse,
+  type AssistantService,
+} from "./service.js";
 import type { AssistantConfig, ChatHistoryItem, ChatRequest } from "./types.js";
 
 function sendJson(
@@ -35,7 +40,7 @@ function applyCors(
     res.setHeader("Access-Control-Allow-Origin", origin);
     res.setHeader("Vary", "Origin");
     res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
-    res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+    res.setHeader("Access-Control-Allow-Headers", "Content-Type, Accept");
   }
 }
 
@@ -68,7 +73,6 @@ function readJsonBody(
     const chunks: Buffer[] = [];
     let total = 0;
     let settled = false;
-
     let oversized = false;
 
     req.on("data", (chunk: Buffer) => {
@@ -174,7 +178,15 @@ export function validateChatRequest(
     sessionId = obj.session_id;
   }
 
-  return { ok: true, value: { message, history, session_id: sessionId } };
+  let stream: boolean | undefined;
+  if (obj.stream !== undefined) {
+    if (typeof obj.stream !== "boolean") {
+      return { ok: false, message: "Trường stream phải là boolean." };
+    }
+    stream = obj.stream;
+  }
+
+  return { ok: true, value: { message, history, session_id: sessionId, stream } };
 }
 
 export function createAssistantHttpServer(options: {
@@ -200,7 +212,7 @@ export function createAssistantHttpServer(options: {
       const urlPath = (req.url ?? "/").split("?")[0];
 
       if (req.method === "GET" && (urlPath === "/api/assistant/health" || urlPath === "/health")) {
-        sendJson(res, 200, service.getHealth());
+        sendJson(res, 200, toPublicHealthResponse(service.getHealth()));
         return;
       }
 
@@ -239,8 +251,60 @@ export function createAssistantHttpServer(options: {
           return;
         }
 
-        const result = await service.handleChat(validated.value, ip);
-        sendJson(res, 200, result);
+        const accept = typeof req.headers.accept === "string" ? req.headers.accept.toLowerCase() : "";
+        const wantsSse = accept.includes("text/event-stream") || validated.value.stream === true;
+
+        if (!wantsSse) {
+          const result = await service.handleChat(validated.value, ip);
+          sendJson(res, 200, toPublicChatResponse(result));
+          return;
+        }
+
+        const ac = new AbortController();
+        res.on("close", () => {
+          if (!res.writableFinished) {
+            ac.abort();
+          }
+        });
+
+        res.writeHead(200, {
+          "Content-Type": "text/event-stream; charset=utf-8",
+          "Cache-Control": "no-cache, no-transform",
+          Connection: "keep-alive",
+          "X-Accel-Buffering": "no",
+        });
+        res.flushHeaders?.();
+
+        const writeSse = (event: string, data: unknown) => {
+          if (ac.signal.aborted || res.writableEnded || res.destroyed) return;
+          res.write(`event: ${event}\ndata: ${JSON.stringify(data)}\n\n`);
+        };
+
+        try {
+          const finalPublic = await service.handleChatStream(
+            validated.value,
+            {
+              signal: ac.signal,
+              onDelta: (text) => writeSse("delta", { text }),
+            },
+            ip,
+          );
+          if (!ac.signal.aborted) {
+            writeSse("done", finalPublic);
+          }
+        } catch (err) {
+          if (!ac.signal.aborted) {
+            const msg =
+              err instanceof Error && err.message.includes("gián đoạn")
+                ? err.message
+                : "Không thể hoàn tất câu trả lời. Vui lòng thử lại sau ít phút.";
+            writeSse("error", { message: msg });
+          }
+        } finally {
+          if (!res.writableEnded) {
+            res.end();
+          }
+        }
         return;
       }
 
@@ -262,6 +326,8 @@ export function createAssistantHttpServer(options: {
           error: "internal_error",
           message: "Hệ thống gặp sự cố tạm thời. Vui lòng thử lại sau.",
         });
+      } else if (!res.writableEnded) {
+        res.end();
       }
     }
   });

@@ -117,16 +117,34 @@ function splitFencedCode(raw: string): Segment[] {
   }
 
   if (lastIdx < normalized.length) {
-    const rest = normalized.slice(lastIdx).trim();
-    if (rest) segments.push({ kind: "text", content: rest });
+    const tail = normalized.slice(lastIdx);
+    const openFenceIdx = tail.indexOf("```");
+    if (openFenceIdx >= 0) {
+      const beforeFence = tail.slice(0, openFenceIdx).trim();
+      if (beforeFence) {
+        segments.push({ kind: "text", content: beforeFence });
+      }
+      const afterOpen = tail.slice(openFenceIdx + 3);
+      const nlIdx = afterOpen.indexOf("\n");
+      if (nlIdx >= 0) {
+        const lang = afterOpen.slice(0, nlIdx).trim() || "code";
+        const code = afterOpen.slice(nlIdx + 1).replace(/\n$/, "");
+        segments.push({ kind: "code", lang, code });
+      } else {
+        segments.push({ kind: "code", lang: afterOpen.trim() || "code", code: "" });
+      }
+    } else {
+      const rest = tail.trim();
+      if (rest) segments.push({ kind: "text", content: rest });
+    }
   }
   return segments;
 }
 
 /**
  * Safe minimal Markdown renderer without dangerouslySetInnerHTML.
- * Supports paragraphs, unordered/ordered lists, fenced code blocks with copy button,
- * **bold**, `inline code`, and safe /docs/... links only.
+ * Supports paragraphs, unordered/ordered lists, fenced code blocks (including streaming open blocks)
+ * with copy button, **bold**, `inline code`, and safe /docs/... links only.
  */
 export function MarkdownLite({ text }: { text: string }) {
   const segments = splitFencedCode(text);
@@ -144,7 +162,7 @@ export function MarkdownLite({ text }: { text: string }) {
                 <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#8b95a7]">
                   {seg.lang}
                 </span>
-                <CopyButton text={seg.code} ariaLabel="Sao chép đoạn mã" />
+                {seg.code ? <CopyButton text={seg.code} ariaLabel="Sao chép đoạn mã" /> : null}
               </div>
               <pre className="overflow-x-auto px-3 py-2.5 font-mono text-[12px] leading-relaxed text-emerald-200">
                 <code>{seg.code}</code>

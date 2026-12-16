@@ -1,4 +1,4 @@
-import type { AssistantSource, GroundedPassage } from "./types.js";
+import type { AssistantSource } from "./types.js";
 
 export const DEFAULT_SUGGESTIONS: string[] = [
   "Cài ViberVN Bot trên Windows có cần Python không?",
@@ -7,84 +7,77 @@ export const DEFAULT_SUGGESTIONS: string[] = [
   "Mở ViberVN Bot trên điện thoại qua Cloudflare Tunnel?",
 ];
 
-export function greetingTemplate(): { answer: string; suggestions: string[] } {
+export interface TemplateOutput {
+  answer: string;
+  suggestions: string[];
+}
+
+export function greetingTemplate(): TemplateOutput {
   return {
     answer:
-      "Xin chào! Mình là **Trợ lý AI ViberVN Bot**, trả lời dựa trên tài liệu chính thức của dự án và được kiểm chứng căn cứ bằng **Jev** trước khi sinh câu trả lời.\n\nBạn có thể hỏi mình về cách cài đặt, Team Studio, Bộ não ACP Agent, xuất file/VietQR, kết nối Telegram/Zalo hoặc mở trên điện thoại.",
+      "Chào bạn! Mình là Trợ lý AI của **ViberVN Bot**. Bạn có thể hỏi mình về cách cài đặt (Windows, macOS, Linux), Team Studio, ACP Agent, Dynamic Island, xuất file Excel/PDF tiếng Việt, hoặc kết nối điện thoại.",
     suggestions: DEFAULT_SUGGESTIONS,
   };
 }
 
-export function thanksTemplate(): { answer: string; suggestions: string[] } {
+export function thanksTemplate(): TemplateOutput {
   return {
     answer:
-      "Rất vui được hỗ trợ bạn! Nếu cần tra cứu thêm về tính năng, cài đặt hay khắc phục sự cố ViberVN Bot, bạn cứ nhắn mình bất cứ lúc nào nhé.",
+      "Rất vui được hỗ trợ bạn! Nếu cần tìm hiểu thêm về **ViberVN Bot**, bạn cứ đặt câu hỏi tiếp hoặc chọn một gợi ý bên dưới nhé.",
     suggestions: DEFAULT_SUGGESTIONS.slice(0, 3),
   };
 }
 
-export function outOfScopeTemplate(): { answer: string; suggestions: string[] } {
+export function outOfScopeTemplate(): TemplateOutput {
   return {
     answer:
-      "Xin lỗi, mình chỉ hỗ trợ giải đáp các câu hỏi liên quan trực tiếp đến **ViberVN Bot** dựa trên tài liệu chính thức của dự án.\n\nBạn có thể thử một trong các chủ đề gợi ý bên dưới hoặc xem mục Tài liệu hướng dẫn.",
-    suggestions: DEFAULT_SUGGESTIONS,
+      "Mình là Trợ lý AI chuyên hỗ trợ về **ViberVN Bot** (cài đặt, tính năng, kết nối kênh nhắn tin và cách sử dụng). Nội dung này nằm ngoài phạm vi tài liệu của sản phẩm nên mình xin phép không trả lời suy đoán.\n\nBạn có thể hỏi mình về cách cài đặt, Team Studio, ACP Agent hoặc kết nối điện thoại qua Cloudflare Tunnel.",
+    suggestions: DEFAULT_SUGGESTIONS.slice(0, 3),
   };
 }
 
-export function blockedInjectionTemplate(): { answer: string; suggestions: string[] } {
+export function blockedInjectionTemplate(): TemplateOutput {
   return {
     answer:
-      "Yêu cầu này không thuộc phạm vi hỗ trợ sản phẩm nên mình không thể thực hiện. Mình chỉ trả lời các câu hỏi về tính năng, cài đặt và cách sử dụng **ViberVN Bot** dựa trên tài liệu công khai.",
+      "Mình chỉ hỗ trợ trả lời các câu hỏi về tính năng, cài đặt và cách sử dụng **ViberVN Bot** dựa trên tài liệu chính thức, và không thực hiện yêu cầu thay đổi quy tắc hoạt động hoặc tiết lộ cấu hình nội bộ.",
     suggestions: DEFAULT_SUGGESTIONS.slice(0, 3),
   };
 }
 
-export function blockedSpamTemplate(): { answer: string; suggestions: string[] } {
+export function blockedSpamTemplate(): TemplateOutput {
   return {
     answer:
-      "Mình chưa hiểu rõ câu hỏi của bạn. Hãy nhập câu hỏi cụ thể về **ViberVN Bot** (ví dụ: cài đặt, Team Studio, Bộ não ACP Agent, xuất file hay kết nối điện thoại) để mình tra cứu tài liệu giúp bạn nhé.",
+      "Câu hỏi chưa rõ nội dung cụ thể về **ViberVN Bot**. Bạn vui lòng mô tả rõ vấn đề đang gặp hoặc tính năng muốn tìm hiểu (ví dụ: cài đặt, kết nối điện thoại, xuất file, Team Studio) để mình hỗ trợ chính xác nhé.",
     suggestions: DEFAULT_SUGGESTIONS.slice(0, 3),
   };
 }
 
-export function insufficientEvidenceTemplate(sources: AssistantSource[]): {
-  answer: string;
-  suggestions: string[];
-} {
-  const hint =
-    sources.length > 0
-      ? "Mình có tìm thấy một vài mục tài liệu gần nhất bên dưới để bạn tham khảo thêm."
-      : "Bạn có thể xem thêm tại mục Hỏi đáp hoặc Khắc phục sự cố trong tài liệu chính thức.";
+export function insufficientEvidenceTemplate(hasLinks: boolean): TemplateOutput {
+  const answer = hasLinks
+    ? "Tài liệu chính thức của **ViberVN Bot** hiện chưa có thông tin xác nhận cho nội dung bạn hỏi, nên mình không muốn trả lời đoán.\n\nBạn có thể xem thêm các trang hướng dẫn liên quan bên dưới để đối chiếu thông tin mới nhất."
+    : "Tài liệu chính thức của **ViberVN Bot** hiện chưa có thông tin xác nhận cho nội dung bạn hỏi, nên mình không muốn trả lời đoán.";
   return {
-    answer: `Thông tin này hiện **chưa được đề cập trong tài liệu chính thức của ViberVN Bot**, nên mình không đưa ra câu trả lời suy đoán để tránh sai lệch.\n\n${hint}`,
+    answer,
     suggestions: DEFAULT_SUGGESTIONS.slice(0, 3),
   };
 }
 
-export function degradedModeTemplate(sources: AssistantSource[]): {
-  answer: string;
-  suggestions: string[];
-} {
-  const listText =
-    sources.length > 0
-      ? "Hệ thống kiểm chứng tài liệu AI (**Jev**) đang tạm gián đoạn nên mình chưa thể tổng hợp câu trả lời tự động. Dưới đây là các trang tài liệu liên quan nhất tìm theo từ khóa để bạn xem trực tiếp:"
-      : "Hệ thống kiểm chứng tài liệu AI (**Jev**) đang tạm gián đoạn nên mình chưa thể tổng hợp câu trả lời tự động. Bạn vui lòng xem trực tiếp các trang tài liệu chính thức bên dưới.";
+export function degradedModeTemplate(hasLinks: boolean): TemplateOutput {
+  const answer = hasLinks
+    ? "Mình gợi ý các trang tài liệu **ViberVN Bot** liên quan nhất tới câu hỏi của bạn bên dưới để bạn xem hướng dẫn chi tiết theo đúng chủ đề:"
+    : "Mình chưa tìm thấy đoạn hướng dẫn khớp trực tiếp với từ khóa của bạn. Bạn có thể mở mục **Tài liệu** hoặc diễn đạt cụ thể hơn (ví dụ: cài đặt Windows, Team Studio, kết nối Telegram/điện thoại) để mình tìm đúng trang nhé.";
   return {
-    answer: listText,
+    answer,
     suggestions: DEFAULT_SUGGESTIONS.slice(0, 3),
   };
 }
 
-export function llmUnavailableTemplate(keptPassages: GroundedPassage[]): {
-  answer: string;
-  suggestions: string[];
-} {
-  const excerpts = keptPassages
-    .slice(0, 2)
-    .map((p) => `- **${p.chunk.title} (${p.chunk.section})**: ${p.chunk.snippet}`)
-    .join("\n");
+export function llmUnavailableTemplate(hasLinks: boolean): TemplateOutput {
+  const answer = hasLinks
+    ? "Hệ thống trả lời tự động đang bận tạm thời. Bạn có thể xem trực tiếp các trang tài liệu liên quan bên dưới hoặc thử hỏi lại sau ít phút nhé:"
+    : "Hệ thống trả lời tự động đang bận tạm thời. Bạn vui lòng thử lại sau ít phút hoặc tra cứu trực tiếp trong mục **Tài liệu** nhé.";
   return {
-    answer: `Tầng kiểm chứng **Jev** đã tìm thấy tài liệu khớp với câu hỏi của bạn, nhưng dịch vụ tổng hợp câu trả lời (LLM) hiện đang tạm gián đoạn. Dưới đây là trích đoạn nguyên văn từ tài liệu chính thức:\n\n${excerpts}`,
+    answer,
     suggestions: DEFAULT_SUGGESTIONS.slice(0, 3),
   };
 }
@@ -92,28 +85,17 @@ export function llmUnavailableTemplate(keptPassages: GroundedPassage[]): {
 export function followUpSuggestionsForSources(sources: AssistantSource[]): string[] {
   const urls = new Set(sources.map((s) => s.url));
   const out: string[] = [];
-
-  if (urls.has("/docs/cai-dat-va-thiet-lap/cai-dat")) {
-    out.push("Cơ chế tự cập nhật ký số Ed25519 hoạt động thế nào?");
-    out.push("Cách gắn Claude Code hoặc Gemini CLI làm bộ não?");
-  } else if (urls.has("/docs/huong-dan/team-studio-va-du-an")) {
-    out.push("Dự án (Projects) khác gì với Team Studio?");
-    out.push("Làm sao lập lịch tự chạy cả đội Bot?");
-  } else if (urls.has("/docs/huong-dan/bo-nao-acp-agent")) {
-    out.push("Khi gắn ACP Agent thì Bot có giữ được công cụ cũ không?");
-    out.push("Team Studio gồm những thành phần nào?");
-  } else if (urls.has("/docs/huong-dan/the-tuong-tac-va-xuat-file")) {
-    out.push("Xuất file PDF/Excel có cần bật Máy tính của bot không?");
-    out.push("Kho bảo mật browser_vault bảo vệ mật khẩu thế nào?");
-  } else if (
-    urls.has("/docs/nhan-tin/dien-thoai") ||
-    urls.has("/docs/nhan-tin/trinh-duyet-webassembly")
-  ) {
-    out.push("Mật khẩu mở trên điện thoại yêu cầu tối thiểu bao nhiêu ký tự?");
-    out.push("Cách kết nối ViberVN Bot với Telegram và Zalo?");
-  } else {
-    out.push(...DEFAULT_SUGGESTIONS.slice(0, 2));
+  if (!urls.has("/docs/cai-dat-va-thiet-lap/cai-dat")) {
+    out.push("Cách cài đặt ViberVN Bot trên Windows / macOS?");
   }
-
+  if (!urls.has("/docs/huong-dan/team-studio-va-du-an")) {
+    out.push("Team Studio hoạt động như thế nào?");
+  }
+  if (!urls.has("/docs/huong-dan/bo-nao-acp-agent")) {
+    out.push("Cách gắn Claude Code / Gemini CLI làm bộ não ACP?");
+  }
+  if (!urls.has("/docs/nhan-tin/dien-thoai")) {
+    out.push("Mở ứng dụng trên điện thoại qua Cloudflare Tunnel?");
+  }
   return out.slice(0, 3);
 }

@@ -7,7 +7,6 @@ const items = [
   "Cloudflare Tunnel",
   "VietQR",
   "MCP",
-  "TypeSafe Jev",
   "Telegram",
   "Zalo",
   "OpenAI",

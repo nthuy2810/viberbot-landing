@@ -5,14 +5,14 @@ import {
   BotMessageSquare,
   RotateCcw,
   SendHorizontal,
-  ShieldCheck,
   Sparkles,
+  Square,
   X,
 } from "lucide-react";
 import {
   fetchAssistantHealth,
   OPEN_ASSISTANT_EVENT,
-  sendAssistantMessage,
+  streamAssistantMessage,
   type AssistantHealth,
   type ChatHistoryTurn,
   type OpenAssistantDetail,
@@ -87,6 +87,10 @@ export function AssistantWidget() {
     }
   }, [messages, loading, open]);
 
+  const stopGeneration = useCallback(() => {
+    abortRef.current?.abort();
+  }, []);
+
   const submitQuery = useCallback(
     async (rawText: string) => {
       const text = rawText.trim();
@@ -97,12 +101,20 @@ export function AssistantWidget() {
         role: "user",
         content: text,
       };
+      const botId = `a_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+      const placeholderBot: UiMessage = {
+        id: botId,
+        role: "assistant",
+        content: "",
+        streaming: true,
+      };
+
       const history: ChatHistoryTurn[] = messagesRef.current
-        .filter((m) => !m.error)
+        .filter((m) => !m.error && !m.streaming && m.content.trim().length > 0)
         .slice(-6)
         .map((m) => ({ role: m.role, content: m.content.slice(0, 500) }));
 
-      setMessages((prev) => [...prev, userMsg]);
+      setMessages((prev) => [...prev, userMsg, placeholderBot]);
       setInput("");
       setLastFailedQuery(null);
       setLoading(true);
@@ -113,35 +125,57 @@ export function AssistantWidget() {
       abortRef.current = controller;
 
       try {
-        const response = await sendAssistantMessage({
+        await streamAssistantMessage({
           message: text,
           history,
           sessionId,
           signal: controller.signal,
+          onDelta: (chunk) => {
+            setMessages((prev) =>
+              prev.map((m) => (m.id === botId ? { ...m, content: m.content + chunk } : m)),
+            );
+          },
+          onDone: (response) => {
+            setMessages((prev) =>
+              prev.map((m) =>
+                m.id === botId
+                  ? {
+                      ...m,
+                      content: response.answer || m.content,
+                      response,
+                      streaming: false,
+                    }
+                  : m,
+              ),
+            );
+          },
         });
-        const botMsg: UiMessage = {
-          id: `a_${Date.now()}`,
-          role: "assistant",
-          content: response.answer,
-          response,
-        };
-        setMessages((prev) => [...prev, botMsg]);
       } catch (err) {
-        if (err instanceof Error && err.name === "AbortError") return;
+        if (err instanceof Error && err.name === "AbortError") {
+          setMessages((prev) =>
+            prev
+              .map((m) => (m.id === botId ? { ...m, streaming: false } : m))
+              .filter((m) => m.id !== botId || m.content.trim().length > 0),
+          );
+          return;
+        }
         const msg =
           err instanceof Error
             ? err.message
             : "Không thể kết nối tới Trợ lý AI. Vui lòng thử lại sau.";
         setLastFailedQuery(text);
-        setMessages((prev) => [
-          ...prev,
-          {
-            id: `e_${Date.now()}`,
-            role: "assistant",
-            content: msg,
-            error: true,
-          },
-        ]);
+        setMessages((prev) =>
+          prev.map((m) =>
+            m.id === botId
+              ? {
+                  ...m,
+                  content: m.content.trim() ? `${m.content}\n\n${msg}` : msg,
+                  streaming: false,
+                  error: true,
+                }
+              : m,
+          ),
+        );
       } finally {
         loadingRef.current = false;
         setLoading(false);
@@ -183,7 +217,9 @@ export function AssistantWidget() {
   function handleKeyDown(e: React.KeyboardEvent<HTMLTextAreaElement>) {
     if (e.key === "Enter" && !e.shiftKey) {
       e.preventDefault();
-      void submitQuery(input);
+      if (!loading) {
+        void submitQuery(input);
+      }
     }
   }
 
@@ -248,7 +284,7 @@ export function AssistantWidget() {
                   Trợ lý AI ViberVN Bot
                 </div>
                 <div className="truncate text-[11px] text-[#8b95a7]">
-                  Bám sát tài liệu · Kiểm chứng bằng Jev
+                  Hỗ trợ tra cứu tài liệu & hướng dẫn
                 </div>
               </div>
             </div>
@@ -283,15 +319,12 @@ export function AssistantWidget() {
             {messages.length === 0 ? (
               <div className="space-y-4">
                 <div className="rounded-2xl border border-white/[0.08] bg-[#121620] p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
-                  <div className="mb-2 inline-flex items-center gap-1.5 rounded-full border border-emerald-400/25 bg-emerald-400/10 px-2.5 py-0.5 font-mono text-[10.5px] text-emerald-300">
-                    <ShieldCheck className="size-3" />
-                    Jev Decision Gate + LLM
-                  </div>
                   <p className="text-[13.5px] leading-relaxed text-[#d0d6e0]">
                     Chào bạn! Hãy hỏi bất kỳ điều gì về{" "}
                     <strong className="text-[#f4f7fb]">ViberVN Bot</strong> (cài đặt, Team
-                    Studio, Bộ não ACP Agent, xuất file, VietQR, mở trên điện thoại…). Mình chỉ
-                    trả lời khi có căn cứ từ tài liệu chính thức và luôn kèm nguồn tra cứu.
+                    Studio, Bộ não ACP Agent, xuất file, VietQR, mở trên điện thoại…). Mình trả
+                    lời theo tài liệu chính thức và đính kèm trang hướng dẫn liên quan để bạn tra
+                    cứu nhanh.
                   </p>
                 </div>
 
@@ -327,21 +360,6 @@ export function AssistantWidget() {
                 />
               ))
             )}
-
-            {loading ? (
-              <div className="flex justify-start">
-                <div className="w-[82%] rounded-2xl rounded-bl-md border border-white/[0.08] bg-[#121620] px-3.5 py-3">
-                  <div className="flex items-center gap-2 text-xs text-emerald-300">
-                    <span className="size-2 animate-pulse rounded-full bg-emerald-400" />
-                    Đang đối chiếu tài liệu qua Jev...
-                  </div>
-                  <div className="mt-2.5 space-y-1.5">
-                    <div className="h-2.5 w-11/12 animate-pulse rounded bg-white/[0.07]" />
-                    <div className="h-2.5 w-2/3 animate-pulse rounded bg-white/[0.05]" />
-                  </div>
-                </div>
-              </div>
-            ) : null}
           </div>
 
           {/* Composer */}
@@ -358,15 +376,27 @@ export function AssistantWidget() {
                 aria-label="Nhập câu hỏi cho Trợ lý AI ViberVN Bot"
                 className="max-h-28 min-h-[38px] flex-1 resize-none bg-transparent px-2.5 py-2 text-[13px] leading-snug text-[#f4f7fb] placeholder:text-[#8b95a7] focus:outline-none"
               />
-              <button
-                type="button"
-                disabled={loading || input.trim().length === 0}
-                onClick={() => void submitQuery(input)}
-                aria-label="Gửi câu hỏi"
-                className="grid size-11 shrink-0 place-items-center rounded-lg bg-emerald-400 text-[#03130d] transition hover:bg-emerald-300 disabled:cursor-not-allowed disabled:opacity-40 sm:size-9"
-              >
-                <SendHorizontal className="size-4" />
-              </button>
+              {loading ? (
+                <button
+                  type="button"
+                  onClick={stopGeneration}
+                  title="Dừng trả lời"
+                  aria-label="Dừng trả lời"
+                  className="grid size-11 shrink-0 place-items-center rounded-lg border border-white/[0.14] bg-white/[0.08] text-[#f4f7fb] transition hover:border-rose-400/45 hover:bg-rose-500/20 hover:text-rose-200 sm:size-9"
+                >
+                  <Square className="size-3.5 fill-current" />
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  disabled={input.trim().length === 0}
+                  onClick={() => void submitQuery(input)}
+                  aria-label="Gửi câu hỏi"
+                  className="grid size-11 shrink-0 place-items-center rounded-lg bg-emerald-400 text-[#03130d] transition hover:bg-emerald-300 disabled:cursor-not-allowed disabled:opacity-40 sm:size-9"
+                >
+                  <SendHorizontal className="size-4" />
+                </button>
+              )}
             </div>
             <div className="mt-1.5 flex items-center justify-between px-1 text-[10.5px] text-[#8b95a7]">
               <span>Enter để gửi · Shift+Enter xuống dòng · Esc để đóng</span>

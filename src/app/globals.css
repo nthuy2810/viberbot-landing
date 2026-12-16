@@ -153,7 +153,7 @@
   mask-image: radial-gradient(ellipse 75% 65% at 50% 0%, #000 28%, transparent 78%);
 }
 
-/* Cấp 1: Khung nền lớn (Showcase stage, Jev Pipeline, Download wrapper) */
+/* Cấp 1: Khung nền lớn (Showcase stage, Download wrapper) */
 .surface-panel {
   background: linear-gradient(180deg, rgba(16, 20, 30, 0.94), rgba(11, 14, 20, 0.97));
   border: 1px solid var(--border-standard);
