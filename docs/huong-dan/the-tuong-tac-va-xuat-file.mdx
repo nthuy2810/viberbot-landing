@@ -1,0 +1,64 @@
+---
+title: "Thẻ tương tác & Xuất file"
+description: "Nhận câu trả lời trực quan bằng thẻ giao diện tương tác (render_ui), thẻ đặt dịch vụ & mã VietQR (present_card), và xuất file PDF/Word/Excel/PowerPoint tiếng Việt có dấu trực tiếp (create_file)."
+icon: "file-export"
+---
+
+Thay vì chỉ trả về đoạn văn bản dài, ViberVN Bot có thể vẽ trực tiếp **thẻ giao diện tương tác**, **thẻ đặt dịch vụ kèm mã VietQR** và **xuất file tài liệu văn phòng đầy đủ dấu tiếng Việt** ngay trong cuộc trò chuyện.
+
+## Thẻ giao diện tương tác (render_ui)
+
+Khi bạn hỏi số liệu, so sánh nhiều lựa chọn, lập kế hoạch theo bước hoặc cần chọn phương án, Bot dùng công cụ `render_ui` để hiển thị trực tiếp trong ứng dụng desktop:
+
+| Loại thẻ | Khi nào Bot dùng | Lợi ích cho bạn |
+|---|---|---|
+| **Biểu đồ (Chart)** | Số liệu theo thời gian, tỷ trọng, so sánh nhóm (`bar`, `line`, `area`, `pie`, `donut`) | Nhìn ra xu hướng ngay cạnh số liệu chính |
+| **Bảng so sánh (Table)** | So sánh 2–3+ sản phẩm, gói cước, báo giá hoặc thông số | Rõ đơn vị, tiền tệ, dễ đối chiếu từng tiêu chí |
+| **Danh sách & Thẻ thực thể (List / EntityCard)** | Đề xuất địa điểm, sản phẩm, danh mục công việc | Gọn gàng, có mô tả, hình ảnh và liên kết mở nhanh |
+| **Thanh tiến độ & Nhãn trạng thái (Slider / Badge)** | Báo cáo tiến độ dự án, ngân sách, mục tiêu | Theo dõi phần trăm hoàn thành trực quan |
+| **Nút lựa chọn (Choices)** | Khi Bot cần bạn chốt nhanh 1 phương án | Bấm trực tiếp thay vì phải gõ lại |
+
+<Note>
+  Thẻ tương tác hiển thị đầy đủ trong ứng dụng desktop và giao diện web WebAssembly. Khi nhắn qua Telegram hoặc Zalo, Bot tự động chuyển sang dạng văn bản có đánh số rõ ràng để bạn trả lời dễ dàng.
+</Note>
+
+## Thẻ đặt dịch vụ & mã VietQR (present_card)
+
+Với plugin tích hợp sẵn `present_card`, ViberVN Bot hỗ trợ hiển thị các thẻ xác nhận dịch vụ phổ biến tại Việt Nam:
+
+- **Đặt bàn nhà hàng & Đặt đồ ăn**: tóm tắt tên quán, thời gian, số người, món đã chọn và nút xác nhận rõ ràng.
+- **Chọn suất chiếu & ghế rạp phim**: xem lịch chiếu và thông tin đặt vé gọn trong một thẻ.
+- **Xác nhận đơn hàng (`order_confirm`)**: kiểm tra lại danh sách mặt hàng, tổng tiền trước khi chốt.
+- **Tạo mã VietQR**: hiển thị trực tiếp mã QR chuyển khoản ngân hàng chuẩn VietQR kèm tên chủ tài khoản, số tiền và nội dung chuyển khoản để quét bằng ứng dụng ngân hàng.
+
+## Xuất file trực tiếp tiếng Việt có dấu (create_file)
+
+Khi bạn yêu cầu tạo tệp để lưu trữ, gửi email hoặc in ấn, Bot dùng `create_file` chạy bằng **TypeScript ngay trong Backend** — **không cần cài Python và không cần bật Máy tính của bot (sandbox Docker)**.
+
+| Định dạng hỗ trợ | Phần mở rộng | Ứng dụng phổ biến |
+|---|---|---|
+| **Tài liệu PDF** | `.pdf` | Báo cáo, hợp đồng mẫu, hồ sơ tóm tắt |
+| **Microsoft Word** | `.docx` | Công văn, đề xuất, biên bản họp |
+| **Microsoft Excel** | `.xlsx` | Bảng tính ngân sách, danh sách khách hàng, biểu đồ dữ liệu |
+| **PowerPoint** | `.pptx` | Bộ slide thuyết trình, báo cáo dự án |
+| **Dữ liệu & Văn bản** | `.csv`, `.md`, `.txt`, `.html` | Xuất dữ liệu thô, ghi chú, trang báo cáo tĩnh |
+| **Biểu đồ ảnh** | `.svg`, `.png` | Hình minh họa sắc nét từ dữ liệu số |
+
+Ứng dụng tích hợp sẵn phông chữ mã nguồn mở hỗ trợ đầy đủ **dấu tiếng Việt** cho cả file PDF và biểu đồ SVG/PNG (dựng bằng WebAssembly `resvg`), giúp tệp xuất ra không bao giờ bị lỗi phông chữ hay mất dấu. Sau khi tạo xong, tệp xuất hiện ngay dưới dạng **thẻ tệp đính kèm** trong cuộc trò chuyện và được lưu vào [Thư viện](/huong-dan/thu-vien).
+
+## Ví dụ câu lệnh mẫu
+
+<CardGroup cols={2}>
+  <Card title="Xuất báo cáo Excel" icon="table">
+    “Tổng hợp bảng chi tiêu tháng này theo 4 nhóm và xuất file Excel `.xlsx` giúp mình.”
+  </Card>
+  <Card title="Xuất PDF có dấu tiếng Việt" icon="file-pdf">
+    “Soạn bản đề xuất dự án 2 trang rồi xuất thành file PDF gửi khách hàng.”
+  </Card>
+  <Card title="Vẽ biểu đồ tương tác" icon="chart-column">
+    “So sánh doanh thu 4 quý năm nay dưới dạng biểu đồ cột và bảng tóm tắt.”
+  </Card>
+  <Card title="Tạo mã VietQR" icon="qrcode">
+    “Tạo thẻ VietQR thanh toán 500.000đ cho nội dung chuyển khoản Thanh toan goi thang 12.”
+  </Card>
+</CardGroup>

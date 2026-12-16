@@ -1,12 +1,12 @@
 ---
 title: "Trí nhớ và kỹ năng"
-description: "Bot nhớ điều bạn thích, học kỹ năng mới và tiến bộ dần theo thời gian."
+description: "Vòng lặp tự học của ViberVN Bot: Trí nhớ dài hạn, Kỹ năng tái sử dụng, Bản đồ sao (Learning map), Tự rà soát (Self-review), Bài học (Lessons) và Curator."
 icon: "brain"
 ---
 
 ## Trí nhớ
 
-Bot tự ghi nhớ những điều đáng nhớ về bạn và công việc: cách xưng hô, thói quen, sở thích, các quy tắc bạn đặt ra. Lần sau bạn không phải nhắc lại.
+Bot tự ghi nhớ những điều đáng nhớ về bạn (`USER.md`) và ghi chú công việc của riêng nó (`MEMORY.md`): cách xưng hô, thói quen, sở thích, các quy tắc bạn đặt ra. Lần sau bạn không phải nhắc lại.
 
 Bạn cũng có thể nói thẳng:
 
@@ -16,19 +16,28 @@ Bạn cũng có thể nói thẳng:
 
 Muốn tắt hoặc chỉnh cách bot ghi nhớ, vào **Cài đặt → Bộ nhớ & ngữ cảnh → Bộ nhớ lâu dài**.
 
-Bot có thể tìm lại những gì đã trao đổi trong các cuộc trò chuyện trước, nên bạn có thể hỏi “tuần trước mình đã chốt phương án nào?”.
+Bot có thể tìm lại toàn văn những gì đã trao đổi trong các cuộc trò chuyện trước (tìm kiếm FTS5), nên bạn có thể hỏi “tuần trước mình đã chốt phương án nào?”.
 
-## Kỹ năng
+## Kỹ năng (Skills)
 
-Kỹ năng là cách làm một việc cụ thể mà bot đã biết. Sau những việc phức tạp, bot có thể tự lưu lại thành kỹ năng và cải thiện dần khi dùng. Bạn cũng có thể:
+Kỹ năng là một bộ hướng dẫn tái sử dụng (`SKILL.md`) cho một loại công việc cụ thể. Bạn có thể mở rộng kỹ năng cho Bot theo nhiều cách:
 
-- **Dạy bằng cách làm mẫu** trong [Máy tính của bot](/huong-dan/may-tinh#dạy-bot-một-việc-bằng-cách-làm-mẫu).
-- **Cài thêm kỹ năng có sẵn** trong **Plugin → Skill**: ví dụ đọc hóa đơn VAT từ ảnh hoặc PDF, tạo mã VietQR, tra chuyến bay nội địa, làm việc với Google Workspace.
+- **Dạy bằng cách làm mẫu** trên trình duyệt hoặc [Máy tính của bot](/huong-dan/may-tinh) (xem thêm [Trình duyệt thật & Kho bảo mật](/huong-dan/kho-bao-mat-va-trinh-duyet)).
+- **Cài thêm kỹ năng có sẵn** trong **Plugin → Skill**: ví dụ đọc hóa đơn VAT từ ảnh/PDF, tạo mã VietQR, tra chuyến bay nội địa, làm việc với Google Workspace.
 - Gõ `/` trong ô nhắn tin để gọi thẳng một kỹ năng.
 
-## Xem bot đã học được gì
+## Vòng lặp tự học (Self-improving Loop)
 
-Gõ `/journey` trong ô nhắn tin để mở bản đồ các kỹ năng và ký ức bot học được theo thời gian. Bạn có thể sửa hoặc xoá từng mục ngay trên đó.
+ViberVN Bot không đứng yên mà cải thiện dần sau quá trình làm việc cùng bạn thông qua 4 cơ chế khép kín:
+
+| Cơ chế | Vai trò |
+|---|---|
+| **Tự rà soát (Self-review)** | Sau những lượt làm việc phức tạp, Bot chạy rà soát nền để tự đề xuất tạo mới/cập nhật Kỹ năng hoặc lưu thêm một ghi nhớ hữu ích |
+| **Bài học (Lessons)** | Khi bạn bấm **Không hài lòng (thumbs-down)** và góp ý điểm chưa đúng, góp ý đó trở thành một **Bài học** — sau khi bạn duyệt, Bot sẽ áp dụng trong các cuộc trò chuyện sau để không lặp lại sai sót |
+| **Curator (Quản gia kỹ năng)** | Chạy lúc nhàn rỗi để đánh dấu các kỹ năng do AI tạo đã lâu không dùng là cũ, tự động **lưu trữ (archive)** và gộp kỹ năng trùng lặp nếu bật — **không bao giờ xóa mất** kỹ năng của bạn |
+| **Bản đồ sao (Learning map)** | Hiển thị trực quan mối liên kết giữa toàn bộ **Kỹ năng** và **Trí nhớ** của Bot theo thời gian; bạn có thể bấm xem, chỉnh sửa hoặc thu hồi từng mục ngay trên bản đồ |
+
+Gõ `/journey` trong ô nhắn tin để mở **Bản đồ sao (Learning map)** bất cứ lúc nào.
 
 <Frame caption="Plugin › Skill: bật tắt từng kỹ năng">
   <img src="/images/20-plugins-skills.png" alt="Danh sách kỹ năng trong Plugin › Skill" />

@@ -43,6 +43,7 @@
         "pages": [
           "huong-dan/giao-dien",
           "huong-dan/tro-chuyen",
+          "huong-dan/the-tuong-tac-va-xuat-file",
           "huong-dan/may-tinh",
           "huong-dan/tu-dong-hoa",
           "huong-dan/thu-vien",
@@ -57,6 +58,7 @@
           "nhan-tin/telegram",
           "nhan-tin/zalo",
           "nhan-tin/dien-thoai",
+          "nhan-tin/trinh-duyet-webassembly",
           "nhan-tin/lien-ket-thiet-bi"
         ]
       },
@@ -64,6 +66,9 @@
         "group": "Nâng cao",
         "pages": [
           "huong-dan/doi-bot",
+          "huong-dan/team-studio-va-du-an",
+          "huong-dan/bo-nao-acp-agent",
+          "huong-dan/kho-bao-mat-va-trinh-duyet",
           "huong-dan/an-toan-va-chi-phi",
           "cai-dat-va-thiet-lap/cai-dat-ung-dung",
           "dong-lenh"

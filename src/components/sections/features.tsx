@@ -1,144 +1,55 @@
 import {
   Brain,
   CalendarClock,
-  Check,
-  LayoutGrid,
-  MonitorPlay,
-  MousePointer2,
+  Cpu,
+  FileSpreadsheet,
+  KeyRound,
+  Lock,
+  MousePointerClick,
+  QrCode,
   ShieldCheck,
   Sparkles,
   Users,
+  Wallet,
 } from "lucide-react";
 import { SectionHead } from "./section-head";
 import { cn } from "@/lib/utils";
 
-function Tile({
+function BentoCard({
   className,
   icon,
+  tag,
   title,
   desc,
   children,
 }: {
   className?: string;
   icon: React.ReactNode;
+  tag: string;
   title: string;
   desc: string;
   children?: React.ReactNode;
 }) {
   return (
-    <div className={cn("glass card-hover group relative flex flex-col overflow-hidden rounded-3xl p-6", className)}>
-      <div className="mb-4 grid size-10 place-items-center rounded-xl border border-white/10 bg-white/[0.04] text-emerald-300">
-        {icon}
-      </div>
-      <h3 className="text-lg font-semibold tracking-tight">{title}</h3>
-      <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{desc}</p>
-      {children ? <div className="mt-6 flex-1">{children}</div> : null}
-    </div>
-  );
-}
-
-function ChatDemo() {
-  return (
-    <div className="space-y-3 rounded-2xl border border-white/[0.07] bg-black/30 p-4 text-[13px]">
-      <div className="ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-md bg-emerald-400/15 px-3.5 py-2 text-emerald-50">
-        Tìm giúp mình vé xe Hà Nội đi Đà Nẵng tối thứ Sáu
-      </div>
-      <div className="w-fit max-w-[90%] rounded-2xl rounded-bl-md bg-white/[0.05] px-3.5 py-2 text-muted-foreground">
-        Mình đã xem 3 nhà xe còn chỗ. Đây là 2 chuyến hợp giờ nhất:
-      </div>
-      <div className="rounded-xl border border-white/[0.08] bg-white/[0.03]">
-        {[
-          ["Giường nằm VIP", "19:30 → 07:00", "Chọn"],
-          ["Limousine 22 chỗ", "20:15 → 07:40", "Chọn"],
-        ].map(([n, t, b], i) => (
-          <div key={n} className={cn("flex items-center justify-between px-3.5 py-2.5", i && "border-t border-white/[0.06]")}>
-            <div>
-              <div className="font-medium text-foreground">{n}</div>
-              <div className="text-xs text-muted-foreground">{t}</div>
-            </div>
-            <span className="rounded-full bg-emerald-400/15 px-3 py-1 text-xs font-semibold text-emerald-300">{b}</span>
-          </div>
-        ))}
-      </div>
-      <div className="flex items-center gap-2 text-[11px] text-muted-foreground/70">
-        <span className="size-1.5 animate-pulse rounded-full bg-emerald-400" /> Đã làm trong 42 giây · 6 bước
-      </div>
-    </div>
-  );
-}
-
-function ComputerDemo() {
-  return (
-    <div className="relative overflow-hidden rounded-2xl border border-white/[0.07] bg-black/30">
-      <div className="flex items-center gap-2 border-b border-white/[0.06] px-3 py-2 text-[11px] text-muted-foreground">
-        <span className="rounded bg-white/[0.06] px-2 py-0.5">Máy tính</span>
-        <span className="truncate">sandbox Docker · đang điền biểu mẫu</span>
-      </div>
-      <div className="relative m-3 rounded-lg border-2 border-rose-400/70 p-3">
-        <span className="absolute -top-2.5 left-3 rounded bg-rose-500 px-1.5 text-[10px] font-semibold text-white">
-          Bạn đang điều khiển
-        </span>
-        <div className="space-y-2">
-          <div className="h-2.5 w-2/3 rounded bg-white/10" />
-          <div className="h-7 rounded-md border border-white/10 bg-white/[0.03]" />
-          <div className="h-7 rounded-md border border-white/10 bg-white/[0.03]" />
-          <div className="h-7 w-24 rounded-md bg-emerald-400/30" />
-        </div>
-        <MousePointer2 className="absolute bottom-6 right-10 size-5 fill-white text-white drop-shadow" />
-      </div>
-    </div>
-  );
-}
-
-function RoutineDemo() {
-  const rows = [
-    ["Bản tin sáng", "07:00 hằng ngày", true],
-    ["Tóm tắt email", "17:30 · T2–T6", true],
-    ["Theo dõi trang giá vé", "mỗi 3 giờ", false],
-  ] as const;
-  return (
-    <div className="space-y-2">
-      {rows.map(([n, t, on]) => (
-        <div key={n} className="flex items-center justify-between rounded-xl border border-white/[0.07] bg-black/25 px-3.5 py-2.5">
-          <div>
-            <div className="text-sm font-medium">{n}</div>
-            <div className="text-xs text-muted-foreground">{t}</div>
-          </div>
-          <span className={cn("flex h-5 w-9 items-center rounded-full p-0.5", on ? "bg-emerald-400/80" : "bg-white/15")}>
-            <span className={cn("size-4 rounded-full bg-white transition", on && "translate-x-4")} />
+    <div
+      className={cn(
+        "glass card-hover flex flex-col justify-between rounded-3xl p-6",
+        className,
+      )}
+    >
+      <div>
+        <div className="mb-4 flex items-center justify-between gap-2">
+          <span className="grid size-10 place-items-center rounded-2xl border border-white/[0.09] bg-[#111621] text-emerald-300">
+            {icon}
+          </span>
+          <span className="rounded-full border border-white/[0.08] bg-white/[0.03] px-2.5 py-0.5 font-mono text-[10.5px] uppercase tracking-[0.12em] text-[#8b95a7]">
+            {tag}
           </span>
         </div>
-      ))}
-    </div>
-  );
-}
-
-function MemoryDemo() {
-  return (
-    <div className="flex flex-wrap gap-2">
-      {["Ghế cạnh lối đi", "Không họp trước 9h", "Gửi báo cáo bằng Excel", "Gọi sếp là anh Minh"].map((m) => (
-        <span key={m} className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-xs text-muted-foreground">
-          {m}
-        </span>
-      ))}
-      <span className="rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3 py-1 text-xs text-emerald-300">
-        + Kỹ năng mới: xuất hóa đơn
-      </span>
-    </div>
-  );
-}
-
-function ApprovalDemo() {
-  return (
-    <div className="rounded-2xl border border-white/[0.07] bg-black/30 p-4">
-      <div className="text-xs text-muted-foreground">Bot muốn gửi</div>
-      <div className="mt-1 text-sm font-medium">Email báo giá tới khách hàng</div>
-      <div className="mt-3 flex gap-2">
-        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-400/15 px-3 py-1 text-xs font-semibold text-emerald-300">
-          <Check className="size-3" /> Duyệt
-        </span>
-        <span className="rounded-full border border-white/10 px-3 py-1 text-xs text-muted-foreground">Sửa</span>
+        <h3 className="text-lg font-semibold leading-snug text-[#f4f7fb]">{title}</h3>
+        <p className="mt-2 text-sm leading-relaxed text-[#9aa6b8]">{desc}</p>
       </div>
+      {children ? <div className="mt-5">{children}</div> : null}
     </div>
   );
 }
@@ -148,68 +59,252 @@ export function Features() {
     <section id="features" className="scroll-mt-20 px-4 py-24 sm:px-6">
       <div className="mx-auto w-full max-w-[1200px]">
         <SectionHead
-          kicker="Tính năng"
+          kicker="Tính năng v0.9.8"
           title={
             <>
-              Không chỉ trả lời. <span className="text-gradient">Bot làm hộ bạn.</span>
+              Một không gian làm việc AI <span className="text-gradient">hoàn chỉnh &amp; siêu nhẹ</span>
             </>
           }
-          desc="Một trợ lý biết dùng trình duyệt, nhớ thói quen của bạn và tự chạy việc theo lịch, trong một ứng dụng gọn gàng."
+          desc="Xây lại hoàn toàn trên Rust GPUI + TypeScript (không cần Python) với đầy đủ Team Studio 3 cột, Bộ não ACP Agent, xuất file tiếng Việt có dấu và Kho bảo mật cục bộ."
         />
 
         <div className="grid gap-4 md:grid-cols-6">
-          <Tile
+          {/* 1. Interactive Cards, VietQR & Direct File Export */}
+          <BentoCard
             className="md:col-span-4"
-            icon={<Sparkles className="size-5" />}
-            title="Giao việc bằng tiếng Việt, nhận kết quả"
-            desc="Bot tự chia nhỏ công việc, dùng công cụ phù hợp và trả về kết quả gọn: một danh sách, một file, hoặc thẻ để bạn bấm chọn."
+            icon={<FileSpreadsheet className="size-5" />}
+            tag="render_ui · create_file"
+            title="Giao việc tiếng Việt, nhận thẻ tương tác, mã VietQR & file chuẩn"
+            desc="Hiển thị biểu đồ, bảng so sánh, thẻ đặt chỗ/VietQR (present_card) và xuất thẳng PDF, Word (.docx), Excel (.xlsx), PowerPoint (.pptx) tiếng Việt có dấu ngay trong Backend mà không cần sandbox."
           >
-            <ChatDemo />
-          </Tile>
-          <Tile
+            <div className="grid gap-3 sm:grid-cols-2">
+              <div className="rounded-2xl border border-white/[0.08] bg-[#070a0f] p-3.5">
+                <div className="mb-2 flex items-center justify-between text-xs">
+                  <span className="font-medium text-[#f4f7fb]">Xuất trực tiếp (TypeScript)</span>
+                  <span className="font-mono text-[10.5px] text-emerald-300">Không cần Docker</span>
+                </div>
+                <div className="flex flex-wrap gap-1.5">
+                  {[".pdf", ".docx", ".xlsx", ".pptx", ".csv", "SVG/PNG"].map((ext) => (
+                    <span
+                      key={ext}
+                      className="rounded-lg border border-emerald-400/20 bg-emerald-400/[0.08] px-2.5 py-1 font-mono text-[11px] text-emerald-200"
+                    >
+                      {ext}
+                    </span>
+                  ))}
+                </div>
+                <p className="mt-2.5 text-[11.5px] text-[#8b95a7]">
+                  Tích hợp sẵn font tiếng Việt có dấu cho PDF và biểu đồ.
+                </p>
+              </div>
+              <div className="rounded-2xl border border-white/[0.08] bg-[#070a0f] p-3.5">
+                <div className="flex items-center justify-between text-xs">
+                  <span className="inline-flex items-center gap-1.5 font-medium text-[#f4f7fb]">
+                    <QrCode className="size-3.5 text-cyan-300" />
+                    Thẻ VietQR &amp; Đặt chỗ
+                  </span>
+                  <span className="rounded-full bg-cyan-400/15 px-2 py-0.5 font-mono text-[10px] text-cyan-200">
+                    present_card
+                  </span>
+                </div>
+                <div className="mt-2.5 flex items-center justify-between rounded-xl border border-white/[0.06] bg-[#111621] px-3 py-2 text-xs">
+                  <div>
+                    <div className="font-medium text-[#f4f7fb]">Chuyển khoản VietQR</div>
+                    <div className="font-mono text-[11px] text-emerald-300">500.000 đ · Quét ngay</div>
+                  </div>
+                  <span className="grid size-8 place-items-center rounded-lg bg-white text-[#050608]">
+                    <QrCode className="size-5" />
+                  </span>
+                </div>
+              </div>
+            </div>
+          </BentoCard>
+
+          {/* 2. Human-like Browser & Browser Vault */}
+          <BentoCard
             className="md:col-span-2"
-            icon={<MonitorPlay className="size-5" />}
-            title="Xem bot dùng máy tính"
-            desc="Tab Máy tính cho bạn xem bot làm việc trên máy của bạn hoặc trong sandbox Docker, tiếp quản bất cứ lúc nào, hoặc làm mẫu để bot học."
+            icon={<Lock className="size-5" />}
+            tag="browser_vault"
+            title="Trình duyệt thật & Kho bảo mật"
+            desc="Bot bấm/gõ thật theo cây phần tử và hiển thị con trỏ trực tiếp. Mật khẩu trong Kho bảo mật tự điền đúng tên miền và tuyệt đối không gửi cho AI."
           >
-            <ComputerDemo />
-          </Tile>
-          <Tile
-            className="md:col-span-2"
-            icon={<CalendarClock className="size-5" />}
-            title="Tự động theo lịch"
-            desc="Bản tin sáng, tóm tắt email, theo dõi trang web. Đặt một lần, bot tự chạy và gửi kết quả cho bạn."
-          >
-            <RoutineDemo />
-          </Tile>
-          <Tile
-            className="md:col-span-2"
-            icon={<Brain className="size-5" />}
-            title="Nhớ và học dần"
-            desc="Bot ghi nhớ điều bạn thích, tự tạo kỹ năng sau những việc khó và rút kinh nghiệm khi bạn chê một câu trả lời."
-          >
-            <MemoryDemo />
-          </Tile>
-          <Tile
-            className="md:col-span-2"
-            icon={<ShieldCheck className="size-5" />}
-            title="Bạn duyệt trước khi gửi"
-            desc="Có thể giữ lại mọi tin nhắn gửi đi và khoản thanh toán chờ bạn bấm Duyệt, kèm giới hạn chi phí theo ngày."
-          >
-            <ApprovalDemo />
-          </Tile>
-          <Tile
+            <div className="space-y-2 rounded-2xl border border-white/[0.08] bg-[#070a0f] p-3.5">
+              <div className="flex items-center gap-2 text-xs text-[#cbd5e1]">
+                <MousePointerClick className="size-3.5 text-emerald-300" />
+                <span>Con trỏ Bot hiển thị trực tiếp</span>
+              </div>
+              <div className="flex items-center justify-between rounded-xl border border-emerald-400/25 bg-emerald-400/[0.08] px-3 py-2 font-mono text-[11px] text-emerald-200">
+                <span>••••••••••••</span>
+                <span>Không lộ cho AI</span>
+              </div>
+            </div>
+          </BentoCard>
+
+          {/* 3. Team Studio 3-pane & Projects */}
+          <BentoCard
             className="md:col-span-3"
             icon={<Users className="size-5" />}
-            title="Cả một đội bot"
-            desc="Tạo nhiều bot với vai trò, mô hình và trí nhớ riêng. Các bot có lịch làm việc riêng, nhắn cho nhau và cùng bàn trong nhóm chat."
-          />
-          <Tile
+            tag="Team Studio · Projects"
+            title="Team Studio 3 cột & Dự án gắn thư mục"
+            desc="Gom nhiều Bot chuyên trách (PM, Architect, Dev, QA) vào một phòng có bảng Inspector cố định: Hand-offs, Kệ tài liệu (Shelf), Bảng công việc (Board), Tickets, Milestones và Playbook."
+          >
+            <div className="grid grid-cols-3 gap-2 rounded-2xl border border-white/[0.08] bg-[#070a0f] p-3 font-mono text-[10.5px]">
+              <div className="rounded-xl border border-white/[0.06] bg-[#111621] p-2.5">
+                <div className="mb-1.5 text-[#8b95a7]">Team &amp; Dự án</div>
+                <div className="space-y-1 text-[#cbd5e1]">
+                  <div className="rounded bg-emerald-400/15 px-1.5 py-0.5 text-emerald-200"># dev-team</div>
+                  <div className="px-1.5 py-0.5 text-[#8b95a7]"># research</div>
+                </div>
+              </div>
+              <div className="rounded-xl border border-white/[0.06] bg-[#111621] p-2.5">
+                <div className="mb-1.5 text-[#8b95a7]">Phòng chat</div>
+                <div className="space-y-1 text-[#cbd5e1]">
+                  <div>@pm → PRD</div>
+                  <div className="text-emerald-300">@dev → Code</div>
+                </div>
+              </div>
+              <div className="rounded-xl border border-emerald-400/25 bg-[#111621] p-2.5">
+                <div className="mb-1.5 text-emerald-300">Inspector</div>
+                <div className="space-y-1 text-[#cbd5e1]">
+                  <div>Shelf · Board</div>
+                  <div>Hand-offs ✓</div>
+                </div>
+              </div>
+            </div>
+          </BentoCard>
+
+          {/* 4. ACP Agent Brain */}
+          <BentoCard
             className="md:col-span-3"
-            icon={<LayoutGrid className="size-5" />}
-            title="Plugin và kỹ năng"
-            desc="Thêm kết nối và kỹ năng từ thư viện có sẵn: Google Workspace, đọc hóa đơn VAT, tạo mã VietQR, tra chuyến bay nội địa và nhiều hơn nữa."
-          />
+            icon={<Cpu className="size-5" />}
+            tag="ACP Brain · MCP"
+            title="Gắn Claude Code, Codex, Gemini CLI làm Bộ não"
+            desc="Tận dụng ngay tài khoản agent đã đăng nhập sẵn trên máy bạn làm Bộ não cho từng Bot trong Cài đặt → Model → ACP Agents, vẫn dùng trọn bộ công cụ ViberVN Bot qua cầu nối MCP cục bộ."
+          >
+            <div className="rounded-2xl border border-white/[0.08] bg-[#070a0f] p-3.5">
+              <div className="flex flex-wrap gap-1.5">
+                {["Claude Code", "Codex", "Gemini CLI", "OpenCode", "Oh My Pi", "Custom ACP"].map(
+                  (agent, idx) => (
+                    <span
+                      key={agent}
+                      className={cn(
+                        "rounded-full border px-2.5 py-1 font-mono text-[11px]",
+                        idx === 0
+                          ? "border-emerald-400/40 bg-emerald-400/15 text-emerald-200"
+                          : "border-white/[0.08] bg-[#111621] text-[#9aa6b8]",
+                      )}
+                    >
+                      {agent}
+                    </span>
+                  ),
+                )}
+              </div>
+              <div className="mt-2.5 font-mono text-[11px] text-[#8b95a7]">
+                acp_agents.brain ⇄ MCP Bridge (127.0.0.1) → Máy tính · Trình duyệt · Trí nhớ
+              </div>
+            </div>
+          </BentoCard>
+
+          {/* 5. Desktop Native: Dynamic Island & Quick Entry */}
+          <BentoCard
+            className="md:col-span-2"
+            icon={<Sparkles className="size-5" />}
+            tag="Desktop Native"
+            title="Dynamic Island & Nhập nhanh"
+            desc="Thu nhỏ cửa sổ thành Đảo động gọn gàng, Khay hệ thống hiện ảnh khuôn mặt từng Bot và gọi ô Nhập nhanh từ mọi ứng dụng."
+          >
+            <div className="space-y-2 rounded-2xl border border-white/[0.08] bg-[#070a0f] p-3.5">
+              <div className="mx-auto flex w-fit items-center gap-2 rounded-full border border-emerald-400/30 bg-[#111621] px-3 py-1.5 text-[11px] text-[#f4f7fb]">
+                <span className="size-2 animate-pulse rounded-full bg-emerald-400" />
+                <span>Bot đang tổng hợp báo cáo…</span>
+              </div>
+              <div className="text-center font-mono text-[11px] text-[#8b95a7]">
+                Phím tắt: <span className="text-[#f4f7fb]">Ctrl / ⌘ + Shift + Space</span>
+              </div>
+            </div>
+          </BentoCard>
+
+          {/* 6. Automations & Team Schedules */}
+          <BentoCard
+            className="md:col-span-2"
+            icon={<CalendarClock className="size-5" />}
+            tag="Tự động hóa"
+            title="Chạy theo lịch cho Bot & cả Team"
+            desc="Đặt lịch bằng tiếng Việt tự nhiên: bản tin sáng, tóm tắt email, theo dõi biến động giá hoặc hẹn cả Team tự lập báo cáo định kỳ."
+          >
+            <div className="space-y-2 rounded-2xl border border-white/[0.08] bg-[#070a0f] p-3.5 text-xs">
+              {[
+                { t: "07:00", n: "Bản tin sáng → Telegram" },
+                { t: "T2 08:00", n: "Team báo cáo tuần" },
+              ].map((row) => (
+                <div key={row.n} className="flex items-center justify-between gap-2">
+                  <span className="truncate text-[#cbd5e1]">{row.n}</span>
+                  <span className="shrink-0 font-mono text-[11px] text-emerald-300">{row.t}</span>
+                </div>
+              ))}
+            </div>
+          </BentoCard>
+
+          {/* 7. Self-improving Learning Loop */}
+          <BentoCard
+            className="md:col-span-2"
+            icon={<Brain className="size-5" />}
+            tag="Vòng lặp tự học"
+            title="Bản đồ sao, Tự rà soát & Bài học"
+            desc="Ghi nhớ thói quen dài hạn, tự rút kinh nghiệm qua Self-review & Lessons khi bạn góp ý, Curator tự dọn kỹ năng cũ và xem Bản đồ sao (/journey)."
+          >
+            <div className="flex flex-wrap gap-1.5 rounded-2xl border border-white/[0.08] bg-[#070a0f] p-3.5 font-mono text-[10.5px]">
+              {["Learning map", "Self-review", "Lessons", "Curator"].map((item) => (
+                <span
+                  key={item}
+                  className="rounded-lg border border-white/[0.08] bg-[#111621] px-2 py-1 text-[#cbd5e1]"
+                >
+                  {item}
+                </span>
+              ))}
+            </div>
+          </BentoCard>
+
+          {/* 8. Security, Approvals & Ed25519 Signed Updates */}
+          <div className="glass card-hover rounded-3xl p-6 md:col-span-6">
+            <div className="grid gap-5 md:grid-cols-3">
+              <div className="flex items-start gap-3.5">
+                <span className="grid size-10 shrink-0 place-items-center rounded-2xl border border-emerald-400/25 bg-emerald-400/10 text-emerald-300">
+                  <ShieldCheck className="size-5" />
+                </span>
+                <div>
+                  <h3 className="text-sm font-semibold text-[#f4f7fb]">Phê duyệt từng hành động</h3>
+                  <p className="mt-1 text-xs leading-relaxed text-[#9aa6b8]">
+                    Mọi lệnh rủi ro, thao tác trên máy thật hay tin nhắn gửi ra ngoài (outbound-approval) đều chờ bạn bấm Duyệt.
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-3.5">
+                <span className="grid size-10 shrink-0 place-items-center rounded-2xl border border-cyan-400/25 bg-cyan-400/10 text-cyan-300">
+                  <Wallet className="size-5" />
+                </span>
+                <div>
+                  <h3 className="text-sm font-semibold text-[#f4f7fb]">Giới hạn chi phí AI chủ động</h3>
+                  <p className="mt-1 text-xs leading-relaxed text-[#9aa6b8]">
+                    Đặt trần chi tiêu theo ngày và tháng (`cost_cap`); Bot tự dừng trước khi vượt ngân sách và báo rõ cho bạn.
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-3.5">
+                <span className="grid size-10 shrink-0 place-items-center rounded-2xl border border-emerald-400/25 bg-emerald-400/10 text-emerald-300">
+                  <KeyRound className="size-5" />
+                </span>
+                <div>
+                  <h3 className="text-sm font-semibold text-[#f4f7fb]">Tự cập nhật ký số Ed25519</h3>
+                  <p className="mt-1 text-xs leading-relaxed text-[#9aa6b8]">
+                    Kiểm tra SHA-256 và chữ ký Ed25519 theo đúng phiên bản/OS, giữ sẵn bản dự phòng `previous` để hoàn nguyên tức thì.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>

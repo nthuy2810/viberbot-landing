@@ -1,6 +1,6 @@
 ---
 title: "Làm quen giao diện"
-description: "Các khu vực chính của ứng dụng ViberVN Bot và cách di chuyển giữa chúng."
+description: "Các khu vực chính của ứng dụng ViberVN Bot (Rust GPUI), tiện ích Desktop Native như Đảo động (Dynamic Island), Khay hệ thống và phím tắt Nhập nhanh."
 icon: "table-columns"
 ---
 
@@ -8,26 +8,40 @@ icon: "table-columns"
   <img src="/images/03-home-new-chat.png" alt="Màn hình trò chuyện mới với câu hỏi Hôm nay mình làm gì nhỉ?" />
 </Frame>
 
-Ứng dụng có một thanh bên trái để di chuyển và khu vực trò chuyện ở giữa.
+Ứng dụng được vẽ trực tiếp bằng **Rust GPUI** cho phản hồi mượt mà 60fps: thanh bên trái để di chuyển, khu vực trò chuyện ở giữa và tự động chia độ rộng thông minh (khi mở thêm khung Tài liệu, Máy tính hoặc Inspector mà cửa sổ hẹp, bảng phụ tự nổi gọn gàng để giữ khung chat luôn dễ đọc).
 
 ## Thanh bên trái
 
 | Mục | Dùng để |
 |---|---|
 | **Trò chuyện** | Mở cuộc trò chuyện mới |
-| **Thư viện** | Xem lại ảnh, file, liên kết và Trang mà bot đã tạo. Xem [Thư viện](/huong-dan/thu-vien) |
+| **Thư viện** | Xem lại ảnh, tệp tạo trực tiếp, liên kết và Trang mà bot đã tạo. Xem [Thư viện](/huong-dan/thu-vien) |
 | **Tự động hóa** | Quản lý các việc chạy theo lịch. Xem [Tự động hóa](/huong-dan/tu-dong-hoa) |
-| **Bot** | Danh sách các bot của bạn, nút **+** để tạo bot mới. Xem [Đội bot](/huong-dan/doi-bot) |
-| **Dự án** | Gom các cuộc trò chuyện theo một thư mục làm việc trên máy |
+| **Bot & Team** | Danh sách các Bot cá nhân và **Team Studio 3 cột**, nút **+** để tạo mới. Xem [Đội bot](/huong-dan/doi-bot) và [Team Studio & Dự án](/huong-dan/team-studio-va-du-an) |
+| **Dự án** | Không gian làm việc theo thư mục thực tế với luồng con (threads) và trang Tổng quan |
 | **Cuộc trò chuyện** | Lịch sử trò chuyện, các mục đã ghim nằm trên cùng |
 | **Plugin** (dưới cùng) | Thêm kết nối, kỹ năng và kênh nhắn tin. Xem [Plugin và kết nối](/huong-dan/plugin) |
 
 Bấm tên hồ sơ ở góc dưới bên trái (mặc định là **default**) rồi chọn **Cài đặt**. Biểu tượng kính lúp ở góc trên mở **Bảng lệnh** để tìm nhanh cuộc trò chuyện. Xem [Cài đặt ứng dụng](/cai-dat-va-thiet-lap/cai-dat-ung-dung).
 
+## Tiện ích Desktop Native
+
+Ứng dụng tích hợp trực tiếp các tiện ích gốc của hệ điều hành (Windows, macOS, Linux) để bạn gọi Bot mọi lúc mà không cần chuyển cửa sổ:
+
+| Tiện ích | Cách hoạt động |
+|---|---|
+| **Đảo động (Dynamic Island)** | Khi thu nhỏ cửa sổ chính trên Windows và macOS, một thanh đảo động gọn gàng xuất hiện để theo dõi nhanh trạng thái Bot đang chạy và mở lại tức thì |
+| **Khay hệ thống (Tray menu)** | Biểu tượng trên khay hệ thống hiển thị logo ứng dụng, **ảnh khuôn mặt từng Bot** và danh sách **Cuộc trò chuyện gần nhất** để mở thẳng |
+| **Nhập nhanh (Quick Entry)** | Nhấn phím tắt toàn cục <kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>Shift</kbd> + <kbd>Space</kbd> từ bất kỳ ứng dụng nào để hiện ô hỏi nhanh ngay trên màn hình |
+| **Trợ lý nổi (HUD / Pet)** | Cửa sổ nổi trong suốt gọn nhẹ, tự động cho phép bấm xuyên (click-through) phần nền trống |
+| **Chọn vùng màn hình (Region Picker)** | Kéo chọn nhanh một vùng trên màn hình để gửi ảnh trực tiếp cho Bot phân tích |
+| **Giữ máy tính thức (Keep-awake)** | Ngăn máy tính tự ngủ khi Bot đang xử lý tác vụ dài hoặc chạy [Tự động hóa](/huong-dan/tu-dong-hoa) |
+
 ## Phím tắt hữu ích
 
 | Phím | Tác dụng |
 |---|---|
+| <kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>Shift</kbd> + <kbd>Space</kbd> | Mở **Nhập nhanh (Quick Entry)** toàn hệ thống |
 | <kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>K</kbd> | Tìm nhanh cuộc trò chuyện và lệnh |
 | <kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>N</kbd> | Cuộc trò chuyện mới |
 | <kbd>Enter</kbd> | Gửi tin nhắn |

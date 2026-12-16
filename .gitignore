@@ -15,9 +15,14 @@ out/
 # env / secrets
 .env
 .env.*
+!.env.example
 **/.env
 **/*secret*
 **/*credential*
+
+# assistant build & generated index
+assistant/dist/
+assistant/data/knowledge-index.json
 
 # misc
 .DS_Store
@@ -66,3 +71,6 @@ downloads/*
 # Mintlify static export (mint export --base-path /docs), deployed to the VPS
 docs-site/
 data/
+!assistant/data/
+assistant/data/*
+!assistant/data/landing-facts.json

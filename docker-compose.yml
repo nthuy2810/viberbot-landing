@@ -13,6 +13,7 @@ services:
       - ./out:/usr/share/nginx/html:ro
     depends_on:
       - stats
+      - assistant
     healthcheck:
       test: ["CMD", "wget", "-qO-", "http://127.0.0.1/"]
       interval: 30s
@@ -36,3 +37,28 @@ services:
       timeout: 5s
       retries: 5
       start_period: 5s
+
+  assistant:
+    build: ./assistant
+    image: viberbot-assistant:latest
+    container_name: viberbot-assistant
+    restart: unless-stopped
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      ASSISTANT_HOST: "0.0.0.0"
+      ASSISTANT_PORT: "8081"
+      DOCS_DIR: "/data/docs"
+      LANDING_FACTS_PATH: "/app/data/landing-facts.json"
+      INDEX_CACHE_PATH: "/tmp/knowledge-index.json"
+    volumes:
+      - ./docs:/data/docs:ro
+    expose:
+      - "8081"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8081/api/assistant/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 10s

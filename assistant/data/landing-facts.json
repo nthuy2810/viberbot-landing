@@ -1,0 +1,42 @@
+[
+  {
+    "id": "landing/overview",
+    "url": "/#features",
+    "group": "Trang chủ",
+    "title": "Tổng quan ViberVN Bot v0.9.8",
+    "section": "Kiến trúc mới & Tính năng cốt lõi",
+    "content": "ViberVN Bot phiên bản 0.9.8 chạy trên kiến trúc nhẹ mới Rust (GPUI) kết hợp TypeScript Backend (Node.js), hoàn toàn không cần cài Python trên máy người dùng. Hỗ trợ giao việc bằng tiếng Việt, xuất file trực tiếp (PDF, Word, Excel, PowerPoint, CSV, biểu đồ SVG/PNG có dấu tiếng Việt), thẻ giao diện tương tác (render_ui) và thẻ đặt dịch vụ / tạo mã VietQR (present_card), Team Studio 3 cột và Dự án (Projects), gắn Bộ não ACP Agent (Claude Code, Codex, Gemini CLI, OpenCode, Oh My Pi), trình duyệt giống người thật với con trỏ Bot và Kho bảo mật (browser_vault), tiện ích Desktop Native (Dynamic Island, Khay hệ thống có ảnh từng Bot, phím tắt Nhập nhanh Ctrl/Cmd+Shift+Space), và mở trên trình duyệt WebAssembly hoặc điện thoại qua Cloudflare Quick Tunnel."
+  },
+  {
+    "id": "landing/download",
+    "url": "/#download",
+    "group": "Trang chủ",
+    "title": "Tải xuống ViberVN Bot",
+    "section": "Các hệ điều hành & gói cài đặt",
+    "content": "ViberVN Bot v0.9.8 hỗ trợ tải miễn phí trực tiếp tại mục Tải xuống trên trang chủ cho 3 hệ điều hành: Windows 11 (x64, gói cài .msix kèm chứng chỉ hoặc trình cài NSIS), macOS 13 trở lên (Apple Silicon M1/M2/M3/M4 và Intel, tệp .dmg), và Linux (x86_64 và arm64, gói .tar.gz, .deb hoặc .AppImage). Không cần cài đặt Python hay môi trường ảo. Ứng dụng hỗ trợ tự cập nhật an toàn bằng chữ ký số Ed25519 kiểm tra SHA-256 và tự hoàn nguyên bản previous nếu bản mới gặp sự cố."
+  },
+  {
+    "id": "landing/pricing",
+    "url": "/#pricing",
+    "group": "Trang chủ",
+    "title": "Bảng giá ViberVN Bot",
+    "section": "Bản miễn phí trên máy & gói Cloud 24/7",
+    "content": "ViberVN Bot hoàn toàn miễn phí khi tải và chạy trên máy tính cá nhân của bạn (không giới hạn số Bot, Team Studio, lịch tự động hóa hay kênh Telegram/Zalo). Bạn trả chi phí mô hình AI trực tiếp cho nhà cung cấp mình chọn (OpenAI, Anthropic, Google Gemini, OpenRouter...), dùng miễn phí với mô hình cục bộ (Ollama), hoặc dùng tài khoản sẵn có qua Bộ não ACP Agent (Claude Code, Codex, Gemini CLI). Các gói Cloud Host chạy 24/7 trên máy chủ riêng (không cần bật máy tính) hiện đang trong lộ trình ra mắt."
+  },
+  {
+    "id": "landing/channels",
+    "url": "/#channels",
+    "group": "Trang chủ",
+    "title": "Nhắn tin & Mở trên điện thoại",
+    "section": "Telegram, Zalo, WebAssembly & Cloudflare Tunnel",
+    "content": "Bạn có thể giao việc cho cùng một Bot từ Telegram (quét mã QR thiết lập nhanh), Zalo (qua plugin zalo-platform dùng Zalo Bot Platform chính thức), hoặc mở nguyên ứng dụng ViberVN Bot trên trình duyệt bằng WebAssembly (WebGPU/WebGL2) và trên điện thoại qua Cài đặt → Gateways → Phone & web dùng Cloudflare Quick Tunnel (trycloudflare.com) bảo vệ bằng mật khẩu tối thiểu 8 ký tự (hash scrypt) và mã QR."
+  },
+  {
+    "id": "landing/faq",
+    "url": "/#faq",
+    "group": "Trang chủ",
+    "title": "Câu hỏi thường gặp trên trang chủ",
+    "section": "Bảo mật, Python, ACP Agent và chi phí",
+    "content": "Cài ViberVN Bot không cần cài Python vì ứng dụng chạy trên Rust GPUI và TypeScript Backend tích hợp sẵn Node.js. Lịch sử chat, trí nhớ và cài đặt lưu cục bộ tại ~/.vibervnbot. Mật khẩu trong Kho bảo mật (browser_vault) được lưu cục bộ và điền trực tiếp đúng tên miền mà không bao giờ gửi giá trị bí mật cho mô hình AI. Bạn có thể bật plugin outbound-approval hoặc chế độ phê duyệt để kiểm soát mọi hành động trên máy thật."
+  }
+]

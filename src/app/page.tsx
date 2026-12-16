@@ -11,6 +11,7 @@ import { IntroVideo } from "@/components/sections/intro-video";
 import { Pricing } from "@/components/sections/pricing";
 import { FinalCta, SiteFooter } from "@/components/sections/cta-footer";
 import { SectionHead } from "@/components/sections/section-head";
+import { AssistantWidget } from "@/components/assistant/assistant-widget";
 import { buildTimeVersion } from "@/lib/release";
 
 export default async function HomePage() {
@@ -38,6 +39,7 @@ export default async function HomePage() {
         <FinalCta />
       </main>
       <SiteFooter version={version} />
+      <AssistantWidget />
     </>
   );
 }
