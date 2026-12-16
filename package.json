@@ -6,7 +6,11 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "assistant:index": "npm --prefix assistant run build:index",
+    "assistant:dev": "npm --prefix assistant run dev",
+    "assistant:test": "npm --prefix assistant test",
+    "assistant:smoke": "npm --prefix assistant run build && node assistant/scripts/live-smoke-test.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

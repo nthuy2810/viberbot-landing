@@ -1,21 +1,18 @@
 ---
 title: "Khắc phục sự cố"
-description: "Cách xử lý các lỗi hay gặp khi cài và dùng ViberVN Bot."
+description: "Cách xử lý các lỗi thường gặp khi cài đặt, tự cập nhật, dùng Bộ não ACP Agent, Cloudflare Tunnel và kết nối Remote gateway trên ViberVN Bot."
 icon: "wrench"
 ---
 
 <AccordionGroup>
   <Accordion title="Windows báo không cài được file .msix">
-    Bạn chưa tin cậy chứng chỉ. Mở PowerShell bằng quyền Administrator trong thư mục chứa file và chạy:
+    Bạn chưa tin cậy chứng chỉ ký gói. Mở PowerShell bằng quyền Administrator trong thư mục chứa file và chạy:
 
     ```powershell
     Import-Certificate -FilePath .\ViberVN-signing.cer -CertStoreLocation Cert:\LocalMachine\TrustedPeople
     ```
 
-    Sau đó mở lại file `.msix`.
-  </Accordion>
-  <Accordion title="Phần mềm diệt virus chặn file uv.exe">
-    Đây là báo nhầm. `uv.exe` là công cụ quản lý môi trường Python mà ứng dụng dùng. Thêm thư mục ứng dụng vào danh sách loại trừ của phần mềm diệt virus (loại trừ **thư mục**, không phải từng file, vì file thay đổi mỗi lần cập nhật).
+    Sau đó mở lại file `.msix`. Bạn cũng có thể chọn bộ cài **NSIS** (per-user) không cần cài chứng chỉ thủ công.
   </Accordion>
   <Accordion title="macOS báo ứng dụng bị hỏng hoặc không mở được">
     Vào **System Settings → Privacy & Security → Open Anyway**. Nếu vẫn lỗi, mở Terminal và chạy:
@@ -25,54 +22,65 @@ icon: "wrench"
     codesign --force --deep --sign - "/Applications/ViberVN Bot.app"
     ```
   </Accordion>
+  <Accordion title="Tự cập nhật bị lỗi hoặc bản mới không khởi động (hoàn nguyên previous)">
+    ViberVN Bot xác minh SHA-256 và chữ ký số **Ed25519** trước khi áp dụng cập nhật. Nếu bản mới gặp lỗi sau khi nâng cấp tại chỗ (trên Linux lưu tại `~/.local/share/viberbot-lite/previous`), bạn có thể trỏ liên kết `current` về lại `previous` hoặc tải trực tiếp bộ cài ổn định từ trang [Cài đặt](/cai-dat-va-thiet-lap/cai-dat) và cài đè — dữ liệu trong `~/.vibervnbot` luôn được giữ nguyên.
+  </Accordion>
+  <Accordion title="Bộ não ACP Agent (Claude Code, Codex, Gemini CLI) báo cần đăng nhập">
+    ViberVN Bot không đọc trộm token của agent ngoài. Khi phiên đăng nhập của agent hết hạn, khung chat sẽ hiển thị rõ lệnh đăng nhập tương ứng (ví dụ `codex login` hoặc lệnh đăng nhập của Claude Code / Gemini CLI). Hãy mở terminal, chạy lệnh đăng nhập đó, sau đó gửi lại tin nhắn trong ViberVN Bot. Xem thêm [Bộ não ACP Agent](/huong-dan/bo-nao-acp-agent).
+  </Accordion>
+  <Accordion title="Mở trên điện thoại qua Cloudflare Tunnel không hiện mã QR hoặc bị lỗi">
+    1. Kiểm tra đã đặt **mật khẩu đăng nhập ít nhất 8 ký tự** trong **Cài đặt → Gateways → Phone & web** trước khi bật chia sẻ.
+    2. Lần đầu bật, ứng dụng tự tải tệp thực thi `cloudflared` (có kiểm tra SHA-256) và khởi tạo đường hầm — quá trình này có thể mất 1–2 phút tùy tốc độ mạng.
+    3. Nếu đường hầm bị ngắt do mạng đổi IP, bấm **Dừng chia sẻ** rồi bật lại để cấp link `trycloudflare.com` mới. Xem [Mở trên điện thoại](/nhan-tin/dien-thoai).
+  </Accordion>
   <Accordion title="Bot không trả lời, báo lỗi mô hình">
-    Kiểm tra khóa API ở **Cài đặt → Nhà cung cấp**: khóa còn hạn, tài khoản còn tiền, đúng mô hình. Thử đổi sang mô hình khác trong ô nhắn tin để xem lỗi ở nhà cung cấp hay ở máy.
+    Kiểm tra khóa API ở **Cài đặt → Model → Nhà cung cấp**: khóa còn hạn, tài khoản còn hạn mức, đúng tên mô hình. Thử đổi sang mô hình khác trong ô nhắn tin để kiểm tra lỗi đến từ nhà cung cấp hay cấu hình trên máy.
   </Accordion>
   <Accordion title="Ứng dụng báo mất kết nối, hiện nút Kết nối lại">
-    Bấm **Kết nối lại**. Nếu không được, thoát hẳn ứng dụng và mở lại.
+    Bấm **Kết nối lại**. Nếu vẫn không được, thoát hẳn ứng dụng (kể cả biểu tượng ở Khay hệ thống / Đảo động) và mở lại.
   </Accordion>
   <Accordion title="Telegram không nhận tin nhắn">
-    1. Ứng dụng trên máy tính phải đang chạy.
-    2. Kiểm tra ID của bạn có trong **Người dùng được phép**.
+    1. Ứng dụng trên máy tính phải đang chạy (hoặc kết nối tới ViberVN Host).
+    2. Kiểm tra ID Telegram của bạn đã nằm trong **Người dùng được phép**.
     3. Sau khi đổi cài đặt, bấm **Khởi động lại ngay** trên trang Nhắn tin.
-    4. Chạy `vibervnbot gateway restart` nếu vẫn không được.
+    4. Chạy `vibervnbot gateway restart` nếu dùng dòng lệnh.
   </Accordion>
   <Accordion title="Tự động hóa không chạy đúng giờ">
-    Máy tính phải bật và không ngủ vào giờ chạy. Bật **Cài đặt → Nâng cao → Giữ máy tính thức**. Xem tab **Lượt chạy** trong Tự động hóa để biết lần chạy gần nhất bị lỗi gì. Nếu bạn đặt giờ yên tĩnh, việc trong khoảng đó sẽ chạy khi hết giờ.
+    Máy tính phải bật và không ở trạng thái ngủ vào giờ chạy. Bật **Cài đặt → Nâng cao → Giữ máy tính thức (Keep-awake)**. Xem tab **Lượt chạy** trong Tự động hóa để kiểm tra log lần chạy gần nhất. Nếu có đặt giờ yên tĩnh, việc trong khung giờ đó sẽ chạy ngay khi hết giờ yên tĩnh.
   </Accordion>
   <Accordion title="Cửa sổ đăng nhập Host hiện JSON Not Found">
-    Ứng dụng đang mở `https://…/login` nhưng Host chưa có trang đăng nhập. Cần ViberVN Host **v0.2.0** trở lên. Kiểm tra `https://host.codefuel.space/login` phải ra form tiếng Việt, không phải JSON lỗi.
+    Ứng dụng đang mở `https://…/login` nhưng Host chưa cập nhật trang đăng nhập. Cần ViberVN Host **v0.2.0** trở lên. Kiểm tra `https://host.codefuel.space/login` phải hiển thị biểu mẫu tiếng Việt, không phải JSON lỗi.
   </Accordion>
-  <Accordion title="Cài đặt → Model báo không tải được">
-    Ở chế độ Remote gateway, ứng dụng gọi `/api/config` và `/api/model/*` trên Host. Bản Host cũ thiếu các API này. Cập nhật Host lên v0.2.0, đăng nhập lại, rồi bấm tải lại. Mỗi người dùng đặt khóa mô hình của riêng mình trên Host.
+  <Accordion title="Cài đặt → Model báo không tải được (Remote gateway)">
+    Ở chế độ Remote gateway, ứng dụng gọi `/api/config` và `/api/model/*` trên Host. Hãy cập nhật Host lên v0.2.0 trở lên, đăng nhập lại rồi tải lại trang cài đặt.
   </Accordion>
   <Accordion title="Không đổi được nơi chạy máy tính / sandbox không khởi động">
-    Cần Host **v0.3.0** trở lên để dùng sandbox Docker trên VPS. Chọn **Sandbox trên Host / VPS** (Local VM khi đang nối Remote gateway). Image phải có trên VPS (`vibervnbot-sandbox:desktop`). Chế độ này **vẫn chạy khi bạn tắt PC**. Nếu bạn chọn SSH hoặc PC/Local VM trên máy bạn, bot sẽ dừng khi máy đó tắt — đó là đúng hành vi, không phải lỗi.
-  </Accordion>
-  <Accordion title="Dùng Host nhưng tắt máy thì bot có còn chạy?">
-    Có, nếu máy tính của bot đang ở chế độ **sandbox trên Host/VPS**. Agent, phiên chat, lịch tự động (cron) và container đều chạy trên VPS; ứng dụng desktop chỉ cần mở lại để xem. Nếu đang chọn SSH hoặc PC/Local VM trên máy bạn thì tắt máy sẽ dừng chế độ đó.
+    Cần Docker đang chạy (nếu dùng Local VM trên máy) hoặc Host **v0.3.0** trở lên kèm image `vibervnbot-sandbox:desktop` (nếu dùng Sandbox trên VPS). Chế độ **Sandbox trên Host/VPS** vẫn tiếp tục chạy khi bạn tắt PC; còn Local VM và Máy thật sẽ dừng khi PC tắt.
   </Accordion>
   <Accordion title="Bị chặn bởi trang web khi bot dùng trình duyệt">
-    Một số trang chặn trình duyệt tự động. Mở **Xem máy tính**, bấm **Điều khiển** để tự vượt bước kiểm tra, rồi **Dừng** để trả máy lại cho bot.
+    Một số trang yêu cầu xác minh người thật (CAPTCHA/2FA). Mở **Xem máy tính** hoặc khung Trình duyệt, bấm **Điều khiển (Take over)** để tự hoàn tất bước xác minh, rồi bấm **Dừng** trả quyền lại cho Bot.
   </Accordion>
   <Accordion title="Vẫn dùng Local gateway được không?">
-    Được. Local gateway không đổi: trong **Cài đặt → Gateway** chọn **Local**, không nhập Remote URL. Chat, Local VM (Docker trên máy bạn) và PC này chạy hết trên máy bạn như trước. Xem [Máy tính của bot](/huong-dan/may-tinh) cho ảnh desktop Local VM/sandbox (file manager, Chrome, terminal).
+    Được. Trong **Cài đặt → Gateway**, chọn **Local** và bỏ trống Remote URL. Mọi dữ liệu, chat và Local VM đều chạy ngay trên máy bạn. Xem [Máy tính của bot](/huong-dan/may-tinh).
   </Accordion>
 </AccordionGroup>
 
+<Note>
+  **Lưu ý khi nâng cấp từ phiên bản cũ (trước kiến trúc Rust GPUI + TypeScript):** Phiên bản hiện tại **không còn sử dụng Python hay `uv.exe`** trên máy người dùng. Nếu bạn từng gặp cảnh báo phần mềm diệt virus với `uv.exe` ở bản rất cũ, chỉ cần gỡ bản cũ và cài bản mới nhất từ trang [Cài đặt](/cai-dat-va-thiet-lap/cai-dat).
+</Note>
+
 ## Dữ liệu được lưu ở đâu?
 
-| Hệ điều hành | Thư mục |
+| Hệ điều hành | Thư mục dữ liệu |
 |---|---|
-| Windows | `%LOCALAPPDATA%\vibervnbot` |
-| macOS, Linux | `~/.vibervnbot` |
+| **Windows / macOS / Linux** | `~/.vibervnbot` (có thể đổi bằng biến `VIBERBOT_HOME`; bản Windows cũ từng dùng `%LOCALAPPDATA%\vibervnbot`) |
 
-Sao lưu thư mục này để giữ toàn bộ cài đặt, trí nhớ và lịch sử trò chuyện.
+Sao lưu thư mục này để giữ toàn bộ cài đặt, hồ sơ Bot, trí nhớ, kỹ năng và lịch sử trò chuyện.
 
-## Tự kiểm tra
+## Tự kiểm tra nhanh
 
 ```bash
 vibervnbot doctor
 ```
 
-Lệnh này kiểm tra cấu hình, kết nối mô hình và các thành phần đi kèm, rồi chỉ ra cách sửa.
+Lệnh này kiểm tra cấu hình, kết nối mô hình và các thành phần đi kèm, rồi chỉ ra cách xử lý nếu phát hiện lỗi.

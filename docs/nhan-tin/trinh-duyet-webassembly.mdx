@@ -1,0 +1,45 @@
+---
+title: "Chạy trên trình duyệt (WebAssembly)"
+description: "Dùng nguyên giao diện GPUI của ViberVN Bot ngay trong trình duyệt trên máy tính hoặc điện thoại thông qua WebAssembly (WebGPU/WebGL2), tự co gọn ngăn kéo và bảo vệ bằng mật khẩu scrypt."
+icon: "globe"
+---
+
+## Giao diện GPUI ngay trong trình duyệt
+
+ViberVN Bot biên dịch trực tiếp giao diện **Rust GPUI** sang định dạng **WebAssembly (`wasm32`)** để chạy ngay bên trong trình duyệt web — giữ nguyên trải nghiệm mượt mà, bố cục và đầy đủ tính năng như ứng dụng cài trên máy tính mà không cần viết lại bằng giao diện web rút gọn.
+
+- **Tăng tốc phần cứng**: tự động dùng **WebGPU** trên các trình duyệt hỗ trợ và tự chuyển mượt sang **WebGL2** để tương thích rộng rãi.
+- **Tải nhanh, gọn nhẹ**: bản dựng web được nén gzip (khoảng 6 MB) và truyền trực tiếp từ Backend trên máy của bạn; mọi xử lý dữ liệu và tác nhân AI vẫn chạy an toàn trên máy tính chủ, không chạy trên điện thoại.
+- **Đầy đủ khả năng**: trò chuyện nhiều Bot, Team Studio, xem Thư viện/Trang, theo dõi Màn hình máy tính của bot (qua WebSocket) và duyệt thẻ phê duyệt mọi lúc mọi nơi.
+
+## Giao diện thích ứng trên điện thoại (`< 720px`)
+
+Khi mở trên màn hình có chiều rộng nhỏ hơn **720 CSS pixels** (điện thoại hoặc cửa sổ hẹp):
+
+- Thanh điều hướng bên trái tự động thu gọn thành **ngăn kéo trượt (drawer)** phủ trên khung nội dung chính.
+- Bấm nút menu ở góc trên để mở nhanh danh sách Bot, Team, Dự án và lịch sử trò chuyện; chạm ra ngoài hoặc chọn mục để đóng ngăn kéo tức thì.
+- Hỗ trợ cảm ứng, vùng an toàn màn hình (safe areas) và bàn phím ảo trên cả iOS lẫn Android.
+
+## Kết hợp với Phone & web và bảo mật
+
+Để mở giao diện WebAssembly từ xa trên điện thoại hoặc máy tính khác, bạn kết hợp với tính năng **Phone & web** trong ứng dụng desktop (xem chi tiết từng bước tại [Mở trên điện thoại](/nhan-tin/dien-thoai)):
+
+1. Mở **Cài đặt → Gateways → Phone & web** trên ứng dụng máy tính.
+2. Đặt **mật khẩu đăng nhập tối thiểu 8 ký tự** (chỉ lưu hàm băm **scrypt** an toàn tại `<home>/web/password.json`, không lưu dạng chữ thuần).
+3. Bật chia sẻ để ứng dụng khởi chạy **Cloudflare Quick Tunnel** (`https://...trycloudflare.com`) và hiển thị **mã QR**.
+4. Quét mã QR trên điện thoại, nhập mật khẩu để nhận cookie phiên bảo mật (`HttpOnly`, `SameSite=Strict`). Token điều khiển gốc của Backend không bao giờ gửi ra trình duyệt.
+
+<Tip>
+  Đổi mật khẩu mới trong phần **Phone & web** sẽ tự động đăng xuất toàn bộ các trình duyệt đang mở trước đó mà vẫn giữ nguyên đường link truy cập hiện tại.
+</Tip>
+
+## Trình duyệt hỗ trợ & mẹo tối ưu
+
+| Nền tảng | Trình duyệt khuyến nghị |
+|---|---|
+| **Desktop (Windows / macOS / Linux)** | Chrome, Edge, Safari, Firefox bản mới nhất có bật WebGL2 hoặc WebGPU |
+| **Điện thoại (iOS / Android)** | Safari (iOS) hoặc Chrome (Android); nên chọn **Thêm vào màn hình chính** để mở toàn màn hình như ứng dụng riêng |
+
+<Note>
+  Một số tiện ích gắn chặt với hệ điều hành máy tính (như Khay hệ thống, Đảo động Dynamic Island, phím tắt toàn cục hay terminal cục bộ) chỉ hiển thị trên ứng dụng desktop; mọi chức năng cốt lõi còn lại đều hoạt động đầy đủ trên WebAssembly.
+</Note>

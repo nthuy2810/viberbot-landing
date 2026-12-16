@@ -5,11 +5,11 @@ icon: "rocket"
 ---
 
 <Steps>
-  <Step title="Tải và cài ứng dụng">
-    Tải bộ cài cho máy của bạn rồi cài như phần mềm bình thường. Chi tiết từng hệ điều hành ở trang [Cài đặt](/cai-dat-va-thiet-lap/cai-dat).
+  <Step title="Tải và cài ứng dụng (không cần Python)">
+    Tải bộ cài cho máy của bạn rồi cài như phần mềm bình thường — phiên bản kiến trúc **Rust GPUI + TypeScript** không yêu cầu cài Python. Nếu nâng cấp từ bản cũ, dữ liệu trong `~/.vibervnbot` tự động được nhập sang. Chi tiết từng hệ điều hành ở trang [Cài đặt](/cai-dat-va-thiet-lap/cai-dat).
   </Step>
-  <Step title="Mở ứng dụng và chọn mô hình AI">
-    Lần đầu mở, màn hình **Hãy thiết lập ViberVN Bot cho bạn** hỏi bạn dùng mô hình AI nào. Đăng nhập tài khoản, hoặc chọn **Tôi đã có khóa API** để dán khóa của nhà cung cấp bạn chọn. Xem [Chọn mô hình AI](/cai-dat-va-thiet-lap/chon-mo-hinh).
+  <Step title="Mở ứng dụng và chọn mô hình AI hoặc Bộ não ACP">
+    Lần đầu mở, màn hình **Hãy thiết lập ViberVN Bot cho bạn** hỏi bạn dùng mô hình AI nào. Đăng nhập tài khoản, dán khóa API ([Chọn mô hình AI](/cai-dat-va-thiet-lap/chon-mo-hinh)), hoặc gắn agent sẵn có như Claude Code / Codex / Gemini CLI làm [Bộ não ACP Agent](/huong-dan/bo-nao-acp-agent).
 
     <Frame>
       <img src="/images/01-onboarding.png" alt="Màn hình thiết lập lần đầu của ViberVN Bot" />
@@ -18,9 +18,10 @@ icon: "rocket"
   <Step title="Giao việc đầu tiên">
     Bấm **Trò chuyện** ở thanh bên trái, gõ yêu cầu vào ô nhắn tin rồi nhấn Enter. Ví dụ:
 
-    - “Tóm tắt giúp mình file PDF này trong 5 ý”
-    - “Lập kế hoạch đi Đà Lạt 3 ngày 2 đêm cho 4 người, ngân sách 8 triệu”
+    - “Tóm tắt giúp mình file PDF này trong 5 ý và xuất báo cáo Word `.docx`”
+    - “Lập kế hoạch đi Đà Lạt 3 ngày 2 đêm cho 4 người, ngân sách 8 triệu dưới dạng bảng so sánh”
     - “Mỗi sáng 7 giờ gửi mình tin tức công nghệ nổi bật”
+    - Hoặc thử gom nhiều Bot vào [Team Studio & Dự án](/huong-dan/team-studio-va-du-an) cho các đầu việc lớn.
 
     <Frame caption="Bot tóm tắt lịch hôm nay thành bảng">
       <img src="/images/04-chat-reply.png" alt="Bot trả lời một yêu cầu bằng bảng lịch làm việc" />

@@ -63,6 +63,13 @@ Remote gateway cho phép ứng dụng desktop đăng nhập vào một **ViberVN
   <img src="/images/35-sandbox-desktop.png" alt="Desktop sandbox với cửa sổ Terminal, trình quản lý file Thunar và biểu tượng Chrome trên dock" />
 </Frame>
 
+## Mô hình Hai máy tính: Máy tính của bot vs Máy thật của bạn
+
+Dù dùng Local gateway hay Remote gateway, ViberVN Bot luôn tách bạch rõ hai môi trường làm việc:
+
+- **Máy tính của bot (Sandbox Linux Docker)**: môi trường biệt lập hoàn toàn (có trình quản lý file, Chrome, terminal) để Bot làm việc tự do mà không làm ảnh hưởng hệ điều hành cá nhân của bạn.
+- **Máy thật của bạn (User's computer)**: mặc định tắt; Bot chỉ thao tác trực tiếp trên máy thật khi bạn chủ động bật và **phê duyệt từng hành động một** (hỗ trợ truyền file an toàn hai chiều giữa sandbox và máy thật).
+
 Chi tiết giao diện máy tính, Local VM, sandbox trên VPS và PC của bạn nằm ở [Máy tính của bot](/huong-dan/may-tinh).
 
 Xem thêm [Khắc phục sự cố](/khac-phuc-su-co).

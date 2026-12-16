@@ -1,0 +1,63 @@
+---
+title: "Bộ não ACP Agent"
+description: "Cách gắn trực tiếp Claude Code, Codex, Gemini CLI, OpenCode hoặc Oh My Pi làm bộ não cho từng Bot trong ViberVN Bot mà vẫn giữ nguyên toàn bộ công cụ qua cầu nối MCP cục bộ."
+icon: "microchip"
+---
+
+## Bộ não ACP Agent là gì?
+
+Thông thường, một Bot trong ViberVN Bot trả lời bằng mô hình AI thông qua khóa API hoặc tài khoản nhà cung cấp mà bạn cấu hình trong [Chọn mô hình AI](/cai-dat-va-thiet-lap/chon-mo-hinh).
+
+Với tính năng **Bộ não ACP Agent** (`acp_agents.brain`), bạn có thể gắn trực tiếp **Claude Code**, **Codex**, **Gemini CLI**, **OpenCode** hoặc **Oh My Pi** đã cài đặt và đăng nhập sẵn trên máy tính của bạn làm bộ não suy luận cho từng Bot — dựa trên chuẩn mở **Agent Client Protocol (ACP)**. Điểm khác biệt lớn nhất so với dùng API key riêng lẻ là:
+
+- Tận dụng trực tiếp gói đăng ký / phiên đăng nhập sẵn có của agent trên máy bạn.
+- Không cần copy thủ công mã hay thao tác rời rạc giữa cửa sổ terminal và ứng dụng chat.
+- Bot vẫn **giữ nguyên 100% các công cụ đặc trưng của ViberVN Bot** (Máy tính của bot, trình duyệt, trí nhớ, kỹ năng, Trang, tạo file, Telegram/Zalo).
+
+## Các Agent được hỗ trợ
+
+ViberVN Bot cung cấp sẵn **5 cấu hình chuẩn (presets)** và chế độ **Tùy chỉnh (`custom`)**:
+
+| Agent | Mô tả |
+|---|---|
+| **Claude Code** | Agent dòng lệnh của Anthropic |
+| **Codex** | Agent của OpenAI |
+| **Gemini CLI** | Agent dòng lệnh của Google |
+| **OpenCode** | Agent mã nguồn mở đa mô hình |
+| **Oh My Pi** | Agent ACP cộng đồng |
+| **Tùy chỉnh (`custom`)** | Tự khai báo lệnh khởi chạy (`brain_command`), tham số (`brain_args`) và tên hiển thị (`brain_name`) cho bất kỳ agent nào hỗ trợ chuẩn ACP |
+
+<Note>
+  Nếu để trống mục Bộ não ACP Agent (mặc định), Bot tiếp tục chạy bằng mô hình AI thông thường như trước đây. Mỗi Bot trong [Đội bot](/huong-dan/doi-bot) có thể chọn một Bộ não khác nhau độc lập.
+</Note>
+
+## Cách bật và gắn Bộ não cho từng Bot
+
+<Steps>
+  <Step title="Cài đặt và đăng nhập Agent trên máy">
+    Cài đặt agent bạn muốn dùng (ví dụ Claude Code, Codex hoặc Gemini CLI) và đăng nhập trực tiếp bằng lệnh của agent đó trên terminal máy tính (chẳng hạn `codex login`). ViberVN Bot chỉ giao tiếp qua chuẩn ACP, không đọc trộm token của agent.
+  </Step>
+  <Step title="Mở Cài đặt ACP Agents">
+    Trong ứng dụng ViberVN Bot, mở **Cài đặt → Model → ACP Agents**.
+  </Step>
+  <Step title="Chọn Bộ não cho Bot">
+    Chọn một trong 5 preset có sẵn hoặc chọn **Tùy chỉnh**, sau đó lưu cấu hình (`acp_agents.brain` trong `config.yaml` của Bot đó). Bạn có thể chỉnh thêm thời gian chờ tắt khi nhàn rỗi (`idle_timeout`).
+  </Step>
+  <Step title="Trò chuyện và tiếp tục phiên tự động">
+    Nhắn tin bình thường trong cuộc trò chuyện. Phiên làm việc của agent được lưu tại `acp_brain.json` để tự động nối tiếp ngữ cảnh khi bạn quay lại sau.
+  </Step>
+</Steps>
+
+## Cầu nối công cụ qua MCP cục bộ
+
+Khi Bot dùng Bộ não ACP Agent, Backend của ViberVN Bot tự động mở một **cầu nối MCP cục bộ** trên địa chỉ `127.0.0.1` (bảo vệ bằng bearer token riêng cho từng cuộc trò chuyện, hoặc qua stdio `--mcp-relay` nếu agent không hỗ trợ MCP HTTP):
+
+- Toàn bộ công cụ của Bot (**Máy tính của bot**, **Trình duyệt thật**, **Trí nhớ**, **Kỹ năng**, **Trang**, **Xuất file**, **Tự động hóa**) được cấp cho agent dưới tên máy chủ `viberbot`.
+- Mọi lời gọi công cụ đều đi qua **cùng cơ chế kiểm duyệt an toàn, chống lặp vô hạn và thẻ phê duyệt** giống hệt Bot thông thường.
+- Agent được hướng dẫn ưu tiên dùng công cụ của ViberVN Bot cho mọi thao tác máy tính, trình duyệt và quản lý tri thức; chỉ dùng shell nội bộ của riêng nó khi bạn yêu cầu làm việc trên một thư mục dự án cục bộ cụ thể.
+
+## Lưu ý an toàn & khắc phục lỗi thường gặp
+
+- **Yêu cầu phê duyệt thống nhất**: Khi agent cần quyền thực thi thao tác nhạy cảm, ứng dụng hiển thị ngay **Thẻ phê duyệt** quen thuộc (Cho phép một lần / Luôn cho phép / Từ chối).
+- **Lỗi yêu cầu đăng nhập lại**: Nếu phiên đăng nhập của agent hết hạn, khung chat sẽ báo rõ lệnh đăng nhập cần chạy trên terminal (ví dụ `codex login`). Sau khi đăng nhập xong, bạn chỉ cần gửi lại tin nhắn.
+- **ViberVN Bot đóng vai trò ACP Server**: Ngoài việc dùng agent ngoài làm bộ não, ViberVN Bot vẫn giữ khả năng chạy như một **ACP Server** để các trình soạn thảo mã (editor) kết nối tới.

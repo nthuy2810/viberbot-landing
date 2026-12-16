@@ -1,0 +1,53 @@
+---
+title: "Team Studio & Dự án"
+description: "Phối hợp nhiều Bot cùng làm việc trong Team Studio 3 cột với bảng Inspector cố định, theo dõi Hand-offs, Kệ tài liệu, Bảng công việc và quản lý Dự án (Projects) gắn thư mục thực tế."
+icon: "people-group"
+---
+
+Khi công việc lớn hơn một cuộc trò chuyện đơn lẻ (như xây dựng tính năng phần mềm, khảo sát thị trường đa nguồn hay vận hành nội dung định kỳ), bạn có thể gom nhiều Bot chuyên trách vào **Team Studio** hoặc **Dự án (Projects)** thay vì chỉ nhắn riêng từng Bot.
+
+## Team Studio 3 cột là gì?
+
+**Team Studio** là không gian làm việc nhóm đa Bot được bố trí thành **3 cột cố định** giúp bạn quan sát đồng thời cuộc trao đổi và toàn bộ đầu việc:
+
+1. **Thanh điều hướng bên trái**: chọn nhanh giữa các Team, nhóm trò chuyện và hồ sơ Bot.
+2. **Phòng trò chuyện đa Bot ở giữa**: nơi bạn giao mục tiêu một lần; Bot điều phối (Lead/Orchestrator) sẽ tách việc, `@mention` từng Bot chuyên môn (ví dụ Product Manager, Architect, Engineer, QA) và tổng hợp kết quả.
+3. **Bảng Inspector cố định bên phải**: hiển thị toàn bộ tài liệu chung, tiến độ công việc, phiếu yêu cầu cần bạn duyệt và lịch sử bàn giao mà không làm trôi luồng chat.
+
+Bạn có thể gắn **logo tùy chỉnh** cho từng Team hoặc nhóm trò chuyện, và **bấm trực tiếp lên tiêu đề** để đổi tên nhanh (nhấn `Enter` để lưu hoặc `Esc` để hủy).
+
+## Các công cụ phối hợp trong Inspector
+
+| Công cụ | Vai trò trong Team Studio |
+|---|---|
+| **Hand-offs (Chuyển giao)** | Nhật ký trực tiếp ghi lại từng lần các Bot bàn giao nhiệm vụ cho nhau (`message_agent` / `bot_relay`), giúp bạn biết ai đang giữ việc gì |
+| **Kệ tài liệu (Shelf / Artifacts)** | Kho lưu trữ các báo cáo, PRD, tài liệu thiết kế, ghi chú build và file đính kèm được đánh phiên bản rõ ràng |
+| **Bảng công việc (Board)** | Bảng Kanban theo cột (Inbox, Doing, Review, Done) gắn người phụ trách, mức ưu tiên, hạn hoàn thành và lịch sử cập nhật |
+| **Phiếu yêu cầu (Tickets)** | Kênh chính thức khi đội Bot cần bạn cung cấp thông tin chỉ bạn mới có (API key, quyền truy cập, quyết định chọn phương án) |
+| **Cột mốc (Milestones)** | Danh sách mục tiêu có hạn ngày cụ thể hiển thị trên lịch của Team |
+| **Cuộc họp (Meetings)** | Đặt cùng một câu hỏi cho nhiều Bot trả lời độc lập, rồi tổng hợp điểm chung và khác biệt |
+| **Danh bạ (Contacts)** | Lưu thông tin đối tác, khách hàng, tổ chức cùng ghi chú sự thật có nguồn trích dẫn |
+| **Playbook** | Quy ước làm việc chung của cả Team mà mọi Bot thành viên đều tuân theo |
+
+Ngoài ra, Bot điều phối còn hỗ trợ chạy **Fan-out** (giao cùng một tác vụ cho danh sách nhiều mục chạy song song) và chế độ **Heavy** (hỏi cùng câu hỏi khó cho nhiều Bot độc lập để đối chiếu chéo).
+
+## Lập lịch tự chạy cả đội
+
+Giống như [Tự động hóa](/huong-dan/tu-dong-hoa) cho Bot đơn lẻ, Team Studio cho phép đặt **lịch chạy định kỳ cho cả đội** (ví dụ: mỗi sáng thứ Hai lúc 8:00 tổng hợp báo cáo tuần, kiểm tra hệ thống và lưu báo cáo lên Kệ tài liệu). Bạn quản lý lịch chạy và thiết lập thành viên ngay trong tab **Cài đặt Team**.
+
+## Dự án (Projects)
+
+**Dự án (Projects)** được xây dựng trên nền tảng phòng trò chuyện nhóm nhưng gắn trực tiếp với **một thư mục làm việc cụ thể trên máy tính**:
+
+- **Luồng con (Threads)**: tách từng tính năng hoặc lỗi thành luồng trao đổi riêng mà vẫn giữ chung ngữ cảnh kho mã nguồn.
+- **Lắng nghe tự động (Always-listen)**: các Bot trong dự án chủ động theo dõi tiến độ và cập nhật thay đổi trong thư mục.
+- **Bot relay**: truyền ngữ cảnh và bàn giao nhiệm vụ mượt mà giữa các Bot trong cùng dự án.
+- **Trang Tổng quan (Overview)**: tóm tắt cấu trúc thư mục, trạng thái kiểm chứng và các đầu việc đang mở.
+
+## Khi nào dùng Đội bot đơn lẻ vs Team Studio vs Dự án?
+
+| Nhu cầu | Nên chọn | Lý do |
+|---|---|---|
+| Trợ lý chuyên môn độc lập (Kế toán, Marketing, Lịch sáng) | [Đội bot đơn lẻ](/huong-dan/doi-bot) | Nhanh gọn, mỗi Bot 1 cuộc trò chuyện và trí nhớ riêng |
+| Quy trình nhiều bước có vai trò rõ ràng (PM → Architect → Dev → QA, hoặc Nghiên cứu → Viết → Thiết kế) | **Team Studio** | Có Kệ tài liệu, Bảng công việc, Hand-offs, Tickets và Playbook đồng bộ |
+| Làm việc dài hơi trên một thư mục dự án / kho mã nguồn cụ thể | **Dự án (Projects)** | Gắn chặt thư mục trên máy, chia luồng con (threads) và trang Tổng quan |

@@ -1,10 +1,17 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Apple, Download as DownloadIcon, Monitor, Terminal } from "lucide-react";
-import { InstallTabs } from "@/components/install-tabs";
+import {
+  Apple,
+  CheckCircle2,
+  Download as DownloadIcon,
+  KeyRound,
+  Monitor,
+  Terminal,
+} from "lucide-react";
+import { DOWNLOAD_CLICK, DOWNLOAD_STATS_URL } from "@/lib/site";
 import { LatestVersion } from "@/components/latest-version";
-import { DOWNLOAD_CLICK, DOWNLOAD_STATS_URL, DOWNLOADS } from "@/lib/site";
+import { InstallTabs } from "@/components/install-tabs";
 import { fetchLatestManifest, formatBytes, type DownloadManifest } from "@/lib/release";
 import { SectionHead } from "./section-head";
 
@@ -14,10 +21,15 @@ const platforms = [
   {
     icon: Monitor,
     title: "Windows 11",
-    note: "x64 · 22H2 trở lên",
+    note: "x64 · 22H2+ · Không cần Python",
     links: [
-      { id: "windows", label: "Bộ cài .msix", badge: "x64", href: DOWNLOAD_CLICK.windows },
-      { id: "windows-cert", label: "Chứng chỉ ViberVN-signing.cer", badge: "cert", href: DOWNLOAD_CLICK.windowsCert },
+      { id: "windows", label: "Bộ cài Windows (.msix)", badge: "x64", href: DOWNLOAD_CLICK.windows },
+      {
+        id: "windows-cert",
+        label: "Chứng chỉ ViberVN-signing.cer",
+        badge: "cert",
+        href: DOWNLOAD_CLICK.windowsCert,
+      },
     ] satisfies Link[],
   },
   {
@@ -34,10 +46,10 @@ const platforms = [
   {
     icon: Terminal,
     title: "Linux",
-    note: "AppImage, chạy không cần cài",
+    note: "x86_64 hoặc arm64 · Không cần Python",
     links: [
-      { id: "linux-x64", label: ".AppImage", badge: "x86_64", href: DOWNLOAD_CLICK.linuxX64 },
-      { id: "linux-arm64", label: ".AppImage", badge: "arm64", href: DOWNLOAD_CLICK.linuxArm64 },
+      { id: "linux-x64", label: "Gói Linux (.AppImage)", badge: "x86_64", href: DOWNLOAD_CLICK.linuxX64 },
+      { id: "linux-arm64", label: "Gói Linux (.AppImage)", badge: "arm64", href: DOWNLOAD_CLICK.linuxArm64 },
     ] satisfies Link[],
   },
 ];
@@ -53,7 +65,11 @@ function resolveLink(link: Link, manifest: DownloadManifest | null): Link & { si
   };
 }
 
-type DownloadStats = { total: number; byId: Record<string, number>; byPlatform: Record<string, number> };
+type DownloadStats = {
+  total: number;
+  byId: Record<string, number>;
+  byPlatform: Record<string, number>;
+};
 
 function useDownloadStats() {
   const [stats, setStats] = useState<DownloadStats | null>(null);
@@ -96,18 +112,19 @@ export function DownloadSection({ version }: { version: string }) {
     <section id="download" className="scroll-mt-20 px-4 py-24 sm:px-6">
       <div className="mx-auto w-full max-w-[1200px]">
         <SectionHead
-          kicker="Tải về"
+          kicker="Tải về miễn phí"
           title={
             <>
               Tải ViberVN Bot v<LatestVersion initial={version} />
             </>
           }
-          desc="Chọn bản cho hệ điều hành của bạn. Nhấn là tải trực tiếp bộ cài, không qua GitHub. Lần đầu mở, hệ điều hành có thể cảnh báo một lần; làm theo hướng dẫn ngay bên dưới."
+          desc="Kiến trúc Rust GPUI + TypeScript tích hợp sẵn, hoàn toàn không cần cài Python. Tải trực tiếp từ máy chủ này, hỗ trợ tự cập nhật ký số Ed25519 và tự giữ nguyên dữ liệu cũ trong ~/.vibervnbot."
           center
         />
+
         {stats ? (
-          <p className="mb-8 text-center text-sm text-muted-foreground">
-            <span className="font-semibold text-foreground">{formatLuotTai(stats.total)}</span> lượt tải
+          <p className="mb-8 text-center font-mono text-xs text-[#8b95a7]">
+            <span className="font-semibold text-[#f4f7fb]">{formatLuotTai(stats.total)}</span> lượt tải
             <span className="mx-2 text-white/20">·</span>
             Windows {formatLuotTai(stats.byPlatform.windows ?? 0)}
             <span className="mx-1.5 text-white/20">·</span>
@@ -116,53 +133,69 @@ export function DownloadSection({ version }: { version: string }) {
             Linux {formatLuotTai(stats.byPlatform.linux ?? 0)}
           </p>
         ) : null}
-        <div className="grid gap-4 md:grid-cols-3">
-          {platforms.map((p) => (
-            <div key={p.title} className="glass card-hover rounded-3xl p-6">
-              <div className="mb-5 flex items-center gap-3">
-                <span className="grid size-11 place-items-center rounded-2xl border border-white/10 bg-white/[0.04]">
-                  <p.icon className="size-5 text-emerald-300" />
-                </span>
-                <div>
-                  <div className="font-semibold">{p.title}</div>
-                  <div className="text-xs text-muted-foreground">{p.note}</div>
+
+        <div className="surface-panel rounded-3xl p-4 sm:p-6">
+          <div className="grid gap-4 md:grid-cols-3">
+            {platforms.map((p) => (
+              <div key={p.title} className="surface-card rounded-2xl p-5">
+                <div className="mb-5 flex items-center gap-3">
+                  <span className="grid size-11 place-items-center rounded-2xl border border-white/[0.1] bg-[#121620]">
+                    <p.icon className="size-5 text-emerald-300" />
+                  </span>
+                  <div>
+                    <div className="font-semibold text-[#f4f7fb]">{p.title}</div>
+                    <div className="text-xs text-[#8b95a7]">{p.note}</div>
+                  </div>
+                </div>
+                <div className="flex flex-col gap-2">
+                  {p.links.map((raw) => {
+                    const l = resolveLink(raw, manifest);
+                    return (
+                      <a
+                        key={l.id}
+                        href={l.href}
+                        download
+                        className="group flex items-center justify-between gap-2 rounded-xl border border-white/[0.08] bg-[#080a0f] px-3.5 py-3 text-sm text-[#d0d6e0] transition hover:border-emerald-400/45 hover:bg-[#121620] hover:text-[#f4f7fb]"
+                      >
+                        <span className="flex min-w-0 items-center gap-2 font-medium">
+                          <DownloadIcon className="size-4 shrink-0 text-[#8b95a7] transition group-hover:text-emerald-300" />
+                          <span className="truncate">{l.label}</span>
+                        </span>
+                        <span className="flex shrink-0 items-center gap-2">
+                          {l.size ? (
+                            <span className="font-mono text-[11px] text-[#8b95a7]">
+                              {formatBytes(l.size)}
+                            </span>
+                          ) : null}
+                          <span className="rounded-full bg-white/[0.07] px-2 py-0.5 font-mono text-[10.5px] text-[#8b95a7]">
+                            {l.badge}
+                          </span>
+                        </span>
+                      </a>
+                    );
+                  })}
                 </div>
               </div>
-              <div className="flex flex-col gap-2">
-                {p.links.map((raw) => {
-                  const l = resolveLink(raw, manifest);
-                  return (
-                    <a
-                      key={l.id}
-                      href={l.href}
-                      download
-                      className="group flex items-center justify-between gap-2 rounded-xl border border-white/[0.07] bg-black/20 px-3.5 py-3 text-sm transition hover:border-emerald-400/40 hover:bg-emerald-400/[0.06]"
-                    >
-                      <span className="flex min-w-0 items-center gap-2 font-medium">
-                        <DownloadIcon className="size-4 shrink-0 text-muted-foreground transition group-hover:text-emerald-300" />
-                        <span className="truncate">{l.label}</span>
-                      </span>
-                      <span className="flex shrink-0 items-center gap-2">
-                        {l.size ? (
-                          <span className="text-[11px] text-muted-foreground">{formatBytes(l.size)}</span>
-                        ) : null}
-                        <span className="rounded-full bg-white/[0.06] px-2 py-0.5 text-[11px] text-muted-foreground">
-                          {l.badge}
-                        </span>
-                      </span>
-                    </a>
-                  );
-                })}
-              </div>
-            </div>
-          ))}
+            ))}
+          </div>
+
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-4 border-t border-white/[0.06] pt-4 text-xs text-[#8b95a7]">
+            <span className="inline-flex items-center gap-1.5">
+              <KeyRound className="size-3.5 text-emerald-300" />
+              Tự cập nhật kiểm tra SHA-256 &amp; chữ ký Ed25519 (có hoàn nguyên{" "}
+              <code className="font-mono text-[#d0d6e0]">previous</code>)
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <CheckCircle2 className="size-3.5 text-emerald-300" />
+              Tự nhập dữ liệu cũ tại <code className="font-mono text-[#d0d6e0]">~/.vibervnbot</code>
+            </span>
+          </div>
         </div>
-        <p className="mt-5 text-center text-sm text-muted-foreground">
-          Bộ cài đang phục vụ là bản v<LatestVersion initial={version} />, lưu trên máy chủ này.
-        </p>
 
         <div className="mx-auto mt-14 max-w-3xl">
-          <h3 className="mb-4 text-center text-lg font-semibold">Hướng dẫn cài nhanh</h3>
+          <h3 className="mb-4 text-center text-lg font-semibold text-[#f4f7fb]">
+            Hướng dẫn cài nhanh
+          </h3>
           <InstallTabs />
         </div>
       </div>

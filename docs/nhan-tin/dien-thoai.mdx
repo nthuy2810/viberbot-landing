@@ -1,38 +1,37 @@
 ---
 title: "Mở trên điện thoại"
-description: "Dùng toàn bộ ứng dụng ViberVN Bot trên điện thoại bằng mã QR."
+description: "Dùng toàn bộ ứng dụng ViberVN Bot trên điện thoại bằng mã QR thông qua Cloudflare Quick Tunnel, bảo vệ bằng mật khẩu 8 ký tự (scrypt) và giao diện WebAssembly."
 icon: "qrcode"
 ---
 
-Ngoài Telegram và Zalo, bạn có thể mở **chính ứng dụng ViberVN Bot** trên điện thoại hoặc máy tính khác, với đầy đủ cuộc trò chuyện, tự động hóa và cài đặt.
+Ngoài Telegram và Zalo, bạn có thể mở **nguyên ứng dụng ViberVN Bot** trên điện thoại hoặc máy tính khác — đầy đủ cuộc trò chuyện, Team Studio, Thư viện, Tự động hóa và Cài đặt — nhờ giao diện **WebAssembly** kết nối trực tiếp tới Backend trên máy tính của bạn qua **Cloudflare Quick Tunnel** (không cần mở cổng router, không cần tài khoản Cloudflare).
 
 <Steps>
-  <Step title="Bấm nút QR">
-    Trong ứng dụng trên máy tính, bấm nút **QR** ở đầu cuộc trò chuyện (cạnh **Xem máy tính**), chọn **Mở trên điện thoại**.
+  <Step title="Mở Cài đặt Phone & web">
+    Trong ứng dụng trên máy tính, vào **Cài đặt → Gateways → Phone & web** (hoặc bấm nhanh nút **QR** ở đầu cuộc trò chuyện).
   </Step>
-  <Step title="Đặt mật khẩu (lần đầu)">
-    Chọn mật khẩu đăng nhập ít nhất 8 ký tự rồi bấm **Lưu và tiếp tục**.
+  <Step title="Đặt mật khẩu đăng nhập (bắt buộc trước khi bật)">
+    Đặt **mật khẩu ít nhất 8 ký tự** rồi lưu lại. Ứng dụng chỉ lưu **hàm băm scrypt** an toàn trên máy (`<home>/web/password.json`, quyền `0600`), không bao giờ lưu mật khẩu dạng chữ thuần.
   </Step>
-  <Step title="Chờ ứng dụng chuẩn bị">
-    Ứng dụng mở một liên kết bảo mật riêng (HTTPS) tới máy của bạn. Lần đầu có thể mất vài phút.
+  <Step title="Bật chia sẻ để mở Cloudflare Quick Tunnel">
+    Bật công tắc chia sẻ. Lần đầu tiên, ứng dụng tự kiểm tra hoặc tải `cloudflared` chính thức (có xác minh SHA-256) và tạo liên kết HTTPS riêng dạng `https://…trycloudflare.com` trỏ vào giao diện loopback của máy bạn.
   </Step>
-  <Step title="Quét mã">
-    Quét mã QR bằng camera điện thoại và đăng nhập bằng mật khẩu vừa đặt. Có thể thêm vào màn hình chính để mở như một ứng dụng.
+  <Step title="Quét mã QR trên điện thoại">
+    Quét mã QR hiển thị trên màn hình bằng camera điện thoại, nhập mật khẩu vừa đặt để vào ứng dụng. Trên màn hình nhỏ hơn **720px**, thanh bên tự thu gọn thành **ngăn kéo trượt** gọn gàng (xem thêm [Chạy trên trình duyệt (WebAssembly)](/nhan-tin/trinh-duyet-webassembly)). Bạn có thể chọn **Thêm vào màn hình chính** để mở như ứng dụng riêng.
   </Step>
 </Steps>
 
 <Note>
-Tính năng này chỉ có trong ứng dụng cài trên máy tính (Windows, macOS, Linux).
+  Tính năng này chỉ có trong ứng dụng cài trên máy tính (Windows, macOS, Linux). Khi tắt rồi mở lại ứng dụng trên máy, đường hầm vẫn được tiếp quản giữ nguyên liên kết hiện tại cho tới khi bạn bấm **Dừng chia sẻ** hoặc khởi động lại máy tính.
 </Note>
 
-- **Đổi mật khẩu**: mọi điện thoại đang đăng nhập bằng mật khẩu cũ sẽ bị đăng xuất.
-- **Dừng chia sẻ**: đóng liên kết và đưa cài đặt về như cũ.
-- Liên kết vẫn hoạt động khi bạn tắt rồi mở lại ứng dụng. Liên kết đổi khi bạn dừng chia sẻ hoặc khởi động lại máy.
+- **Đổi mật khẩu**: ngay khi bạn đổi mật khẩu mới, mọi trình duyệt/điện thoại đang đăng nhập trước đó sẽ tự động bị đăng xuất, trong khi đường link truy cập vẫn giữ nguyên.
+- **Dừng chia sẻ**: đóng hoàn toàn Cloudflare Tunnel và ngắt truy cập từ bên ngoài.
 
 <Warning>
-Ai đăng nhập được vào đây đều có thể chạy lệnh trên máy tính của bạn. Dùng mật khẩu mạnh và không chia sẻ liên kết.
+  Bất kỳ ai có liên kết và mật khẩu đều có thể sử dụng ViberVN Bot trên máy tính của bạn. Hãy dùng mật khẩu mạnh và tuyệt đối không chia sẻ liên kết ra ngoài.
 </Warning>
 
 ## Dùng trong cùng mạng nhà, văn phòng
 
-**Cài đặt → Gateway → Truy cập web** cho phép mở ứng dụng từ thiết bị khác trong cùng mạng. Bấm **Khởi động** và mở địa chỉ hiện ra trên thiết bị kia.
+Nếu chỉ cần truy cập trong mạng LAN nội bộ mà không đi qua Internet, vào **Cài đặt → Gateways → Phone & web / Truy cập web cục bộ** để mở giao diện WebAssembly bằng mã truy cập nội bộ trên địa chỉ IP cùng mạng.

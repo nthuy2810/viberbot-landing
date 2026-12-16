@@ -15,9 +15,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "ViberVN Bot — Trợ lý AI làm việc thay bạn",
+  title: "ViberVN Bot — Trợ lý AI siêu nhẹ làm việc thay bạn (v0.9.8)",
   description:
-    "Trợ lý AI cá nhân chạy trên máy tính của bạn: giao việc bằng tiếng Việt, bot tự dùng trình duyệt, chạy việc theo lịch và báo lại qua Telegram, Zalo.",
+    "Trợ lý AI cá nhân viết bằng Rust GPUI & TypeScript (không cần Python): Team Studio 3 cột, Bộ não ACP Agent (Claude Code/Codex/Gemini CLI), xuất file PDF/Word/Excel, VietQR, Kho bảo mật browser_vault và chạy trên WebAssembly/điện thoại.",
 };
 
 export default function RootLayout({
@@ -30,7 +30,7 @@ export default function RootLayout({
       lang="vi"
       className={`dark ${beVietnam.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-background text-foreground">
+      <body className="flex min-h-full flex-col overflow-x-clip bg-background text-foreground">
         {children}
       </body>
     </html>

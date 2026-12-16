@@ -1,0 +1,60 @@
+---
+title: "Trình duyệt thật & Kho bảo mật"
+description: "Cách Bot thao tác trên web giống người thật với con trỏ hiển thị trực tiếp, dạy Bot bằng thao tác mẫu và tự điền mật khẩu an toàn qua Kho bảo mật (browser_vault) không lộ cho AI."
+icon: "vault"
+---
+
+## Trình duyệt giống người thật
+
+Thay vì chèn đoạn mã JavaScript ngầm để bấm nút hay gọi API lén lút (dễ bị trang web chặn hoặc sai trạng thái biểu mẫu), trình duyệt của ViberVN Bot thao tác **giống hệt một người dùng thật**:
+
+- **Đọc trang theo cây khả năng truy cập (Accessibility Tree)**: Bot nhận diện chính xác từng nút bấm, ô nhập liệu, tiêu đề và nhãn hiển thị (kể cả tìm lọc tiếng Việt có dấu và không dấu).
+- **Chuột và bàn phím thật**: Các thao tác `click`, `type`, `select`, `hover`, `press` và cuộn trang đều gửi sự kiện đầu vào thật sau khi cuộn phần tử vào tầm nhìn. Nếu có popup hay banner che khuất, Bot sẽ phát hiện và đóng trước thay vì bấm mù.
+- **Hiển thị con trỏ của Bot trực tiếp**: Trên khung trình duyệt trong ứng dụng, bạn thấy rõ vị trí con trỏ của Bot di chuyển và vòng tròn sáng mỗi lần bấm chuột — luôn minh bạch mọi hành động Bot đang làm.
+- **JavaScript chỉ dùng để đọc**: Các lệnh đọc trang không được phép giả mạo thao tác click hay nộp biểu mẫu, đảm bảo quy trình tự nhiên và ổn định trên các ứng dụng web hiện đại (kể cả date picker phức tạp).
+
+## Dạy bot bằng thao tác mẫu
+
+Nếu bạn có một quy trình lặp đi lặp lại trên web (như tra cứu cổng thông tin, xuất báo cáo trên hệ thống nội bộ), bạn không cần viết kịch bản phức tạp:
+
+<Steps>
+  <Step title="Bắt đầu ghi thao tác mẫu">
+    Mở khung Trình duyệt hoặc [Máy tính của bot](/huong-dan/may-tinh) và chọn chế độ ghi mẫu (**Dạy bot**).
+  </Step>
+  <Step title="Làm mẫu một lần như bình thường">
+    Bấm nút, nhập ô tìm kiếm, chọn ngày tháng theo đúng cách bạn vẫn làm hằng ngày. Hệ thống tự ghi nhận từng phần tử theo vai trò và tên hiển thị thực tế.
+  </Step>
+  <Step title="Lưu thành Kỹ năng tái sử dụng">
+    Sau khi dừng ghi, ViberVN Bot tự động tổng hợp các bước thành một [Kỹ năng (Skill)](/huong-dan/tri-nho-va-ky-nang) gọn gàng để chạy lại chính xác những lần sau.
+  </Step>
+</Steps>
+
+<Info>
+  Trình ghi thao tác mẫu **tự động không ghi lại mật khẩu hay mã OTP** khi bạn gõ trong lúc làm mẫu, tránh lưu lộ thông tin nhạy cảm vào kỹ năng.
+</Info>
+
+## Kho bảo mật (browser_vault)
+
+Khi Bot cần đăng nhập vào một trang web hoặc điền biểu mẫu thông tin cá nhân, **Kho bảo mật (`browser_vault`)** bảo vệ dữ liệu bí mật của bạn bằng nguyên tắc tách biệt hoàn toàn với mô hình AI:
+
+- **Không bao giờ lộ giá trị bí mật cho AI**: Mô hình AI chỉ thấy nhãn và mã định danh mục (ví dụ `đăng nhập cổng nội bộ`), **tuyệt đối không bao giờ nhìn thấy mật khẩu, số thẻ hay mã bí mật thật**.
+- **Ràng buộc đúng tên miền (`domain`)**: Kho bảo mật chỉ cho phép tự điền thông tin đăng nhập (`login`) hoặc thông tin liên hệ (`contact`) vào **đúng trang web có tên miền khớp** đã lưu. Nếu trang chưa xác định tên miền, hệ thống từ chối điền tự động.
+- **Biểu mẫu nhập an toàn tại chỗ**: Khi chưa có tài khoản lưu sẵn, Bot mở thẻ biểu mẫu bảo mật để bạn tự nhập mật khẩu trực tiếp vào Kho bảo mật (không bao giờ yêu cầu bạn gõ mật khẩu vào khung chat).
+
+## Cách thêm và quản lý mục trong Kho bảo mật
+
+<Steps>
+  <Step title="Mở Cài đặt Kho bảo mật">
+    Vào **Cài đặt → Kho bảo mật** (xem thêm [Cài đặt ứng dụng](/cai-dat-va-thiet-lap/cai-dat-ung-dung)).
+  </Step>
+  <Step title="Thêm thông tin đăng nhập hoặc liên hệ">
+    Chọn loại mục (`login` hoặc `contact`), nhập đúng tên miền áp dụng (ví dụ `portal.congty.vn`) và các trường cần điền, hoặc liên kết với trình quản lý mật khẩu bạn đang dùng.
+  </Step>
+  <Step title="Kiểm soát & thu hồi bất cứ lúc nào">
+    Bạn có thể xem danh sách mục đã lưu, chỉnh sửa tên miền áp dụng hoặc xóa ngay khỏi Kho bảo mật bất kỳ lúc nào.
+  </Step>
+</Steps>
+
+<Warning>
+  Không bao giờ dán trực tiếp mật khẩu, mã OTP hay số thẻ ngân hàng vào khung trò chuyện thông thường. Luôn sử dụng **Kho bảo mật (`browser_vault`)** hoặc bấm **Điều khiển (Take over)** để tự nhập trực tiếp trên màn hình trình duyệt.
+</Warning>

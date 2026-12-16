@@ -75,6 +75,12 @@ Bot nhớ đăng nhập trong trình duyệt riêng của nó giữa các lần 
   </Step>
 </Steps>
 
+## Trình duyệt giống người thật & Hai máy tính
+
+ViberVN Bot phân tách rõ **Máy tính của bot** (sandbox Docker Linux an toàn để Bot làm việc độc lập) và **Máy thật của bạn** (chỉ thao tác khi bạn chủ động bật và phê duyệt từng hành động, hỗ trợ truyền file an toàn hai chiều).
+
+Khi thao tác web, Bot đọc trang theo cấu trúc phần tử giao diện (accessibility tree), dùng chuột/phím thật và **hiển thị con trỏ của Bot trực tiếp** trên khung trình duyệt. Với các trang cần đăng nhập, bạn có thể lưu tài khoản trong **Kho bảo mật (`browser_vault`)** để Bot tự điền đúng tên miền mà không lộ mật khẩu cho mô hình AI — xem chi tiết tại [Trình duyệt thật & Kho bảo mật](/huong-dan/kho-bao-mat-va-trinh-duyet).
+
 ## Local gateway vẫn như cũ
 
 Bạn không bắt buộc phải dùng Host. Trong **Cài đặt → Gateway**, chọn **Local**: chat, Local VM, PC này và lịch tự động chạy hết trên máy bạn như trước, không cần `host.codefuel.space`. Tắt máy thì bot local dừng — đúng hành vi của bản desktop thông thường.

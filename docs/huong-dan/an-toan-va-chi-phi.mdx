@@ -39,12 +39,17 @@ vibervnbot config set cost_cap.monthly_usd 50
 
 Đặt về `0` để tắt. Gõ `/usage` trong cuộc trò chuyện để xem mức dùng hiện tại.
 
-## Kho bảo mật
+## Kho bảo mật (`browser_vault`)
 
-**Cài đặt → Kho bảo mật** lưu thông tin đăng nhập, thẻ và thông tin liên hệ để bot dùng khi điền biểu mẫu, thay vì bạn phải dán vào tin nhắn.
+**Cài đặt → Kho bảo mật** lưu thông tin đăng nhập (`login`) và liên hệ (`contact`) cục bộ trên máy theo từng tên miền cụ thể. Khi Bot điền biểu mẫu, Kho bảo mật tự động điền vào **đúng tên miền đã đăng ký** và **tuyệt đối không gửi mật khẩu hay giá trị bí mật cho mô hình AI**. Xem chi tiết tại [Trình duyệt thật & Kho bảo mật](/huong-dan/kho-bao-mat-va-trinh-duyet).
+
+## An toàn trên Máy thật & Tự cập nhật ký số Ed25519
+
+- **Phê duyệt trên Máy thật**: Mọi lệnh tác động lên máy tính thật của bạn (chạy lệnh host, đọc/ghi tệp ngoài sandbox, điều khiển màn hình thật) đều mặc định tắt và chỉ thực hiện sau khi bạn bấm **Duyệt** trên thẻ phê duyệt.
+- **Tự cập nhật ký số Ed25519**: Mỗi bản cập nhật từ `latest.json` đều được kiểm tra mã băm **SHA-256** và **chữ ký số Ed25519** gắn chặt với phiên bản và hệ điều hành trước khi áp dụng, đồng thời giữ bản dự phòng `previous` để hoàn nguyên an toàn.
 
 ## Lời khuyên
 
-- Không dán mật khẩu hay mã OTP vào tin nhắn. Dùng [quyền điều khiển trình duyệt](/huong-dan/may-tinh#giành-quyền-điều-khiển) hoặc Kho bảo mật.
+- Không dán mật khẩu hay mã OTP vào tin nhắn. Dùng [quyền điều khiển trình duyệt](/huong-dan/may-tinh) hoặc [Kho bảo mật (`browser_vault`)](/huong-dan/kho-bao-mat-va-trinh-duyet).
 - Ở Telegram, chỉ cho phép ID tài khoản của bạn nhắn với bot.
 - Người đăng nhập được vào ứng dụng web của bạn có thể chạy lệnh trên máy bạn. Đặt mật khẩu mạnh khi [mở trên điện thoại](/nhan-tin/dien-thoai).

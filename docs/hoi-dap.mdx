@@ -1,29 +1,44 @@
 ---
 title: "Câu hỏi thường gặp"
-description: "Giải đáp nhanh những câu hỏi hay gặp về ViberVN Bot."
+description: "Giải đáp nhanh những câu hỏi hay gặp về ViberVN Bot: chi phí, Python, Bộ não ACP Agent, Team Studio, Kho bảo mật và chạy trên điện thoại."
 icon: "circle-question"
 ---
 
 <AccordionGroup>
   <Accordion title="ViberVN Bot có miễn phí không?">
-    Ứng dụng miễn phí khi chạy trên máy của bạn. Bạn trả phí mô hình AI trực tiếp cho nhà cung cấp mình chọn, hoặc dùng mô hình miễn phí chạy trên máy như Ollama. Các gói cloud luôn bật 24/7 sắp ra mắt.
+    Ứng dụng miễn phí hoàn toàn khi tải và chạy trên máy tính của bạn (không giới hạn số Bot, Team Studio hay lịch tự động hóa). Bạn trả phí mô hình AI trực tiếp cho nhà cung cấp mình chọn, dùng miễn phí với mô hình chạy cục bộ như Ollama, hoặc dùng tài khoản sẵn có qua Bộ não ACP Agent. Các gói Cloud luôn bật 24/7 đang trong lộ trình ra mắt.
+  </Accordion>
+  <Accordion title="Cài ViberVN Bot có cần cài Python không?">
+    **Không.** ViberVN Bot phiên bản mới được xây dựng trên **Rust (GPUI)** và **TypeScript Backend (Node.js tích hợp sẵn)** nên bạn không cần cài Python, môi trường ảo hay `uv.exe` trên máy tính cá nhân.
+  </Accordion>
+  <Accordion title="Tôi có thể dùng tài khoản Claude Code, Codex hay Gemini CLI làm bộ não cho Bot không?">
+    **Có.** Vào **Cài đặt → Model → ACP Agents**, chọn **Claude Code, Codex, Gemini CLI, OpenCode, Oh My Pi** hoặc agent tùy chỉnh làm Bộ não cho từng Bot. Agent tận dụng phiên đăng nhập sẵn trên máy bạn mà vẫn dùng đủ công cụ của ViberVN Bot qua cầu nối MCP cục bộ. Xem [Bộ não ACP Agent](/huong-dan/bo-nao-acp-agent).
+  </Accordion>
+  <Accordion title="Team Studio khác gì với việc tạo nhiều Bot riêng lẻ?">
+    Tạo từng Bot riêng phù hợp cho các trợ lý độc lập. **Team Studio (3 cột)** gom nhiều Bot chuyên trách vào cùng một phòng làm việc có bảng Inspector cố định bên phải (Hand-offs, Kệ tài liệu, Bảng công việc, Tickets, Milestones, Meetings, Contacts, Playbook) để cả đội phối hợp hoàn thành các đầu việc lớn. Xem [Team Studio & Dự án](/huong-dan/team-studio-va-du-an).
+  </Accordion>
+  <Accordion title="Mật khẩu lưu trong Kho bảo mật (browser_vault) có bị gửi cho AI không?">
+    **Không bao giờ.** Giá trị mật khẩu và thông tin nhạy cảm trong **Kho bảo mật (`browser_vault`)** được lưu cục bộ trên máy và chỉ tự điền trực tiếp vào đúng tên miền đã đăng ký — mô hình AI chỉ thấy nhãn đại diện, tuyệt đối không thấy mật khẩu thật. Xem [Trình duyệt thật & Kho bảo mật](/huong-dan/kho-bao-mat-va-trinh-duyet).
+  </Accordion>
+  <Accordion title="Có dùng được ViberVN Bot trên trình duyệt và điện thoại không?">
+    **Có.** Giao diện Rust GPUI của ứng dụng chạy trực tiếp trên trình duyệt dưới dạng **WebAssembly** (WebGPU/WebGL2) và tự co gọn thành ngăn kéo trượt trên màn hình điện thoại `< 720px`. Bật **Cài đặt → Gateways → Phone & web**, đặt mật khẩu tối thiểu 8 ký tự (lưu hash scrypt) và quét mã QR qua **Cloudflare Quick Tunnel**. Xem [Mở trên điện thoại](/nhan-tin/dien-thoai) và [Chạy trên trình duyệt (WebAssembly)](/nhan-tin/trinh-duyet-webassembly).
   </Accordion>
   <Accordion title="Dữ liệu của tôi có bị gửi đi đâu không?">
-    Lịch sử, trí nhớ và cài đặt nằm trên máy bạn. Nội dung cần để mô hình AI trả lời được gửi tới nhà cung cấp bạn chọn. Nếu dùng mô hình cục bộ, dữ liệu không rời khỏi máy.
+    Lịch sử trò chuyện, trí nhớ, kỹ năng và cài đặt đều nằm trên máy bạn tại `~/.vibervnbot`. Nội dung cần xử lý chỉ gửi tới nhà cung cấp mô hình AI bạn tự chọn. Nếu dùng mô hình cục bộ (như Ollama), dữ liệu không rời khỏi máy.
   </Accordion>
   <Accordion title="Tắt máy thì bot có làm việc không?">
-    Không. Bản miễn phí chạy khi máy bật và ứng dụng đang mở. Tin nhắn Telegram, Zalo gửi lúc máy tắt sẽ được xử lý khi máy bật lại.
+    Ở chế độ chạy cục bộ (Local gateway), bot chạy khi máy bật và ứng dụng đang mở; tin nhắn Telegram, Zalo gửi lúc máy tắt sẽ được xử lý khi máy bật lại. Nếu muốn bot chạy 24/7 kể cả khi tắt PC, hãy kết nối tới **ViberVN Host** ([Kết nối Remote gateway](/cai-dat-va-thiet-lap/ket-noi-host)).
   </Accordion>
   <Accordion title="Tôi có cần biết lập trình không?">
-    Không. Mọi thứ đều làm được trong ứng dụng bằng tiếng Việt. Dòng lệnh chỉ dành cho ai thích dùng.
+    Không. Mọi tính năng đều thao tác trực quan trong ứng dụng bằng tiếng Việt. Dòng lệnh (`vibervnbot`) chỉ dành cho người thích dùng terminal.
   </Accordion>
   <Accordion title="Bot có tự gửi tin nhắn hay thanh toán thay tôi không?">
-    Bot hỏi trước khi chạy lệnh nguy hiểm. Bật plugin outbound-approval để mọi tin nhắn gửi đi và thanh toán đều chờ bạn duyệt. Xem [An toàn và chi phí](/huong-dan/an-toan-va-chi-phi).
+    Bot luôn hỏi phê duyệt trước khi chạy lệnh rủi ro hoặc thao tác trên máy thật của bạn. Bật plugin `outbound-approval` để mọi tin nhắn gửi đi và thao tác thanh toán đều chờ bạn bấm **Duyệt**. Xem [An toàn và chi phí](/huong-dan/an-toan-va-chi-phi).
   </Accordion>
   <Accordion title="Dùng được mấy bot?">
-    Không giới hạn trên máy bạn. Xem [Đội bot](/huong-dan/doi-bot).
+    Không giới hạn số lượng Bot trên máy bạn. Xem [Đội bot](/huong-dan/doi-bot) và [Team Studio & Dự án](/huong-dan/team-studio-va-du-an).
   </Accordion>
   <Accordion title="Cập nhật có mất dữ liệu không?">
-    Không. Tải bản mới và cài đè, dữ liệu được giữ nguyên.
+    Không. Ứng dụng hỗ trợ tự cập nhật ký số **Ed25519** (kiểm tra SHA-256 và có bản dự phòng `previous`) hoặc cài đè thủ công mà vẫn giữ nguyên toàn bộ dữ liệu trong `~/.vibervnbot`.
   </Accordion>
 </AccordionGroup>

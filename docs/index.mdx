@@ -1,6 +1,6 @@
 ---
 title: "Giới thiệu"
-description: "ViberVN Bot là trợ lý AI cá nhân chạy trên máy tính của bạn, làm việc thay bạn mỗi ngày."
+description: "ViberVN Bot là trợ lý AI cá nhân siêu nhẹ viết bằng Rust GPUI và TypeScript, chạy trực tiếp trên máy tính của bạn mà không cần cài Python."
 icon: "house"
 ---
 
@@ -8,35 +8,35 @@ icon: "house"
   <img src="/images/04-chat-reply.png" alt="Giao diện trò chuyện của ViberVN Bot" />
 </Frame>
 
-ViberVN Bot là một trợ lý AI chạy ngay trên máy tính của bạn. Bạn nhắn việc bằng tiếng Việt, bot tự tìm thông tin, dùng trình duyệt, tạo file, chạy việc theo lịch và báo lại cho bạn trong ứng dụng hoặc qua Telegram, Zalo.
+ViberVN Bot là trợ lý AI cá nhân chạy ngay trên máy tính của bạn trên nền **Rust (GPUI)** và **TypeScript Backend (Node.js)** — khởi động nhanh, gọn nhẹ và **không cần cài đặt Python**. Bạn nhắn việc bằng tiếng Việt, bot tự tìm thông tin, thao tác trình duyệt giống người thật, xuất file văn phòng có dấu tiếng Việt, vẽ thẻ tương tác & mã VietQR, phối hợp cả đội Bot trong **Team Studio**, chạy việc theo lịch và đồng bộ ngay trên trình duyệt, điện thoại, Telegram hay Zalo.
 
 ## Bot làm được gì?
 
 <CardGroup cols={2}>
-  <Card title="Trò chuyện và giao việc" icon="message" href="/huong-dan/tro-chuyen">
-    Hỏi đáp, soạn nội dung, tổng hợp tài liệu, so sánh lựa chọn và trả về kết quả gọn gàng.
+  <Card title="Trò chuyện, Thẻ tương tác & Xuất file" icon="file-export" href="/huong-dan/the-tuong-tac-va-xuat-file">
+    Hiển thị biểu đồ, bảng so sánh, thẻ đặt chỗ/VietQR và xuất thẳng PDF, Word, Excel, PowerPoint tiếng Việt có dấu không cần sandbox.
   </Card>
-  <Card title="Dùng máy tính thay bạn" icon="display" href="/huong-dan/may-tinh">
-    Xem bot thao tác trên trình duyệt, giành quyền điều khiển khi cần, hoặc làm mẫu để bot học.
+  <Card title="Team Studio 3 cột & Dự án" icon="people-group" href="/huong-dan/team-studio-va-du-an">
+    Phối hợp nhiều Bot với bảng Inspector cố định: Hand-offs, Kệ tài liệu, Bảng công việc, Tickets, Milestones và Dự án gắn thư mục.
   </Card>
-  <Card title="Tự động theo lịch" icon="clock" href="/huong-dan/tu-dong-hoa">
-    Bản tin sáng, tóm tắt email, theo dõi trang web. Đặt một lần, bot tự chạy mỗi ngày.
+  <Card title="Bộ não ACP Agent" icon="microchip" href="/huong-dan/bo-nao-acp-agent">
+    Dùng chính Claude Code, Codex, Gemini CLI, OpenCode hoặc Oh My Pi làm bộ não cho từng Bot qua cầu nối MCP cục bộ.
   </Card>
-  <Card title="Nhắn từ điện thoại" icon="mobile" href="/nhan-tin/tong-quan">
-    Kết nối Telegram hoặc Zalo, hoặc mở ứng dụng trên điện thoại bằng mã QR.
+  <Card title="Hai máy tính & Trình duyệt thật" icon="display" href="/huong-dan/may-tinh">
+    Chạy an toàn trong Máy tính của bot (Docker) hoặc máy thật có phê duyệt, thấy rõ con trỏ Bot và bảo vệ mật khẩu bằng Kho bảo mật (`browser_vault`).
   </Card>
-  <Card title="Nhớ và học" icon="brain" href="/huong-dan/tri-nho-va-ky-nang">
-    Bot nhớ điều bạn thích và tự tạo kỹ năng mới sau những việc khó.
+  <Card title="Tự động theo lịch & Vòng lặp tự học" icon="clock" href="/huong-dan/tu-dong-hoa">
+    Lịch chạy định kỳ cho từng Bot hoặc cả đội; tự ghi nhớ, tạo kỹ năng, xem Bản đồ sao (Learning map) và rút kinh nghiệm qua Lessons.
   </Card>
-  <Card title="Đội bot" icon="users" href="/huong-dan/doi-bot">
-    Tạo nhiều bot, mỗi bot một vai trò, mô hình và trí nhớ riêng.
+  <Card title="WebAssembly, Điện thoại & Nhắn tin" icon="mobile" href="/nhan-tin/tong-quan">
+    Chạy nguyên ứng dụng GPUI trên trình duyệt (WebAssembly), mở trên điện thoại bằng mã QR qua Cloudflare Tunnel, hoặc nhắn qua Telegram và Zalo.
   </Card>
 </CardGroup>
 
 ## Dữ liệu của bạn ở đâu?
 
-Lịch sử trò chuyện, trí nhớ, cài đặt và các file bot tạo ra được lưu trên máy của bạn. Khi bot cần suy nghĩ, nội dung liên quan được gửi tới nhà cung cấp mô hình AI mà **bạn tự chọn** (ví dụ OpenAI, Anthropic, Google Gemini), hoặc ở lại trên máy nếu bạn dùng mô hình chạy cục bộ như Ollama.
+Lịch sử trò chuyện, trí nhớ, kỹ năng, cài đặt và các tệp bot tạo ra đều nằm trên máy bạn tại `~/.vibervnbot`. Mật khẩu trong [Kho bảo mật (`browser_vault`)](/huong-dan/kho-bao-mat-va-trinh-duyet) được lưu cục bộ và tuyệt đối không gửi cho mô hình AI. Nếu dùng mô hình chạy trên máy (như Ollama), toàn bộ dữ liệu không rời khỏi máy tính của bạn.
 
 <Tip>
-Mới dùng lần đầu? Đi thẳng tới [Bắt đầu nhanh](/bat-dau-nhanh) để có câu trả lời đầu tiên trong vài phút.
+  Mới dùng lần đầu? Đi thẳng tới [Bắt đầu nhanh](/bat-dau-nhanh) để cài đặt không cần Python và giao việc đầu tiên trong 5 phút.
 </Tip>
