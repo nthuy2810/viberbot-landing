@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import http from "node:http";
 import type { AddressInfo } from "node:net";
 import { after, before, describe, it } from "node:test";
+import { loadConfig } from "../src/config.js";
 import { createHttpLlmClient, sanitizeAnswerUrls } from "../src/llm-client.js";
 import { SlidingWindowRateLimiter } from "../src/rate-limit.js";
 import type { GroundedPassage } from "../src/types.js";
@@ -75,6 +76,25 @@ describe("BUG-04: HTTP mock verification for all 3 LLM drivers (openai, anthropi
           JSON.stringify({
             candidates: [{ content: { parts: [{ text: "Gemini: Không cần cài Python." }] } }],
             usageMetadata: { promptTokenCount: 115, candidatesTokenCount: 20 },
+          }),
+        );
+        return;
+      }
+
+      if (req.url === "/compat/v1/chat/completions") {
+        res.writeHead(200, { "Content-Type": "application/json" });
+        res.end(
+          JSON.stringify({
+            choices: [
+              {
+                message: {
+                  content: [
+                    { type: "text", text: "<think>suy nghĩ nội bộ</think>\nCompat: Không cần cài Python." },
+                  ],
+                },
+              },
+            ],
+            usage: { prompt_tokens: 90, completion_tokens: 18 },
           }),
         );
         return;
@@ -245,5 +265,93 @@ describe("BUG-04: HTTP mock verification for all 3 LLM drivers (openai, anthropi
     } finally {
       limiter.close();
     }
+  });
+
+  it("openai-compatible driver supports custom baseUrl, extraHeaders, full /chat/completions URL, content array and <think> stripping", async () => {
+    const client = createHttpLlmClient({
+      provider: "openai-compatible",
+      apiKey: "or-key-123",
+      baseUrl: `${base}/compat/v1/chat/completions`,
+      model: "deepseek/deepseek-r1",
+      extraHeaders: {
+        "HTTP-Referer": "https://viberbot.viber.vn",
+        "X-Title": "ViberVN Bot",
+      },
+      timeoutMs: 2000,
+      maxTokens: 300,
+      temperature: 0.2,
+    });
+    assert.equal(client.configured, true);
+    const out = await client.generate({
+      query: "Có cần Python không?",
+      keptPassages: [samplePassage],
+      needsHuman: false,
+    });
+    assert.equal(out.text, "Compat: Không cần cài Python.");
+    assert.equal(out.inputTokens, 90);
+    assert.equal(out.outputTokens, 18);
+
+    const last = captured[captured.length - 1];
+    assert.equal(last?.url, "/compat/v1/chat/completions");
+    assert.equal(last?.headers.authorization, "Bearer or-key-123");
+    assert.equal(last?.headers["http-referer"], "https://viberbot.viber.vn");
+    assert.equal(last?.headers["x-title"], "ViberVN Bot");
+  });
+
+  it("openai-compatible driver allows empty API key for local Ollama/vLLM/LM Studio endpoints and omits Authorization header", async () => {
+    const localClient = createHttpLlmClient({
+      provider: "openai-compatible",
+      apiKey: "",
+      baseUrl: `${base}/compat/v1`,
+      model: "qwen2.5:7b",
+      timeoutMs: 2000,
+      maxTokens: 300,
+      temperature: 0.2,
+    });
+    assert.equal(localClient.configured, true);
+    const out = await localClient.generate({
+      query: "Có cần Python không?",
+      keptPassages: [samplePassage],
+      needsHuman: false,
+    });
+    assert.equal(out.text, "Compat: Không cần cài Python.");
+
+    const last = captured[captured.length - 1];
+    assert.equal(last?.url, "/compat/v1/chat/completions");
+    assert.equal(last?.headers.authorization, undefined);
+
+    // Default OpenAI host still requires an API key
+    const defaultHostNoKey = createHttpLlmClient({
+      provider: "openai-compatible",
+      apiKey: "",
+      baseUrl: "https://api.openai.com/v1",
+      model: "gpt-4o-mini",
+      timeoutMs: 2000,
+      maxTokens: 300,
+      temperature: 0.2,
+    });
+    assert.equal(defaultHostNoKey.configured, false);
+  });
+
+  it("loadConfig normalizes OpenAI-compatible provider aliases and parses LLM_EXTRA_HEADERS safely", () => {
+    const cfg = loadConfig({
+      LLM_PROVIDER: "openrouter",
+      OPENAI_BASE_URL: "https://openrouter.ai/api/v1",
+      OPENAI_API_KEY: "sk-or-test",
+      LLM_MODEL: "google/gemini-2.5-flash",
+      LLM_EXTRA_HEADERS:
+        '{"HTTP-Referer":"https://viberbot.viber.vn","X-Title":"ViberVN Bot","Content-Type":"text/plain"}',
+    });
+    assert.equal(cfg.llmProvider, "openai-compatible");
+    assert.equal(cfg.llmBaseUrl, "https://openrouter.ai/api/v1");
+    assert.equal(cfg.llmApiKey, "sk-or-test");
+    assert.deepEqual(cfg.llmExtraHeaders, {
+      "HTTP-Referer": "https://viberbot.viber.vn",
+      "X-Title": "ViberVN Bot",
+    });
+
+    const cfgOllama = loadConfig({ LLM_PROVIDER: "ollama", LLM_EXTRA_HEADERS: "not-json" });
+    assert.equal(cfgOllama.llmProvider, "openai-compatible");
+    assert.deepEqual(cfgOllama.llmExtraHeaders, {});
   });
 });

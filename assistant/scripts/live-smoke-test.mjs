@@ -11,9 +11,20 @@ import { createHttpLlmClient } from "../dist/src/llm-client.js";
 import { createAssistantService } from "../dist/src/service.js";
 
 const config = loadConfig();
-if (!config.typesafeApiKey || !config.llmApiKey) {
+const llmClient = createHttpLlmClient({
+  provider: config.llmProvider,
+  apiKey: config.llmApiKey,
+  baseUrl: config.llmBaseUrl,
+  model: config.llmModel,
+  extraHeaders: config.llmExtraHeaders,
+  timeoutMs: config.llmTimeoutMs,
+  maxTokens: config.llmMaxTokens,
+  temperature: config.llmTemperature,
+});
+
+if (!config.typesafeApiKey || !llmClient.configured) {
   console.error(
-    "Missing TYPESAFE_API_KEY or LLM_API_KEY in environment / .env. Set real keys before running live smoke test.",
+    "Missing TYPESAFE_API_KEY or LLM configuration (set LLM_API_KEY, or use LLM_PROVIDER=openai-compatible with a local custom LLM_BASE_URL).",
   );
   process.exit(2);
 }
@@ -33,15 +44,7 @@ const service = createAssistantService({
     model: config.jevModel,
     timeoutMs: config.jevTimeoutMs,
   }),
-  llmClient: createHttpLlmClient({
-    provider: config.llmProvider,
-    apiKey: config.llmApiKey,
-    baseUrl: config.llmBaseUrl,
-    model: config.llmModel,
-    timeoutMs: config.llmTimeoutMs,
-    maxTokens: config.llmMaxTokens,
-    temperature: config.llmTemperature,
-  }),
+  llmClient,
 });
 
 const cases = [

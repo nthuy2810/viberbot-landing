@@ -45,10 +45,49 @@ function boolEnv(env: Record<string, string | undefined>, key: string, fallback:
   return raw.trim().toLowerCase() === "true" || raw.trim() === "1";
 }
 
+const OPENAI_COMPAT_ALIASES = new Set([
+  "openai-compatible",
+  "openai_compatible",
+  "openai-compat",
+  "openai_compat",
+  "compatible",
+  "openrouter",
+  "deepseek",
+  "groq",
+  "together",
+  "ollama",
+  "vllm",
+  "lmstudio",
+  "litellm",
+  "custom",
+]);
+
 function providerEnv(env: Record<string, string | undefined>): LlmProvider {
   const raw = (env.LLM_PROVIDER ?? "openai").trim().toLowerCase();
   if (raw === "anthropic" || raw === "gemini") return raw;
+  if (OPENAI_COMPAT_ALIASES.has(raw)) return "openai-compatible";
   return "openai";
+}
+
+function extraHeadersEnv(env: Record<string, string | undefined>): Record<string, string> {
+  const raw = (env.LLM_EXTRA_HEADERS ?? "").trim();
+  if (!raw) return {};
+  try {
+    const parsed = JSON.parse(raw) as unknown;
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return {};
+    const out: Record<string, string> = {};
+    for (const [k, v] of Object.entries(parsed as Record<string, unknown>)) {
+      const key = k.trim();
+      if (!key || !/^[a-zA-Z0-9-]+$/.test(key)) continue;
+      if (key.toLowerCase() === "content-type") continue;
+      if (typeof v === "string" && v.trim()) {
+        out[key] = v.trim();
+      }
+    }
+    return out;
+  } catch {
+    return {};
+  }
 }
 
 function resolveDefaultPaths(): {
@@ -110,9 +149,14 @@ export function loadConfig(envOverride?: Record<string, string | undefined>): As
     },
     ragTopK: numEnv(env, "RAG_TOP_K", 6),
     llmProvider: providerEnv(env),
-    llmApiKey: (env.LLM_API_KEY ?? "").trim(),
-    llmBaseUrl: (env.LLM_BASE_URL ?? "https://api.openai.com/v1").trim(),
+    llmApiKey: (env.LLM_API_KEY ?? env.OPENAI_API_KEY ?? "").trim(),
+    llmBaseUrl: (
+      env.LLM_BASE_URL ??
+      env.OPENAI_BASE_URL ??
+      "https://api.openai.com/v1"
+    ).trim(),
     llmModel: (env.LLM_MODEL ?? "gpt-4o-mini").trim(),
+    llmExtraHeaders: extraHeadersEnv(env),
     llmTimeoutMs: numEnv(env, "LLM_TIMEOUT_MS", 15000),
     llmMaxTokens: numEnv(env, "LLM_MAX_TOKENS", 650),
     llmTemperature: numEnv(env, "LLM_TEMPERATURE", 0.2),

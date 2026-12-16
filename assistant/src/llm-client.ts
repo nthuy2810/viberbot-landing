@@ -5,6 +5,7 @@ export interface HttpLlmClientOptions {
   apiKey: string;
   baseUrl: string;
   model: string;
+  extraHeaders?: Record<string, string>;
   timeoutMs: number;
   maxTokens: number;
   temperature: number;
@@ -55,16 +56,53 @@ export function sanitizeAnswerUrls(text: string, validUrls: ReadonlySet<string>)
   );
 }
 
+function isDefaultOpenAiHost(baseUrl: string): boolean {
+  const normalized = baseUrl.trim().toLowerCase();
+  if (!normalized) return true;
+  try {
+    return new URL(normalized).hostname === "api.openai.com";
+  } catch {
+    return normalized.includes("api.openai.com");
+  }
+}
+
+function extractOpenAiContent(content: unknown): string {
+  let text = "";
+  if (typeof content === "string") {
+    text = content;
+  } else if (Array.isArray(content)) {
+    text = content
+      .map((part) => {
+        if (typeof part === "string") return part;
+        if (part && typeof part === "object" && typeof (part as { text?: unknown }).text === "string") {
+          return (part as { text: string }).text;
+        }
+        return "";
+      })
+      .filter(Boolean)
+      .join("\n");
+  }
+  // Strip <think>...</think> reasoning blocks if a compatible reasoning model emits them
+  const stripped = text.replace(/<think>[\s\S]*?<\/think>/gi, "").trim();
+  return stripped || text.trim();
+}
+
 export function createHttpLlmClient(options: HttpLlmClientOptions): LlmClient {
   const fetchFn = options.fetchImpl ?? globalThis.fetch;
+  const isOpenAiFamily =
+    options.provider === "openai" || options.provider === "openai-compatible";
+  // Local/self-hosted OpenAI-compatible gateways (Ollama, vLLM, LM Studio, LiteLLM) may not require an API key
+  const allowEmptyKey =
+    options.provider === "openai-compatible" && !isDefaultOpenAiHost(options.baseUrl);
+  const configured = Boolean(options.apiKey) || allowEmptyKey;
 
   return {
-    configured: Boolean(options.apiKey),
+    configured,
     provider: options.provider,
     model: options.model,
 
     async generate(input) {
-      if (!options.apiKey) {
+      if (!configured) {
         throw new Error("LLM_API_KEY is not configured.");
       }
 
@@ -146,15 +184,22 @@ export function createHttpLlmClient(options: HttpLlmClientOptions): LlmClient {
         };
       }
 
-      // Default: OpenAI-compatible (/chat/completions)
+      // Default: OpenAI & OpenAI-compatible (/chat/completions)
+      if (!isOpenAiFamily) {
+        throw new Error(`Unsupported LLM provider: ${String(options.provider)}`);
+      }
       const base = (options.baseUrl || "https://api.openai.com/v1").replace(/\/+$/, "");
       const endpoint = base.endsWith("/chat/completions") ? base : `${base}/chat/completions`;
+      const headers: Record<string, string> = {
+        ...(options.extraHeaders ?? {}),
+        "Content-Type": "application/json",
+      };
+      if (options.apiKey) {
+        headers.Authorization = `Bearer ${options.apiKey}`;
+      }
       const res = await fetchFn(endpoint, {
         method: "POST",
-        headers: {
-          Authorization: `Bearer ${options.apiKey}`,
-          "Content-Type": "application/json",
-        },
+        headers,
         body: JSON.stringify({
           model: options.model,
           temperature: options.temperature,
@@ -168,10 +213,10 @@ export function createHttpLlmClient(options: HttpLlmClientOptions): LlmClient {
       });
       if (!res.ok) throw new Error(`OpenAI-compatible HTTP ${res.status}`);
       const data = (await res.json()) as {
-        choices?: Array<{ message?: { content?: string } }>;
+        choices?: Array<{ message?: { content?: unknown } }>;
         usage?: { prompt_tokens?: number; completion_tokens?: number };
       };
-      const text = (data.choices?.[0]?.message?.content ?? "").trim();
+      const text = extractOpenAiContent(data.choices?.[0]?.message?.content);
       if (!text) throw new Error("LLM returned empty text.");
       return {
         text,

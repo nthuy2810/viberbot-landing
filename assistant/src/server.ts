@@ -297,6 +297,7 @@ export function startServerFromEnv(): http.Server {
         apiKey: config.llmApiKey,
         baseUrl: config.llmBaseUrl,
         model: config.llmModel,
+        extraHeaders: config.llmExtraHeaders,
         timeoutMs: config.llmTimeoutMs,
         maxTokens: config.llmMaxTokens,
         temperature: config.llmTemperature,

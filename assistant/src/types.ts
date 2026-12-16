@@ -17,7 +17,7 @@ export type AssistantDecision =
   | "degraded"
   | "llm_unavailable";
 
-export type LlmProvider = "openai" | "anthropic" | "gemini";
+export type LlmProvider = "openai" | "openai-compatible" | "anthropic" | "gemini";
 
 export interface ChatHistoryItem {
   role: "user" | "assistant";
@@ -203,6 +203,7 @@ export interface AssistantConfig {
   llmApiKey: string;
   llmBaseUrl: string;
   llmModel: string;
+  llmExtraHeaders: Record<string, string>;
   llmTimeoutMs: number;
   llmMaxTokens: number;
   llmTemperature: number;
