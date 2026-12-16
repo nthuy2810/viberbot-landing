@@ -372,7 +372,7 @@ export function AssistantWidget() {
                 maxLength={1000}
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={handleKeyDown}
-                placeholder="Hỏi về cài đặt, Team Studio, ACP..."
+                placeholder="Hỏi về ViberVN Bot..."
                 aria-label="Nhập câu hỏi cho Trợ lý AI ViberVN Bot"
                 className="max-h-28 min-h-[38px] flex-1 resize-none bg-transparent px-2.5 py-2 text-[13px] leading-snug text-[#f4f7fb] placeholder:text-[#8b95a7] focus:outline-none"
               />
