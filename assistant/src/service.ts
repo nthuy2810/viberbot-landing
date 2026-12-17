@@ -14,7 +14,7 @@ import {
   outOfScopeTemplate,
   thanksTemplate,
 } from "./templates.js";
-import { redactPii, stripVietnameseDiacritics } from "./text-vi.js";
+import { classifyQueryKind, hasUnsupportedSubject, redactPii, stripVietnameseDiacritics } from "./text-vi.js";
 import type {
   AssistantConfig,
   AssistantSource,
@@ -28,6 +28,7 @@ import type {
   LlmStreamCallbacks,
   PublicChatResponse,
   PublicHealthResponse,
+  RankedChunk,
 } from "./types.js";
 
 const HARD_INJECTION_RE =
@@ -49,6 +50,47 @@ export interface AssistantService {
     callbacks: LlmStreamCallbacks,
     clientIp?: string,
   ): Promise<PublicChatResponse>;
+}
+
+export function injectOverviewAnchors(
+  query: string,
+  candidates: RankedChunk[],
+  index: KnowledgeIndex,
+  maxCandidates: number,
+): RankedChunk[] {
+  if (hasUnsupportedSubject(query)) {
+    return candidates.slice(0, maxCandidates);
+  }
+  const { isOverviewOrComparison } = classifyQueryKind(query);
+  if (!isOverviewOrComparison && candidates.length >= 3) {
+    return candidates.slice(0, maxCandidates);
+  }
+
+  const anchorUrls = ["/#features", "/docs/"];
+  const existingIds = new Set(candidates.map((c) => c.chunk.id));
+  const existingUrls = new Set(candidates.map((c) => c.chunk.url));
+  const anchorsToAdd: RankedChunk[] = [];
+
+  for (const url of anchorUrls) {
+    if (existingUrls.has(url)) continue;
+    const anchorChunk = index.chunks.find((c) => c.url === url);
+    if (anchorChunk && !existingIds.has(anchorChunk.id)) {
+      anchorsToAdd.push({
+        chunk: anchorChunk,
+        score: isOverviewOrComparison ? 2.5 : 1.0,
+      });
+      existingIds.add(anchorChunk.id);
+      existingUrls.add(url);
+    }
+  }
+
+  if (anchorsToAdd.length === 0) {
+    return candidates.slice(0, maxCandidates);
+  }
+
+  const head = candidates.slice(0, 2);
+  const tail = candidates.slice(2);
+  return [...head, ...anchorsToAdd, ...tail].slice(0, maxCandidates);
 }
 
 export function toPublicHealthResponse(health: HealthResponse): PublicHealthResponse {
@@ -152,8 +194,9 @@ export function createAssistantService(deps: AssistantServiceDeps): AssistantSer
       .slice(-2)
       .map((h) => redactPii(h.content));
 
-    // Step 1: Retrieve top-k Vietnamese BM25 candidates
-    const bm25Candidates = searchBm25(index, safeQuery, config.ragTopK);
+    // Step 1: Retrieve top-k Vietnamese BM25 candidates (+ Overview Anchors for broad queries)
+    const rawCandidates = searchBm25(index, safeQuery, config.ragTopK);
+    const bm25Candidates = injectOverviewAnchors(safeQuery, rawCandidates, index, config.ragTopK);
 
     // Step 2: Parallel Jev calls (Call 1: Triage, Call 2: Grounding)
     const jevStartMs = Date.now();
@@ -389,6 +432,7 @@ export function createAssistantService(deps: AssistantServiceDeps): AssistantSer
         in_scope: triage?.inScope ?? null,
         intent: triage?.intent ?? null,
         kept: outcome.keptPassages.length,
+        rescued: Boolean(outcome.rescued),
         latency_ms: latencyMs,
         ip_hash: hashIp(clientIp),
       });
@@ -537,6 +581,7 @@ export function createAssistantService(deps: AssistantServiceDeps): AssistantSer
         in_scope: triage?.inScope ?? null,
         intent: triage?.intent ?? null,
         kept: outcome.keptPassages.length,
+        rescued: Boolean(outcome.rescued),
         latency_ms: latencyMs,
         ip_hash: hashIp(clientIp),
       });

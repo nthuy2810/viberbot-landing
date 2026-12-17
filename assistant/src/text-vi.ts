@@ -101,7 +101,137 @@ const SYNONYM_RULES: Array<{ pattern: RegExp; extra: string[] }> = [
     pattern: /\b(python|uv\.exe|gpui|rust)\b/i,
     extra: ["python", "rust", "gpui", "typescript", "cai", "dat", "windows"],
   },
+  // --- Wave 4: Everyday colloquial synonyms & aliases ---
+  {
+    pattern: /\b(viberbot\s*vn|viberbotvn|viberbot|viber\s*vn\s*bot|viber\s*vn|vibervnbot)\b/i,
+    extra: ["vibervn", "bot", "tro", "ly", "ai"],
+  },
+  {
+    pattern: /\b(la\s*gi|gioi\s*thieu|tong\s*quan|lam\s*duoc\s*gi|lam\s*duoc\s*nhung\s*gi|co\s*gi\s*hay|chuc\s*nang|tinh\s*nang|dung\s*de\s*lam\s*gi)\b/i,
+    extra: [
+      "vibervn",
+      "bot",
+      "gioi",
+      "thieu",
+      "tong",
+      "quan",
+      "tinh",
+      "nang",
+      "chuc",
+      "nang",
+      "may",
+      "tinh",
+      "trinh",
+      "duyet",
+      "tu",
+      "dong",
+      "hoa",
+    ],
+  },
+  {
+    pattern: /\b(khac\s*gi|so\s*sanh|uu\s*diem|diem\s*manh|chatgpt|gpt|gemini)\b/i,
+    extra: [
+      "vibervn",
+      "bot",
+      "tong",
+      "quan",
+      "khac",
+      "biet",
+      "may",
+      "tinh",
+      "trinh",
+      "duyet",
+      "team",
+      "studio",
+      "telegram",
+      "zalo",
+    ],
+  },
+  {
+    pattern: /\b(mat\s*tien|ton\s*tien|tinh\s*phi|tra\s*phi|co\s*phi|gia\s*sao|gia\s*ca|bao\s*nhieu|chi\s*phi|bang\s*gia|free|mien\s*phi|cloud\s*host|goi)\b/i,
+    extra: [
+      "mien",
+      "phi",
+      "0d",
+      "bang",
+      "gia",
+      "chi",
+      "phi",
+      "an",
+      "toan",
+      "khoa",
+      "api",
+      "acp",
+      "cloud",
+      "starter",
+      "pro",
+      "max",
+    ],
+  },
+  {
+    // Avoid matching Vietnamese "mac dinh" with trailing lookahead
+    pattern: /\b(may\s*mac|macbook|imac|mac\s*os|macos|osx)\b|\bmac\b(?!\s+dinh)/i,
+    extra: ["macos", "apple", "silicon", "intel", "dmg", "zip", "cai", "dat", "tai", "ve"],
+  },
+  {
+    pattern: /\b(tai\s*ve|tai\s*app|tai\s*ung\s*dung|download|bo\s*cai|cai\s*dat|win|windows|linux|ubuntu)\b/i,
+    extra: [
+      "tai",
+      "ve",
+      "bo",
+      "cai",
+      "windows",
+      "msix",
+      "nsis",
+      "macos",
+      "dmg",
+      "linux",
+      "appimage",
+      "deb",
+      "cai",
+      "dat",
+    ],
+  },
+  {
+    pattern: /\b(cach\s*dung|su\s*dung|bat\s*dau|nguoi\s*moi|lam\s*quen|huong\s*dan)\b/i,
+    extra: ["bat", "dau", "nhanh", "lam", "quen", "huong", "dan", "giao", "dien", "tro", "chuyen"],
+  },
+  {
+    pattern: /\b(du\s*lieu|rieng\s*tu|luu\s*o\s*dau|an\s*toan|bao\s*mat|mat\s*khau)\b/i,
+    extra: ["du", "lieu", "may", "tinh", "rieng", "tu", "an", "toan", "bao", "mat", "browser_vault", "ed25519"],
+  },
+  {
+    pattern: /\b(ho\s*tro|lien\s*he|bao\s*loi|loi|khac\s*phuc|su\s*co)\b/i,
+    extra: ["khac", "phuc", "su", "co", "hoi", "dap", "vibervnbot", "doctor"],
+  },
 ];
+
+export interface QueryKind {
+  isOverviewOrComparison: boolean;
+  hasBrandAlias: boolean;
+}
+
+const OVERVIEW_OR_COMPARISON_RE =
+  /\b(la\s*gi|gioi\s*thieu|tong\s*quan|lam\s*duoc\s*gi|lam\s*duoc\s*nhung\s*gi|co\s*gi\s*hay|khac\s*gi|so\s*sanh|uu\s*diem|diem\s*manh|chatgpt|nguoi\s*moi|bat\s*dau\s*nhanh|dung\s*de\s*lam\s*gi)\b/i;
+
+const BRAND_ALIAS_RE =
+  /\b(viberbot\s*vn|viberbotvn|viberbot|viber\s*vn\s*bot|viber\s*vn|vibervnbot)\b/i;
+
+const UNSUPPORTED_SUBJECT_RE =
+  /\b(harmonyos|harmony\s*os|symbian|blackberry|windows\s*phone|watchos|tvos|wearos|kaios|playstation|xbox|nintendo)\b/i;
+
+export function classifyQueryKind(query: string): QueryKind {
+  const normalizedAscii = stripVietnameseDiacritics(query).replace(/\s+/g, " ").trim();
+  return {
+    isOverviewOrComparison: OVERVIEW_OR_COMPARISON_RE.test(normalizedAscii),
+    hasBrandAlias: BRAND_ALIAS_RE.test(normalizedAscii),
+  };
+}
+
+export function hasUnsupportedSubject(query: string): boolean {
+  const normalizedAscii = stripVietnameseDiacritics(query).replace(/\s+/g, " ").trim();
+  return UNSUPPORTED_SUBJECT_RE.test(normalizedAscii);
+}
 
 export function normalizeAccented(input: string): string {
   return input.normalize("NFC").toLowerCase();
@@ -111,7 +241,7 @@ export function stripVietnameseDiacritics(input: string): string {
   return input
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
-    .replace(/[đĐ]/g, "d")
+    .replace(/[\u0111\u0110]/g, "d")
     .normalize("NFC")
     .toLowerCase();
 }

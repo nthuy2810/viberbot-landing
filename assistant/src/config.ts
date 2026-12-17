@@ -141,13 +141,14 @@ export function loadConfig(envOverride?: Record<string, string | undefined>): As
     jevModel: (env.JEV_MODEL ?? env.TYPESAFE_JEV_MODEL ?? "jev-latest").trim(),
     jevTimeoutMs: numEnv(env, "JEV_TIMEOUT_MS", 5000),
     thresholds: {
-      inScopeMin: numEnv(env, "JEV_IN_SCOPE_MIN", 0.7),
-      groundingMin: numEnv(env, "JEV_GROUNDING_MIN", 0.65),
+      inScopeMin: numEnv(env, "JEV_IN_SCOPE_MIN", 0.6),
+      groundingMin: numEnv(env, "JEV_GROUNDING_MIN", 0.5),
       greetingConfMin: numEnv(env, "JEV_GREETING_CONF_MIN", 0.7),
       injectionConfMin: numEnv(env, "JEV_INJECTION_CONF_MIN", 0.65),
-      maxKept: numEnv(env, "RAG_MAX_KEPT", 4),
+      maxKept: numEnv(env, "RAG_MAX_KEPT", 5),
+      rescueMin: numEnv(env, "JEV_RESCUE_MIN", 0.35),
     },
-    ragTopK: numEnv(env, "RAG_TOP_K", 6),
+    ragTopK: numEnv(env, "RAG_TOP_K", 8),
     llmProvider: providerEnv(env),
     llmApiKey: (env.LLM_API_KEY ?? env.OPENAI_API_KEY ?? "").trim(),
     llmBaseUrl: (

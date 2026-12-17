@@ -1,4 +1,4 @@
-import { expandQueryTokens, stripVietnameseDiacritics } from "./text-vi.js";
+import { classifyQueryKind, expandQueryTokens, stripVietnameseDiacritics } from "./text-vi.js";
 import type { KnowledgeChunk, KnowledgeIndex, RankedChunk } from "./types.js";
 
 const K1 = 1.5;
@@ -81,9 +81,10 @@ function computeTitleAndPhraseBoost(
 export function searchBm25(
   index: KnowledgeIndex,
   query: string,
-  topK = 6,
+  topK = 8,
 ): RankedChunk[] {
   const { accented, ascii, normalizedAscii } = expandQueryTokens(query);
+  const { isOverviewOrComparison } = classifyQueryKind(query);
   if (accented.length === 0 && ascii.length === 0) return [];
 
   const n = index.chunks.length;
@@ -110,7 +111,10 @@ export function searchBm25(
     const combined = 0.65 * sAcc + 0.35 * sAsc;
     if (combined <= 0) continue;
 
-    const boost = computeTitleAndPhraseBoost(ascii, normalizedAscii, chunk);
+    let boost = computeTitleAndPhraseBoost(ascii, normalizedAscii, chunk);
+    if (isOverviewOrComparison && (chunk.url === "/docs/" || chunk.slug === "landing/overview")) {
+      boost *= 1.25;
+    }
     scored.push({
       chunk,
       score: Number((combined * boost).toFixed(4)),

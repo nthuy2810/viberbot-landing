@@ -169,7 +169,7 @@ export function createHttpJevClient(options: HttpJevClientOptions): JevClient {
         model: options.model,
         state: {
           product:
-            "ViberVN Bot — ứng dụng trợ lý AI cá nhân chạy trên máy tính (Windows, macOS, Linux, WebAssembly), tích hợp Telegram/Zalo, Team Studio, ACP Agent Brain, trình duyệt thật & browser_vault, thẻ tương tác & VietQR, xuất file trực tiếp.",
+            "ViberVN Bot (còn được người dùng gọi tắt là Viberbot, Viberbot VN, Viber VN, 'bot này', 'cái này', 'ứng dụng này') — trợ lý AI cá nhân chạy trên máy tính Windows, macOS, Linux và trình duyệt WebAssembly, tích hợp Telegram/Zalo, Team Studio, ACP Agent Brain, trình duyệt thật & browser_vault, thẻ tương tác & VietQR, xuất file trực tiếp.",
           query,
           recent_user_turns: recentUserTurns.slice(-2),
         },
@@ -177,7 +177,7 @@ export function createHttpJevClient(options: HttpJevClientOptions): JevClient {
           in_scope: {
             type: "noul",
             instructions:
-              "Câu hỏi của người dùng có liên quan trực tiếp đến sản phẩm ViberVN Bot (tính năng, cài đặt, cập nhật, mô hình AI/ACP, Team Studio, Dự án, trình duyệt, bảo mật, Telegram/Zalo/điện thoại, bảng giá, khắc phục sự cố, tài liệu hướng dẫn) hay không? Trả về xác suất cao chỉ khi thực sự thuộc phạm vi ViberVN Bot.",
+              "Người dùng đang hỏi trong widget hỗ trợ ngay trên trang chủ ViberVN Bot. Câu hỏi có liên quan đến sản phẩm ViberVN Bot — kể cả khi gọi tắt là 'Viberbot', 'Viberbot VN', 'bot này', 'cái này', hoặc hỏi ngắn về khái niệm tổng quan, chi phí/mất tiền, tải về Windows/macOS/Linux, cách bắt đầu, so sánh với công cụ khác (như ChatGPT), tính năng, bảo mật, kết nối, sửa lỗi — hay không?",
           },
           intent: {
             type: "choice",
@@ -216,13 +216,14 @@ export function createHttpJevClient(options: HttpJevClientOptions): JevClient {
         ids.push(p.id);
         questions[p.id] = {
           type: "noul",
-          instructions: `Đoạn tài liệu có id='${p.id}' có chứa thông tin xác thực giúp trả lời trực tiếp và chính xác cho câu hỏi của người dùng mà không cần suy đoán hay bịa thêm thông tin không?`,
+          instructions: `Đoạn tài liệu '${p.id}' (nguồn: ${p.title} - ${p.section}) có chứa thông tin chính xác giúp trả lời hoặc tổng hợp câu trả lời trung thực cho câu hỏi của người dùng (lưu ý 'Viberbot' / 'Viberbot VN' / 'cái này' đều là ViberVN Bot) hay không? Hãy chấm xác suất cao (>= 0.70) nếu đoạn này nêu rõ định nghĩa tổng quan, tính năng nổi bật, giá cả/miễn phí, hệ điều hành được hỗ trợ (Windows/macOS/Linux), hoặc đặc điểm giúp giải thích câu hỏi so sánh. Chỉ chấm thấp (< 0.30) khi đoạn tài liệu không liên quan hoặc hỏi về một nền tảng/tính năng hoàn toàn chưa được đề cập (ví dụ: HarmonyOS Next).`,
         };
       }
 
       const payload = {
         model: options.model,
         state: {
+          aliases: "Viberbot, Viberbot VN, Viber VN, bot này đều chỉ sản phẩm ViberVN Bot.",
           query,
           passages: passages.map((p) => ({
             id: p.id,

@@ -79,3 +79,59 @@ describe("text-vi & MDX indexer & dual-layer BM25", () => {
     }
   });
 });
+
+import { classifyQueryKind, expandQueryTokens, hasUnsupportedSubject } from "../src/text-vi.js";
+import { injectOverviewAnchors } from "../src/service.js";
+
+describe("Wave 4 everyday Vietnamese synonyms, query classification & overview anchors", () => {
+  const index = buildKnowledgeIndex({ docsDir, landingFactsPath });
+
+  it("expands 6 colloquial synonym groups and avoids matching 'mặc định' as macOS", () => {
+    const alias = expandQueryTokens("Viberbot vn là gì");
+    assert.ok(alias.ascii.includes("vibervn"));
+    assert.ok(alias.ascii.includes("tong"));
+
+    const price = expandQueryTokens("Dùng cái này có mất tiền không?");
+    assert.ok(price.ascii.includes("mien"));
+    assert.ok(price.ascii.includes("bang"));
+
+    const macQuery = expandQueryTokens("Tải về máy Mac được không?");
+    assert.ok(macQuery.ascii.includes("macos"));
+    assert.ok(macQuery.ascii.includes("dmg"));
+
+    const defaultWordQuery = expandQueryTokens("Mặc định dùng mô hình gì?");
+    assert.equal(defaultWordQuery.ascii.includes("macos"), false);
+    assert.equal(defaultWordQuery.ascii.includes("dmg"), false);
+  });
+
+  it("classifyQueryKind and hasUnsupportedSubject distinguish broad queries vs unsupported OS", () => {
+    assert.equal(classifyQueryKind("Viberbot vn là gì").isOverviewOrComparison, true);
+    assert.equal(classifyQueryKind("Viberbot vn là gì").hasBrandAlias, true);
+    assert.equal(classifyQueryKind("Nó khác gì ChatGPT?").isOverviewOrComparison, true);
+    assert.equal(hasUnsupportedSubject("ViberVN Bot có chạy trên HarmonyOS Next không?"), true);
+    assert.equal(hasUnsupportedSubject("Tải về máy Mac được không?"), false);
+  });
+
+  it("BM25 Top-8 + injectOverviewAnchors surface expected targets for RAG-01 -> RAG-04", () => {
+    const q1 = injectOverviewAnchors("Viberbot vn là gì", searchBm25(index, "Viberbot vn là gì", 8), index, 8);
+    assert.ok(q1.some((c) => c.chunk.url === "/docs/" || c.chunk.url === "/#features"));
+
+    const q2 = searchBm25(index, "Dùng cái này có mất tiền không?", 8);
+    assert.ok(q2.some((c) => c.chunk.url === "/#pricing" || c.chunk.url === "/docs/huong-dan/an-toan-va-chi-phi"));
+
+    const q3 = searchBm25(index, "Tải về máy Mac được không?", 8);
+    assert.ok(q3.some((c) => c.chunk.url === "/#download" || c.chunk.url === "/docs/cai-dat-va-thiet-lap/cai-dat"));
+
+    const q4 = injectOverviewAnchors("Nó khác gì ChatGPT?", searchBm25(index, "Nó khác gì ChatGPT?", 8), index, 8);
+    assert.ok(q4.some((c) => c.chunk.url === "/#features" || c.chunk.url === "/docs/"));
+
+    // Never injects anchors when unsupported subject is detected (even on empty candidate list)
+    const q5 = injectOverviewAnchors(
+      "ViberVN Bot có chạy trên HarmonyOS Next không?",
+      [],
+      index,
+      8,
+    );
+    assert.equal(q5.length, 0);
+  });
+});

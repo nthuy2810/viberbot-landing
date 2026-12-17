@@ -4,8 +4,8 @@
     "url": "/#features",
     "group": "Trang chủ",
     "title": "Tổng quan ViberVN Bot v0.9.8",
-    "section": "Kiến trúc mới & Tính năng cốt lõi",
-    "content": "ViberVN Bot phiên bản 0.9.8 chạy trên kiến trúc nhẹ mới Rust (GPUI) kết hợp TypeScript Backend (Node.js), hoàn toàn không cần cài Python trên máy người dùng. Hỗ trợ giao việc bằng tiếng Việt, xuất file trực tiếp (PDF, Word, Excel, PowerPoint, CSV, biểu đồ SVG/PNG có dấu tiếng Việt), thẻ giao diện tương tác (render_ui) và thẻ đặt dịch vụ / tạo mã VietQR (present_card), Team Studio 3 cột và Dự án (Projects), gắn Bộ não ACP Agent (Claude Code, Codex, Gemini CLI, OpenCode, Oh My Pi), trình duyệt giống người thật với con trỏ Bot và Kho bảo mật (browser_vault), tiện ích Desktop Native (Dynamic Island, Khay hệ thống có ảnh từng Bot, phím tắt Nhập nhanh Ctrl/Cmd+Shift+Space), và mở trên trình duyệt WebAssembly hoặc điện thoại qua Cloudflare Quick Tunnel."
+    "section": "ViberVN Bot (Viberbot / Viberbot VN) là gì?",
+    "content": "ViberVN Bot (còn gọi tắt là Viberbot hoặc Viberbot VN) là trợ lý AI cá nhân chạy trực tiếp trên máy tính Windows, macOS và Linux của bạn (kiến trúc Rust GPUI + TypeScript siêu nhẹ, hoàn toàn không cần cài Python). Khác với các chatbot chỉ trả lời chữ trên web, ViberVN Bot có thể tự mở trình duyệt thao tác như người thật với Kho bảo mật (browser_vault), làm việc theo lịch, xuất trực tiếp file Word/Excel/PDF/CSV/VietQR (create_file, present_card), phối hợp nhiều bot trong Team Studio 3 cột và Dự án (Projects), gắn Bộ não ACP Agent (Claude Code, Codex, Gemini CLI, OpenCode, Oh My Pi), tiện ích Dynamic Island & Nhập nhanh (Ctrl/Cmd+Shift+Space), nhớ thói quen người dùng và kết nối qua Telegram, Zalo, WebAssembly hoặc điện thoại (Cloudflare Quick Tunnel). Ứng dụng hoàn toàn miễn phí khi tải và chạy trên máy bạn (tự mang khóa API, dùng mô hình cục bộ Ollama hoặc tài khoản ACP Agent)."
   },
   {
     "id": "landing/download",

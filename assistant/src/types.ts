@@ -205,7 +205,10 @@ export interface DecisionThresholds {
   greetingConfMin: number;
   injectionConfMin: number;
   maxKept: number;
+  rescueMin?: number;
 }
+
+export type RouteThresholds = DecisionThresholds;
 
 export interface RouteInput {
   query: string;
@@ -221,6 +224,7 @@ export interface RouteOutcome {
   callLlm: boolean;
   keptPassages: GroundedPassage[];
   fallbackSources: AssistantSource[];
+  rescued?: boolean;
 }
 
 export interface AssistantConfig {

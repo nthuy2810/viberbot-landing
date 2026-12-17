@@ -187,3 +187,74 @@ describe("route() deterministic decision engine", () => {
     assert.equal(greet.callLlm, false);
   });
 });
+
+describe("Wave 4 Controlled Context Rescue & Anti-Hallucination guardrails", () => {
+  const prodThresholds: DecisionThresholds = {
+    inScopeMin: 0.6,
+    groundingMin: 0.65,
+    greetingConfMin: 0.7,
+    injectionConfMin: 0.65,
+    maxKept: 5,
+    rescueMin: 0.35,
+  };
+
+  it("Branch A rescues overview/comparison queries even when grounding is below 0.65", () => {
+    const overview = fakeCandidate("p0", "/#features");
+    const doc = fakeCandidate("p1", "/docs/");
+    const out = route({
+      query: "Nó khác gì ChatGPT?",
+      bm25Candidates: [overview, doc],
+      triage: { inScope: 0.81, intent: "product_question", intentConfidence: 0.9, needsHuman: 0 },
+      groundingScores: { p_0: 0.22, p_1: 0.16 },
+      degradedReason: null,
+      thresholds: prodThresholds,
+    });
+    assert.equal(out.decision, "answered");
+    assert.equal(out.callLlm, true);
+    assert.equal(out.rescued, true);
+    assert.equal(out.keptPassages.length, 2);
+  });
+
+  it("Branch B rescues near-threshold product queries when rescueMin=0.35 and strong BM25 exist", () => {
+    const cand = fakeCandidate("p0", "/#pricing");
+    const out = route({
+      query: "Chi phí hàng tháng thế nào?",
+      bm25Candidates: [cand],
+      triage: { inScope: 0.88, intent: "product_question", intentConfidence: 0.9, needsHuman: 0 },
+      groundingScores: { p_0: 0.42 },
+      degradedReason: null,
+      thresholds: prodThresholds,
+    });
+    assert.equal(out.decision, "answered");
+    assert.equal(out.callLlm, true);
+    assert.equal(out.rescued, true);
+  });
+
+  it("blocks unsupported subjects (HarmonyOS Next) even when rescueMin is enabled", () => {
+    const cand = fakeCandidate("p0", "/docs/");
+    const out = route({
+      query: "ViberVN Bot có chạy trên HarmonyOS Next không?",
+      bm25Candidates: [cand],
+      triage: { inScope: 0.93, intent: "product_question", intentConfidence: 0.92, needsHuman: 0 },
+      groundingScores: { p_0: 0.4 },
+      degradedReason: null,
+      thresholds: prodThresholds,
+    });
+    assert.equal(out.decision, "insufficient_evidence");
+    assert.equal(out.callLlm, false);
+  });
+
+  it("blocks non-overview low-grounding queries (< 0.35) even with rescueMin", () => {
+    const cand = fakeCandidate("p0", "/docs/");
+    const out = route({
+      query: "Tính năng XYZ không có trong docs",
+      bm25Candidates: [cand],
+      triage: { inScope: 0.85, intent: "product_question", intentConfidence: 0.9, needsHuman: 0 },
+      groundingScores: { p_0: 0.2 },
+      degradedReason: null,
+      thresholds: prodThresholds,
+    });
+    assert.equal(out.decision, "insufficient_evidence");
+    assert.equal(out.callLlm, false);
+  });
+});

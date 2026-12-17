@@ -1,4 +1,4 @@
-import { stripVietnameseDiacritics, tokenizeAscii } from "./text-vi.js";
+import { expandQueryTokens, stripVietnameseDiacritics } from "./text-vi.js";
 import type {
   JevClient,
   JevTriageResult,
@@ -25,7 +25,7 @@ const OUT_OF_SCOPE_RE =
   /(gia vang|sjc|thoi tiet|chung khoan|vn-index|viet.*bai tho|mua thu|ket qua xo so|bong da|nau an|cong thuc pho|ty gia usd|bitcoin hom nay)/i;
 
 const PRODUCT_TERMS_RE =
-  /(vibervn|viberbot|bot|cai dat|windows|macos|linux|python|rust|gpui|team studio|du an|projects|acp|claude code|codex|gemini cli|opencode|oh my pi|dynamic island|dao dong|nhap nhanh|quick entry|vietqr|create_file|render_ui|present_card|xuat file|excel|pdf|word|cloudflare|tunnel|webassembly|wasm|dien thoai|telegram|zalo|browser_vault|kho bao mat|ed25519|learning map|ban do sao|plugin|skill|mcp|sandbox|may tinh|bang gia|mien phi|cap nhat|dong lenh|khac phuc|su co|harmonyos)/i;
+  /(vibervn|viberbot\s*vn|viberbot|viber\s*vn|bot|cai dat|tai ve|download|windows|macos|may mac|macbook|imac|\bmac\b(?!\s+dinh)|linux|python|rust|gpui|team studio|du an|projects|acp|claude code|codex|gemini cli|opencode|oh my pi|dynamic island|dao dong|nhap nhanh|quick entry|vietqr|create_file|render_ui|present_card|xuat file|excel|pdf|word|cloudflare|tunnel|webassembly|wasm|dien thoai|telegram|zalo|browser_vault|kho bao mat|ed25519|learning map|ban do sao|plugin|skill|mcp|sandbox|may tinh|bang gia|mien phi|mat tien|ton tien|chi phi|gia sao|cap nhat|dong lenh|khac phuc|su co|harmonyos|chatgpt|la gi|tong quan|gioi thieu|khac gi|so sanh|cai nay|ung dung)/i;
 
 const UNSUPPORTED_TOPIC_RE = /(harmonyos|playstation|xbox|nintendo|symbian|blackberry)/i;
 
@@ -52,8 +52,12 @@ function buildMockAnswer({ query, keptPassages }: LlmGenerateInput): string {
     return `- **${p.chunk.title} — ${p.chunk.section}**: ${trimmed}`;
   });
 
+  const compareNote = /\b(chatgpt|khac gi|so sanh)\b/i.test(ascii)
+    ? "Tài liệu hiện không so sánh trực tiếp thông số với sản phẩm khác, nhưng điểm nổi bật của **ViberVN Bot** là chạy trực tiếp trên máy tính cá nhân, tự điều khiển trình duyệt và kết nối đa kênh:"
+    : "Dựa trên tài liệu chính thức của **ViberVN Bot**:";
+
   return [
-    "Dựa trên tài liệu chính thức của **ViberVN Bot**:",
+    compareNote,
     "",
     ...lines,
     "",
@@ -190,14 +194,14 @@ export function createMockJevClient(): JevClient {
         return scores;
       }
 
-      const qTokens = tokenizeAscii(query, true).filter(
-        (t) => t.length >= 2 && t !== "vibervn" && t !== "bot" && t !== "viberbot",
+      const qTokens = expandQueryTokens(query).ascii.filter(
+        (t) => t.length >= 2 && !["vibervn", "bot", "viberbot", "tro", "ly", "ai", "cai", "nay", "no"].includes(t),
       );
 
       for (const p of passages) {
-        const pTokens = new Set(tokenizeAscii(`${p.title} ${p.section} ${p.content}`, true));
+        const pTokens = new Set(expandQueryTokens(`${p.title} ${p.section} ${p.content}`).ascii);
         if (qTokens.length === 0) {
-          scores[p.id] = 0.2;
+          scores[p.id] = p.url === "/#features" || p.url === "/docs/" ? 0.78 : 0.25;
           continue;
         }
         let matched = 0;
@@ -205,7 +209,7 @@ export function createMockJevClient(): JevClient {
           if (pTokens.has(t)) matched++;
         }
         const ratio = matched / new Set(qTokens).size;
-        scores[p.id] = Number(Math.min(0.96, Math.max(0.15, ratio * 0.95 + 0.18)).toFixed(2));
+        scores[p.id] = Number(Math.min(0.96, Math.max(0.15, ratio * 1.15 + 0.22)).toFixed(2));
       }
 
       return scores;

@@ -1,3 +1,4 @@
+import { classifyQueryKind, hasUnsupportedSubject } from "./text-vi.js";
 import type {
   AssistantSource,
   GroundedPassage,
@@ -119,19 +120,71 @@ export function route(input: RouteInput): RouteOutcome {
     };
   }
 
-  const keptPassages: GroundedPassage[] = bm25Candidates
-    .map((candidate, idx) => {
-      const rawScore = groundingScores?.[`p_${idx}`];
-      const grounding = typeof rawScore === "number" && Number.isFinite(rawScore) ? rawScore : 0;
-      return {
-        chunk: candidate.chunk,
-        bm25Score: candidate.score,
-        grounding,
-      };
-    })
+  const allScored: GroundedPassage[] = bm25Candidates.map((candidate, idx) => {
+    const rawScore = groundingScores?.[`p_${idx}`];
+    const grounding = typeof rawScore === "number" && Number.isFinite(rawScore) ? rawScore : 0;
+    return {
+      chunk: candidate.chunk,
+      bm25Score: candidate.score,
+      grounding,
+    };
+  });
+
+  const keptPassages = allScored
     .filter((item) => item.grounding >= thresholds.groundingMin)
     .sort((a, b) => b.grounding - a.grounding || b.bm25Score - a.bm25Score)
     .slice(0, thresholds.maxKept);
+
+  // 5c. Controlled Context Rescue: cứu có điều kiện cho câu hỏi tổng quan/so sánh hoặc gần ngưỡng,
+  // luôn giữ nguyên từ chối đối với chủ thể/nền tảng chưa hỗ trợ (ví dụ HarmonyOS Next).
+  const unsupported = hasUnsupportedSubject(input.query);
+  if (
+    triage.intent === "product_question" &&
+    keptPassages.length === 0 &&
+    bm25Candidates.length > 0 &&
+    !unsupported
+  ) {
+    const { isOverviewOrComparison } = classifyQueryKind(input.query);
+    const maxGrounding = allScored.reduce((m, x) => Math.max(m, x.grounding), 0);
+    const topBm25Score = bm25Candidates[0]?.score ?? 0;
+
+    let rescuedPassages: GroundedPassage[] = [];
+    if (isOverviewOrComparison && triage.inScope >= 0.75) {
+      rescuedPassages = allScored
+        .filter(
+          (item) =>
+            item.grounding >= 0.1 ||
+            item.chunk.url === "/#features" ||
+            item.chunk.url === "/docs/",
+        )
+        .sort((a, b) => b.grounding - a.grounding || b.bm25Score - a.bm25Score)
+        .slice(0, Math.min(3, thresholds.maxKept));
+    } else if (
+      thresholds.rescueMin !== undefined &&
+      triage.inScope >= 0.8 &&
+      maxGrounding >= thresholds.rescueMin &&
+      topBm25Score >= 2.0
+    ) {
+      rescuedPassages = allScored
+        .filter(
+          (item) =>
+            item.grounding >= thresholds.rescueMin! ||
+            (item.grounding > 0 && item.bm25Score >= 2.0),
+        )
+        .sort((a, b) => b.grounding - a.grounding || b.bm25Score - a.bm25Score)
+        .slice(0, Math.min(3, thresholds.maxKept));
+    }
+
+    if (rescuedPassages.length > 0) {
+      return {
+        decision: "answered",
+        callLlm: true,
+        keptPassages: rescuedPassages,
+        fallbackSources: [],
+        rescued: true,
+      };
+    }
+  }
 
   // 6. Trong phạm vi nhưng không đủ căn cứ trong tài liệu (KHÔNG gọi LLM, tuyệt đối không bịa)
   if (triage.intent !== "product_question" || keptPassages.length === 0) {
